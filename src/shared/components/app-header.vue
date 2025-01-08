@@ -24,8 +24,12 @@
         </div>
       </div>
       <div class="hidden md:flex gap-2">
-        <app-button>S'inscrire</app-button>
-        <app-button color="neutral" variant="outline">Se connecter</app-button>
+        <router-link to="/register">
+          <app-button>S'inscrire</app-button>
+        </router-link>
+        <router-link to="/login">
+          <app-button color="neutral" variant="outline">Se connecter</app-button>
+        </router-link>
       </div>
       <button class="bg-neutral-200 p-1 rounded md:hidden" @click="showMenu = !showMenu">
         <Bars3Icon class="h-6 w-6" />

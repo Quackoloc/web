@@ -7,8 +7,8 @@
 <template>
   <app-header />
   <div class="bg-pattern">
-    <div class="pt-20 md:pt-32 bg-gradient-to-t from-[#f6f6f6] via-transparent to-[#f6f6f6]">
-      <div class="mx-auto max-w-7xl p-4 flex flex-col gap-10">
+    <div class="pt-20 md:pt-36 bg-gradient-to-t from-[#f6f6f6] via-transparent to-[#f6f6f6]/70">
+      <div class="mx-auto max-w-7xl p-4 flex flex-col gap-10 lg:gap-24">
         <div class="text-center flex flex-col gap-4">
           <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold">
             Fini les couacs<br />

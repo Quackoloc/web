@@ -1,9 +1,7 @@
-<script lang="ts" setup>
-  import Landing from './views/public/landing.vue'
-</script>
+<script lang="ts" setup></script>
 
 <template>
-  <landing />
+  <router-view />
 </template>
 
 <style scoped></style>
