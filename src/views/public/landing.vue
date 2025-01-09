@@ -16,7 +16,7 @@
           </h1>
           <p>Partagez les tâches, gérez les dépenses et organisez la vie à plusieurs.</p>
           <div>
-            <app-button size="large">
+            <app-button rounded size="large">
               Découvrir
               <ArrowRightIcon class="h-4 w-4" />
             </app-button>

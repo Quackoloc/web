@@ -19,6 +19,11 @@
       default: 'filled',
       required: false,
     },
+    rounded: {
+      type: Boolean,
+      default: false,
+      required: false,
+    },
   })
 </script>
 
@@ -30,6 +35,7 @@
       'btn-neutral': color === 'neutral',
       'btn-outline': variant === 'outline',
       'btn-ghost': variant === 'ghost',
+      'rounded-full': rounded,
     }"
     class="btn"
   >
