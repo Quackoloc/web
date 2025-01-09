@@ -4,8 +4,6 @@
   import AppButton from '../app-button.vue';
 
   const showMenu = ref(false);
-
-  const navTo = (path: string) => router.pu;
 </script>
 
 <template>
