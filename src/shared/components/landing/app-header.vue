@@ -1,9 +1,11 @@
 <script lang="ts" setup>
-  import { ref } from 'vue'
-  import { Bars3Icon } from '@heroicons/vue/24/solid'
-  import AppButton from './app-button.vue'
+  import { ref } from 'vue';
+  import { Bars3Icon } from '@heroicons/vue/24/solid';
+  import AppButton from '../app-button.vue';
 
-  const showMenu = ref(false)
+  const showMenu = ref(false);
+
+  const navTo = (path: string) => router.pu;
 </script>
 
 <template>
@@ -44,7 +46,9 @@
       <router-link to="/register">
         <app-button rounded>S'inscrire</app-button>
       </router-link>
-      <app-button color="neutral" variant="outline">Se connecter</app-button>
+      <router-link to="/login">
+        <app-button color="neutral" variant="outline">Se connecter</app-button>
+      </router-link>
     </div>
   </div>
 </template>

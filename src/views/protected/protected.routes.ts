@@ -1,3 +1,3 @@
-import type { RouteRecordRaw } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router';
 
-export const protectedRoutes: Readonly<RouteRecordRaw[]> = []
+export const protectedRoutes: Readonly<RouteRecordRaw[]> = [];

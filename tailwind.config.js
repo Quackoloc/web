@@ -1,4 +1,4 @@
-import daisyui from 'daisyui'
+import daisyui from 'daisyui';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -9,7 +9,7 @@ export default {
   daisyui: {
     themes: [
       {
-        quackoloc: {
+        quackolocLight: {
           primary: '#fbbf24',
           secondary: '#3b82f6',
           accent: '#c084fc',
@@ -21,7 +21,20 @@ export default {
           error: '#dc2626',
         },
       },
+      {
+        quackolocDark: {
+          primary: '#fbbf24',
+          secondary: '#3b82f6',
+          accent: '#c084fc',
+          neutral: '#f6f6f6',
+          'base-100': '#292524',
+          info: '#00c9ff',
+          success: '#16a34a',
+          warning: '#fb923c',
+          error: '#dc2626',
+        },
+      },
     ],
   },
   plugins: [daisyui],
-}
+};

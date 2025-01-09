@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-  type ButtonSize = 'small' | 'large'
-  type ButtonColor = 'primary' | 'neutral'
-  type ButtonVariant = 'filled' | 'outline' | 'ghost'
+  type ButtonSize = 'small' | 'large';
+  type ButtonColor = 'primary' | 'neutral';
+  type ButtonVariant = 'filled' | 'outline' | 'ghost';
 
   defineProps({
     size: {
@@ -24,7 +24,7 @@
       default: false,
       required: false,
     },
-  })
+  });
 </script>
 
 <template>

@@ -1,5 +1,5 @@
-import Landing from './landing.vue'
-import type { RouteRecordRaw } from 'vue-router'
+import Landing from './landing.vue';
+import type { RouteRecordRaw } from 'vue-router';
 
 export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   { path: '', component: Landing },
@@ -11,4 +11,4 @@ export const publicRoutes: Readonly<RouteRecordRaw[]> = [
     path: '/register',
     component: () => import('./register.vue'),
   },
-]
+];
