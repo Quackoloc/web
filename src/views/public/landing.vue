@@ -8,6 +8,8 @@
     WrenchIcon,
   } from '@heroicons/vue/24/outline';
   import FeatureCard from '../../shared/components/landing/feature-card.vue';
+  import Faq from '../../shared/components/landing/faq.vue';
+  import AppFooter from '../../shared/components/landing/app-footer.vue';
 </script>
 
 <template>
@@ -39,6 +41,10 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="text-primary font-medium">Fonctionnalités</div>
       <h2 class="font-bold text-2xl md:text-4xl">Tout ce dont votre colocation a besoin</h2>
+      <p class="mt-4 text-neutral-500">
+        Simplifiez la vie en colocation grâce à Quackoloc pour organiser les tâches, suivre les
+        dépenses et partager les informations essentielles.
+      </p>
     </div>
     <div class="flex flex-col md:flex-row gap-6">
       <feature-card class="flex-1">
@@ -85,6 +91,17 @@
       </feature-card>
     </div>
   </div>
+  <div class="p-4 flex flex-col items-center gap-10">
+    <div class="text-center">
+      <div class="text-primary font-medium">FAQ</div>
+      <h2 class="font-bold text-2xl md:text-4x">Questions fréquentes</h2>
+      <p class="mt-4 text-neutral-500">
+        En vrai personne ne pose de questions mais c'est marrant de mettre ça et ça fait joli
+      </p>
+    </div>
+    <faq />
+  </div>
+  <app-footer />
 </template>
 
 <style scoped>

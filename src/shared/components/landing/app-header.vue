@@ -19,7 +19,7 @@
         <p class="text-xl font-medium">Quackoloc</p>
         <div class="gap-1 hidden md:flex">
           <app-button color="neutral" rounded variant="ghost">Fonctionnalités</app-button>
-          <app-button color="neutral" rounded variant="ghost">Tarifs</app-button>
+          <!--          <app-button color="neutral" rounded variant="ghost">Tarifs</app-button>-->
           <app-button color="neutral" rounded variant="ghost">FAQ</app-button>
         </div>
       </div>
@@ -39,7 +39,7 @@
   <div v-if="showMenu" class="fixed h-[100vh] w-[100vw] bg-white z-10 pt-16 p-4">
     <div class="mx-auto max-w-7xl flex flex-col gap-2">
       <app-button color="neutral" rounded variant="ghost">Fonctionnalités</app-button>
-      <app-button color="neutral" rounded variant="ghost">Tarifs</app-button>
+      <!--      <app-button color="neutral" rounded variant="ghost">Tarifs</app-button>-->
       <app-button color="neutral" rounded variant="ghost">À propos</app-button>
       <router-link to="/register">
         <app-button rounded>S'inscrire</app-button>
