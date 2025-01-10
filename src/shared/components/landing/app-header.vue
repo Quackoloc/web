@@ -4,6 +4,13 @@
   import AppButton from '../app-button.vue';
 
   const showMenu = ref(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 </script>
 
 <template>
@@ -18,9 +25,12 @@
         />
         <p class="text-xl font-medium">Quackoloc</p>
         <div class="gap-1 hidden md:flex">
-          <app-button color="neutral" rounded variant="ghost">Fonctionnalités</app-button>
-          <!--          <app-button color="neutral" rounded variant="ghost">Tarifs</app-button>-->
-          <app-button color="neutral" rounded variant="ghost">FAQ</app-button>
+          <app-button color="neutral" rounded variant="ghost" @click="scrollToSection('features')">
+            Fonctionnalités
+          </app-button>
+          <app-button color="neutral" rounded variant="ghost" @click="scrollToSection('faq')"
+            >FAQ</app-button
+          >
         </div>
       </div>
       <div class="hidden md:flex gap-2">

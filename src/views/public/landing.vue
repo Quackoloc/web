@@ -39,7 +39,7 @@
   </div>
   <div class="p-4 flex flex-col gap-10 mx-auto max-w-7xl md:my-32">
     <div class="flex flex-col items-center gap-1 text-center">
-      <div class="text-primary font-medium">Fonctionnalités</div>
+      <div id="features" class="text-primary font-medium">Fonctionnalités</div>
       <h2 class="font-bold text-2xl md:text-4xl">Tout ce dont votre colocation a besoin</h2>
       <p class="mt-4 text-neutral-500">
         Simplifiez la vie en colocation grâce à Quackoloc pour organiser les tâches, suivre les
@@ -93,7 +93,7 @@
   </div>
   <div class="p-4 flex flex-col items-center gap-10">
     <div class="text-center">
-      <div class="text-primary font-medium">FAQ</div>
+      <div id="faq" class="text-primary font-medium">FAQ</div>
       <h2 class="font-bold text-2xl md:text-4x">Questions fréquentes</h2>
       <p class="mt-4 text-neutral-500">
         En vrai personne ne pose de questions mais c'est marrant de mettre ça et ça fait joli
