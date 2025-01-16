@@ -1,14 +1,14 @@
-import Landing from './landing.vue';
+import Landing from './Landing.vue';
 import type { RouteRecordRaw } from 'vue-router';
 
 export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   { path: '', component: Landing },
   {
     path: '/login',
-    component: () => import('./login.vue'),
+    component: () => import('./Login.vue'),
   },
   {
     path: '/register',
-    component: () => import('./register.vue'),
+    component: () => import('./Register.vue'),
   },
 ];

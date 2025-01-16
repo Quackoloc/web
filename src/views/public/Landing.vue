@@ -1,15 +1,15 @@
 <script lang="ts" setup>
-  import AppButton from '../../shared/components/app-button.vue';
-  import AppHeader from '../../shared/components/landing/app-header.vue';
+  import AppButton from '../../shared/components/AppButton.vue';
+  import AppHeader from '../../shared/components/landing/AppHeader.vue';
   import {
     ArrowRightIcon,
     BanknotesIcon,
     CalendarDaysIcon,
     WrenchIcon,
   } from '@heroicons/vue/24/outline';
-  import FeatureCard from '../../shared/components/landing/feature-card.vue';
-  import Faq from '../../shared/components/landing/faq.vue';
-  import AppFooter from '../../shared/components/landing/app-footer.vue';
+  import FeatureCard from '../../shared/components/landing/FeatureCard.vue';
+  import Faq from '../../shared/components/landing/Faq.vue';
+  import AppFooter from '../../shared/components/landing/AppFooter.vue';
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
   import { ref } from 'vue';
   import { Bars3Icon } from '@heroicons/vue/24/solid';
-  import AppButton from '../app-button.vue';
+  import AppButton from '../AppButton.vue';
 
   const showMenu = ref(false);
 
