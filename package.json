@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/language-server": "^2.2.4",
     "@vue/tsconfig": "^0.7.0",
     "autoprefixer": "^10.4.20",
     "daisyui": "^4.12.23",
@@ -31,7 +32,7 @@
     "sass": "^1.83.4",
     "sass-loader": "^16.0.4",
     "tailwindcss": "^3.4.17",
-    "typescript": "~5.6.2",
+    "typescript": "^5.7.3",
     "vite": "^6.0.5",
     "vue-tsc": "^2.2.0"
   },
