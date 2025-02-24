@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1 {
+    @apply text-3xl font-medium;
+    @media (max-width: 768px) {
+      @apply text-2xl;
+    }
+  }
+
+  .app-padding {
+    @apply px-5 py-5;
+  }
+
+  .border {
+    @apply border-neutral-300;
+  }
+
+  .description {
+    @apply text-neutral-400 text-sm;
+
+  }
+}

@@ -1,15 +1,15 @@
 <script lang="ts" setup>
-  import AppButton from '../../shared/components/AppButton.vue';
-  import AppHeader from '../../shared/components/landing/AppHeader.vue';
+  import AppButton from '../../../shared/components/AppButton.vue';
+  import AppHeader from './components/AppHeader.vue';
   import {
     ArrowRightIcon,
     BanknotesIcon,
     CalendarDaysIcon,
     WrenchIcon,
   } from '@heroicons/vue/24/outline';
-  import FeatureCard from '../../shared/components/landing/FeatureCard.vue';
-  import Faq from '../../shared/components/landing/Faq.vue';
-  import AppFooter from '../../shared/components/landing/AppFooter.vue';
+  import FeatureCard from './components/FeatureCard.vue';
+  import Faq from './components/Faq.vue';
+  import AppFooter from './components/AppFooter.vue';
 </script>
 
 <template>
@@ -106,6 +106,6 @@
 
 <style scoped>
   .bg-pattern {
-    background: url('../../assets/grid-pattern.svg') no-repeat center center;
+    background: url('../../../assets/grid-pattern.svg') no-repeat center center;
   }
 </style>

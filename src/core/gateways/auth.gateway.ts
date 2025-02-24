@@ -16,6 +16,6 @@ export class AuthGateway {
   }
 
   async refreshAccessTokens(refreshToken: string): Promise<AccessTokenDto> {
-    return await apiClient.post('/auth/refresh-tokens', { refreshToken });
+    return await apiClient.post('/auth/refresh', { refreshToken });
   }
 }

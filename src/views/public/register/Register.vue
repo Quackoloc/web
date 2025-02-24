@@ -1,7 +1,6 @@
 <script lang="ts" setup>
-  import { authGateway } from '../../main.ts';
-  import AppButton from '../../shared/components/AppButton.vue';
-  import { router } from '../../config/router.config.ts';
+  import { authGateway } from '../../../main.ts';
+  import { router } from '../../../config/router.config.ts';
 
   const onSubmit = async () => {
     const userToCreate = {
@@ -21,7 +20,8 @@
 </script>
 
 <template>
-  <app-button @click="onSubmit">Submit</app-button>
+  <!--  <app-button @click="onSubmit">Submit</app-button>-->
+  Not available for the moment
 </template>
 
 <style scoped></style>

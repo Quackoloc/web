@@ -1,7 +1,7 @@
 <script lang="ts" setup>
   import { ref } from 'vue';
   import { Bars3Icon } from '@heroicons/vue/24/solid';
-  import AppButton from '../AppButton.vue';
+  import AppButton from '../../../../shared/components/AppButton.vue';
 
   const showMenu = ref(false);
 
@@ -29,8 +29,8 @@
             Fonctionnalités
           </app-button>
           <app-button color="neutral" rounded variant="ghost" @click="scrollToSection('faq')"
-            >FAQ</app-button
-          >
+            >FAQ
+          </app-button>
         </div>
       </div>
       <div class="hidden md:flex gap-2">

@@ -1,1 +1,37 @@
-{}
+{
+  "login": {
+    "title": "Connexion"
+  },
+  "onboarding": {
+    "actions": {
+      "back": "Retour",
+      "create": "Créer la colocation",
+      "join": "Rejoidre la colocation",
+      "next": "Suivant"
+    },
+    "join-step": {
+      "description": "Entre un lien d'invitation ci-dessous pour rejoindre une colocation existante.",
+      "link": {
+        "label": "Lien d'invitation",
+        "placeholder": "Ex: https://quackoloc.fr/invite/123456789"
+      },
+      "title": "Rejoindre une colocation déjà existante !"
+    },
+    "set-informations-step": {
+      "colocation-address": {
+        "label": "Où se trouve votre colocation ?",
+        "placeholder": "Ex: 42 Rue des Palmiers, 75012 Paris"
+      },
+      "colocation-title": {
+        "label": "Quel est le nom de votre colocation ?",
+        "placeholder": "Ex: La Casa des Canards"
+      },
+      "title": "Dites-nous en plus à propos de votre colocation."
+    },
+    "usage-step": {
+      "create-colocation": "Je créer ma colocation",
+      "join-colocation": "Je rejoins une colocation",
+      "title": "Comment souhaitez vous utiliser Quackoloc ?"
+    }
+  }
+}

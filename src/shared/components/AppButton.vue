@@ -24,6 +24,11 @@
       default: false,
       required: false,
     },
+    block: {
+      type: Boolean,
+      default: false,
+      required: false,
+    },
   });
 </script>
 
@@ -36,6 +41,7 @@
       'btn-outline': variant === 'outline',
       'btn-ghost': variant === 'ghost',
       'rounded-full': rounded,
+      'btn-block': block,
     }"
     class="btn"
   >

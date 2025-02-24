@@ -1,20 +1,16 @@
 import { createApp } from 'vue';
-import './style.css';
+import './style.scss';
 import App from './App.vue';
 import { pinia } from './config/pinia.config.ts';
-import { i18n } from './config/i18n.config.ts';
 import { router } from './config/router.config.ts';
-import { AuthGateway } from './core/gateways/auth.gateway.ts';
-import { UserGateway } from './core/gateways/user.gateway.ts';
+import { i18n } from './config/i18n.config.ts';
 import { useAuthStore } from './core/store/auth.store.ts';
 import {
   getAuthTokenFromCookies,
   saveAuthTokensInCookies,
   shouldReloadToken,
 } from './core/utils/auth.utils.ts';
-
-export const authGateway = new AuthGateway();
-export const userGateway = new UserGateway();
+import { authGateway } from './config/gateways.config.ts';
 
 async function bootstrap() {
   const app = createApp(App);

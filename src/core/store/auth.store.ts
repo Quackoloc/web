@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia';
 import type { Nullable } from '../types/nullable.type.ts';
 import type { UserDto } from '../dtos/user.dto.ts';
-import { userGateway } from '../../main.ts';
 import { apiClient } from '../../config/axios.config.ts';
 import { shouldReloadToken } from '../utils/auth.utils.ts';
+import { userGateway } from '../../config/gateways.config.ts';
 
 interface AuthStoreInterface {
   accessToken: Nullable<string>;
