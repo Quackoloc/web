@@ -1,25 +1,71 @@
 import type { RouteRecordRaw } from 'vue-router';
-import { useAuthStore } from '../../core/store/auth.store.ts';
 import { router } from '../../config/router.config.ts';
+import { colocationStore } from '../../core/store/colocation.store.ts';
 
-export function checkIfUserHasColocation() {
-  const authStore = useAuthStore();
-  const user = authStore.connectedUser;
-  if (!user?.colocation) {
+function checkIfUserHasColocation() {
+  if (!colocationStore.colocation) {
     void router.push('/onboarding');
+  }
+}
+
+function checkIfUserHasNoColocation() {
+  console.log(colocationStore.colocation);
+  if (colocationStore.colocation) {
+    void router.push('/app');
   }
 }
 
 export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
   {
     path: '/app',
-    component: () => import('./dashboard/index.vue'),
+    component: () => import('./Board.vue'),
     meta: { requiresAuth: true },
     beforeEnter: checkIfUserHasColocation,
+    children: [
+      {
+        path: 'tasks',
+        component: () => import('./Tasks.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: 'shared-expenses',
+        component: () => import('./SharedExpenses.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: 'settings',
+        component: () => import('./ColocationSettings.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: 'members',
+        component: () => import('./ColocationMembers.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: 'documents',
+        component: () => import('./ColocationDocuments.vue'),
+        meta: { requiresAuth: true },
+      },
+    ],
   },
   {
     path: '/onboarding',
-    component: () => import('./onboarding/index.vue'),
+    component: () => import('./Onboarding.vue'),
     meta: { requiresAuth: true },
+    children: [
+      {
+        path: 'create',
+        component: () => import('./CreateColocation.vue'),
+        meta: { requiresAuth: true },
+        beforeEnter: checkIfUserHasNoColocation,
+      },
+      {
+        path: 'join',
+        component: () => import('./JoinColocation.vue'),
+        meta: { requiresAuth: true },
+        beforeEnter: checkIfUserHasNoColocation,
+      },
+    ],
   },
 ];

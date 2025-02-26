@@ -42,7 +42,7 @@ export default {
           secondary: '#3b82f6',
           accent: '#c084fc',
           neutral: '#f6f6f6',
-          'base-100': '#292524',
+          'base-100': '#000',
           info: '#00c9ff',
           success: '#16a34a',
           warning: '#fb923c',

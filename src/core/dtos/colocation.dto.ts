@@ -6,5 +6,6 @@ export type ColocationDto = {
   title: string;
   address: string;
   members: UserDto[];
+  backgroundImage: string;
   pendingMembers: PendingMembersDto[];
 };

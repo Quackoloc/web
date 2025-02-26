@@ -5,6 +5,17 @@ import type { TokensDto } from '../dtos/tokens.dto.ts';
 import type { AccessTokenDto } from '../dtos/access-token.dto.ts';
 
 export class AuthGateway {
+  private static instance: AuthGateway;
+
+  private constructor() {}
+
+  static getInstance(): AuthGateway {
+    if (!AuthGateway.instance) {
+      AuthGateway.instance = new AuthGateway();
+    }
+    return AuthGateway.instance;
+  }
+
   async login(email: string, password: string): Promise<TokensDto> {
     const response = await apiClient.post<TokensDto>('/auth/login', { email, password });
     return response.data;

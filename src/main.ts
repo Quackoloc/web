@@ -10,13 +10,13 @@ import {
   saveAuthTokensInCookies,
   shouldReloadToken,
 } from './core/utils/auth.utils.ts';
-import { authGateway } from './config/gateways.config.ts';
+import { authGateway, colocationGateway } from './config/gateways.config.ts';
+import { colocationStore } from './core/store/colocation.store.ts';
 
 async function bootstrap() {
   const app = createApp(App);
 
   app.use(pinia);
-  app.use(router);
   app.use(i18n);
 
   const authStore = useAuthStore();
@@ -27,6 +27,7 @@ async function bootstrap() {
     authStore.setRefreshToken(tokens.refreshToken);
     saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
     await authStore.reloadIdentity();
+    colocationStore.colocation = await colocationGateway.get();
   }
 
   if (tokens && shouldReloadToken(tokens.accessToken) && !shouldReloadToken(tokens.refreshToken)) {
@@ -37,7 +38,10 @@ async function bootstrap() {
     await authStore.reloadIdentity();
   }
 
+  // init router after loading identity to be sure to have the connected user before loading routes
+  app.use(router);
+
   app.mount('#app');
 }
 
-bootstrap();
+void bootstrap();

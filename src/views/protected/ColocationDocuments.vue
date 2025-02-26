@@ -1,5 +1,5 @@
 <script setup lang="ts"></script>
 
-<template>app</template>
+<template>Colocation documents</template>
 
 <style scoped></style>
