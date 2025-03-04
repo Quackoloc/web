@@ -17,7 +17,11 @@
 <template>
   <AppDropdown positionX="dropdown-right" positionY="dropdown-end">
     <template #button>
-      <img :src="connectedUser?.avatar" alt="avatar" class="w-full aspect-square rounded-full" />
+      <img
+        :src="connectedUser?.avatar"
+        alt="avatar"
+        class="w-full aspect-square rounded-full border"
+      />
     </template>
     <div class="flex items-center gap-2 pb-2">
       <img :src="connectedUser?.avatar" alt="avatar" class="w-10 aspect-square rounded-full" />

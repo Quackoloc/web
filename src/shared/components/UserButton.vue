@@ -6,7 +6,7 @@
 
 <template>
   <button>
-    <img :src="user?.avatar" alt="avatar" class="w-full aspect-square rounded-full border p-1" />
+    <img :src="user?.avatar" alt="avatar" class="w-full aspect-square rounded-full border" />
   </button>
 </template>
 

@@ -20,7 +20,7 @@
 </script>
 
 <template>
-  <div class="w-20 bg-base-100 h-full p-4 border-r flex flex-col justify-between">
+  <div class="w-20 h-full p-4 border-r flex flex-col justify-between">
     <div>
       <ColocationImageButton
         :image-url="colocation.backgroundImage"
@@ -32,44 +32,43 @@
 
     <UserActionCard />
   </div>
-  <div class="w-64 bg-base-100 h-full py-4 border-r flex flex-col">
+  <div class="min-w-64 h-full py-4 flex flex-col">
     <div class="px-4 mb-4">
       <p class="font-bold">{{ colocation.title }}</p>
-      <p class="text-neutral-500 text-xs">{{ colocation.address }}</p>
     </div>
 
-    <ul class="px-4 menu rounded-box w-full p-0">
+    <ul class="px-2 menu rounded-box w-full p-0">
       <li @click="navigateTo('/app/tasks')">
-        <a class="p-2">
+        <a class="p-2 text-neutral-600">
           <HomeIcon class="h-5 w-5" />
           Répartitions des tâches
         </a>
       </li>
       <li @click="navigateTo('/app/shared-expenses')">
-        <a class="p-2">
+        <a class="p-2 text-neutral-600">
           <BanknotesIcon class="h-5 w-5" />
           Dépenses partagées
         </a>
       </li>
     </ul>
     <div class="h-px w-full bg-neutral-200 my-4"></div>
-    <ul class="px-4 menu rounded-box w-full p-0">
-      <li @click="navigateTo('/app/settings')">
-        <a class="p-2">
-          <Cog6ToothIcon class="h-5 w-5" />
-          Paramètres
-        </a>
-      </li>
+    <ul class="px-2 menu rounded-box w-full p-0">
       <li @click="navigateTo('/app/members')">
-        <a class="p-2">
+        <a class="p-2 text-neutral-600">
           <UserIcon class="h-5 w-5" />
           Membres
         </a>
       </li>
       <li @click="navigateTo('/app/documents')">
-        <a class="p-2">
+        <a class="p-2 text-neutral-600">
           <DocumentIcon class="h-5 w-5" />
           Documents
+        </a>
+      </li>
+      <li @click="navigateTo('/app/settings')">
+        <a class="p-2 text-neutral-600">
+          <Cog6ToothIcon class="h-5 w-5" />
+          Paramètres
         </a>
       </li>
     </ul>

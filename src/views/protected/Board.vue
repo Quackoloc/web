@@ -5,7 +5,9 @@
 <template>
   <div class="flex h-[100vh] w-[100-vw]">
     <LayoutProtected />
-    <router-view />
+    <div class="m-4 p-2 rounded-lg w-full bg-white border">
+      <router-view />
+    </div>
   </div>
 </template>
 
