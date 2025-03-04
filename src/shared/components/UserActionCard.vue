@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { useAuthStore } from '../../core/store/auth.store.ts';
-  import AppDropdown from './AppDropdown.vue';
   import { useTranslate } from '../composables/use-translate.composable.ts';
   import { ArrowLeftStartOnRectangleIcon, Cog6ToothIcon } from '@heroicons/vue/24/outline';
 
@@ -15,34 +14,29 @@
 </script>
 
 <template>
-  <AppDropdown positionX="dropdown-right" positionY="dropdown-end">
-    <template #button>
+  <div class="dropdown dropdown-right dropdown-end">
+    <div tabindex="0" role="button">
       <img
         :src="connectedUser?.avatar"
         alt="avatar"
-        class="w-full aspect-square rounded-full border"
+        class="w-full aspect-square rounded-full border border-neutral-300"
       />
-    </template>
-    <div class="flex items-center gap-2 pb-2">
-      <img :src="connectedUser?.avatar" alt="avatar" class="w-10 aspect-square rounded-full" />
-      <div class="flex flex-col">
-        <p class="font-medium">{{ connectedUser?.firstname }} {{ connectedUser?.lastname }}</p>
-        <p class="text-xs text-neutral-500">{{ connectedUser?.email }}</p>
-      </div>
     </div>
-    <li>
-      <a>
-        <Cog6ToothIcon class="h-5 w-5" />
-        {{ translate('usercard.settings') }}</a
-      >
-    </li>
-    <li @click="logout">
-      <a>
-        <ArrowLeftStartOnRectangleIcon class="h-5 w-5" />
-        {{ translate('usercard.logout') }}
-      </a>
-    </li>
-  </AppDropdown>
+    <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+      <li>
+        <a>
+          <Cog6ToothIcon class="h-5 w-5" />
+          {{ translate('usercard.settings') }}</a
+        >
+      </li>
+      <li @click="logout">
+        <a>
+          <ArrowLeftStartOnRectangleIcon class="h-5 w-5" />
+          {{ translate('usercard.logout') }}
+        </a>
+      </li>
+    </ul>
+  </div>
 </template>
 
 <style scoped></style>

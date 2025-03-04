@@ -27,7 +27,7 @@
 </script>
 
 <template>
-  <div :class="['dropdown', 'relative', dropdownPosition]">
+  <div :class="['dropdown', dropdownPosition]">
     <div tabindex="0" role="button" @click="toggleDropdown">
       <slot name="button">Click</slot>
     </div>
@@ -35,7 +35,7 @@
     <ul
       v-show="isOpen"
       tabindex="0"
-      class="dropdown-content menu bg-base-100 rounded-box z-[1] w-56 p-2 ml-2 shadow absolute"
+      class="dropdown-content menu bg-base-100 rounded-box z-1 w-56 p-2 ml-2 shadow absolute"
     >
       <slot />
     </ul>

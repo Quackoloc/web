@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import './style.scss';
+import './style.css';
 import App from './App.vue';
 import { pinia } from './config/pinia.config.ts';
 import { router } from './config/router.config.ts';
