@@ -13,7 +13,7 @@
       <img
         :src="props.imageUrl"
         :alt="props.colocationName"
-        class="w-full aspect-square rounded-xl border border-neutral-300 p-1"
+        class="w-full aspect-square rounded-xl border border-neutral-300"
       />
     </button>
   </div>

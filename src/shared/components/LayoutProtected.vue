@@ -26,7 +26,7 @@
         :image-url="colocation.backgroundImage"
         :colocation-name="colocation.title"
       />
-      <div class="h-px w-full bg-neutral-200 my-4"></div>
+      <div class="h-px w-full bg-neutral-200 my-2"></div>
       <UserButton v-for="member in colocation.members" :user="member" />
     </div>
 
