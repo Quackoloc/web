@@ -1,7 +1,9 @@
 <script lang="ts" setup></script>
 
 <template>
-  <router-view />
+  <UApp>
+    <router-view />
+  </UApp>
 </template>
 
 <style scoped></style>

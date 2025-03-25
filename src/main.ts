@@ -12,6 +12,7 @@ import {
 } from './core/utils/auth.utils.ts';
 import { authGateway, colocationGateway } from './config/gateways.config.ts';
 import { colocationStore } from './core/store/colocation.store.ts';
+import ui from '@nuxt/ui/vue-plugin';
 
 async function bootstrap() {
   const app = createApp(App);
@@ -40,6 +41,7 @@ async function bootstrap() {
 
   // init router after loading identity to be sure to have the connected user before loading routes
   app.use(router);
+  app.use(ui);
 
   app.mount('#app');
 }
