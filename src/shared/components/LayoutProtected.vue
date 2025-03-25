@@ -20,15 +20,17 @@
 </script>
 
 <template>
-  <div class="w-20 h-full p-3 border-r border-neutral-300 flex flex-col justify-between">
+  <div class="w-20 h-full p-3 border-r border-base-300 flex flex-col justify-between">
     <div>
       <ColocationImageButton
         :image-url="colocation.backgroundImage"
         :colocation-name="colocation.title"
       />
-      <div class="h-px w-full bg-neutral-200 my-2"></div>
+      <div class="h-px w-full bg-base-800 my-2"></div>
       <UserButton v-for="member in colocation.members" :user="member" />
     </div>
+
+    <input type="checkbox" value="dark" class="toggle theme-controller" />
 
     <UserActionCard />
   </div>

@@ -3,9 +3,9 @@
 </script>
 
 <template>
-  <div class="flex h-[100vh] w-[100-vw] bg-neutral-100">
+  <div class="flex h-[100vh] w-[100-vw] bg-base-200">
     <LayoutProtected />
-    <div class="m-4 p-2 rounded-lg w-full bg-white border border-neutral-300">
+    <div class="m-4 p-2 rounded-lg w-full bg-base-100 shadow-sm">
       <router-view />
     </div>
   </div>

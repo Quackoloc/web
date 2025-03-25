@@ -16,11 +16,11 @@
 <template>
   <div class="dropdown dropdown-right dropdown-end">
     <div tabindex="0" role="button">
-      <img
-        :src="connectedUser?.avatar"
-        alt="avatar"
-        class="w-full aspect-square rounded-full border border-neutral-300"
-      />
+      <div class="avatar avatar-online">
+        <div class="w-full rounded-full">
+          <img :src="connectedUser?.avatar" alt="User avatar" />
+        </div>
+      </div>
     </div>
     <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
       <li>
