@@ -1,4 +1,5 @@
 import type { ColocationDto } from './colocation.dto.ts';
+import type { Nullable } from '../types/nullable.type.ts';
 
 export type UserDto = {
   id: number;
@@ -6,5 +7,5 @@ export type UserDto = {
   firstname: string;
   lastname: string;
   avatar: string;
-  colocation: ColocationDto;
+  colocation: Nullable<ColocationDto>;
 };

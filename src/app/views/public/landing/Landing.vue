@@ -106,6 +106,6 @@
 
 <style scoped>
   .bg-pattern {
-    background: url('../../../assets/grid-pattern.svg') no-repeat center center;
+    background: url('../../../../assets/grid-pattern.svg') no-repeat center center;
   }
 </style>

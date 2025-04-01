@@ -1,17 +1,17 @@
 import { createApp } from 'vue';
 import './style.css';
-import App from './App.vue';
+import App from './app/App.vue';
 import { pinia } from './config/pinia.config.ts';
 import { router } from './config/router.config.ts';
 import { i18n } from './config/i18n.config.ts';
-import { useAuthStore } from './core/store/auth.store.ts';
+import { useAuthStore } from './app/core/store/auth.store.ts';
 import {
   getAuthTokenFromCookies,
   saveAuthTokensInCookies,
   shouldReloadToken,
-} from './core/utils/auth.utils.ts';
+} from './app/core/utils/auth.utils.ts';
 import { authGateway, colocationGateway } from './config/gateways.config.ts';
-import { colocationStore } from './core/store/colocation.store.ts';
+import { colocationStore } from './app/core/store/colocation.store.ts';
 import ui from '@nuxt/ui/vue-plugin';
 
 async function bootstrap() {

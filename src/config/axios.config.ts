@@ -1,5 +1,5 @@
 import axios, { HttpStatusCode } from 'axios';
-import { useAuthStore } from '../core/store/auth.store.ts';
+import { useAuthStore } from '../app/core/store/auth.store.ts';
 
 export const apiClient = axios.create({
   baseURL: 'http://localhost:3000',

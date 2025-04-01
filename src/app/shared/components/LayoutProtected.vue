@@ -9,7 +9,7 @@
     HomeIcon,
     UserIcon,
   } from '@heroicons/vue/24/outline';
-  import { router } from '../../config/router.config.ts';
+  import { router } from '../../../config/router.config.ts';
   import UserButton from './UserButton.vue';
 
   const { colocation } = colocationStore;

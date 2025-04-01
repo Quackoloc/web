@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-  import { useAuthStore } from '../../../core/store/auth.store.ts';
+  import { useAuthStore } from '../../core/store/auth.store.ts';
   import { router } from '../../../config/router.config.ts';
-  import { saveAuthTokensInCookies } from '../../../core/utils/auth.utils.ts';
+  import { saveAuthTokensInCookies } from '../../core/utils/auth.utils.ts';
   import { ref } from 'vue';
   import { authGateway } from '../../../config/gateways.config.ts';
-  import { useTranslate } from '../../../shared/composables/use-translate.composable.ts';
+  import { useTranslate } from '../../shared/composables/use-translate.composable.ts';
 
   const authStore = useAuthStore();
   const { translate } = useTranslate();
@@ -22,7 +22,7 @@
         authStore.setRefreshToken(tokens.refreshToken);
         saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
         authStore.reloadIdentity().then(() => {
-          router.push('/app');
+          void router.push('/app');
         });
       })
       .catch(() => {});

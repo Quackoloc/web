@@ -1,0 +1,10 @@
+import { apiClient } from '../../../../config/axios.config.ts';
+import type { UserDto } from '../../dtos/user.dto.ts';
+import { UserGateway } from '../../port/user.gateway.ts';
+
+export class HttpUserGateway extends UserGateway {
+  async reloadIdentity(): Promise<UserDto> {
+    const response = await apiClient.get<UserDto>('/users/me');
+    return response.data;
+  }
+}

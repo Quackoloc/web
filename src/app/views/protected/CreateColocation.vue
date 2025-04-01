@@ -3,7 +3,7 @@
   import AppTextInput from '../../shared/components/AppTextInput.vue';
   import { useTranslate } from '../../shared/composables/use-translate.composable.ts';
   import AppButton from '../../shared/components/AppButton.vue';
-  import { colocationGateway } from '../../config/gateways.config.ts';
+  import { colocationGateway } from '../../../config/gateways.config.ts';
   import type { CreateColocationDto } from '../../core/dtos/create-colocation.dto.ts';
 
   const { translate } = useTranslate();
