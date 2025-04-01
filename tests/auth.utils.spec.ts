@@ -3,7 +3,7 @@ import {
   getAuthTokenFromCookies,
   removeAuthTokensFromCookies,
   saveAuthTokensInCookies,
-} from '../../../src/app/core/utils/auth.utils';
+} from '../src/app/core/utils/auth.utils';
 
 vi.mock('../utils/utils', () => ({
   decodeJwt: vi.fn(() => ({ exp: 1700000000 })),

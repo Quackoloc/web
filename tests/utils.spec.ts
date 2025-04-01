@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  decodeJwt,
-  fromUnix,
-  getExpirationDate,
-  isInFuture,
-} from '../../../src/app/core/utils/utils';
+import { decodeJwt, fromUnix, getExpirationDate, isInFuture } from '../src/app/core/utils/utils';
 
 describe('utils functions', () => {
   describe('decodeJwt', () => {
