@@ -1,26 +1,37 @@
 import type { RouteRecordRaw } from 'vue-router';
 import { router } from '../../config/router.config.ts';
-import { colocationStore } from '../core/store/colocation.store.ts';
+import { useColocationStore } from '../core/stores/colocation.store.ts';
+import { colocationGateway } from '../../config/gateways.config.ts';
 
 function checkIfUserHasColocation() {
-  if (!colocationStore.colocation) {
+  const colocationStore = useColocationStore();
+  if (!colocationStore.colocations.length) {
     void router.push('/onboarding');
   }
 }
 
 function checkIfUserHasNoColocation() {
-  console.log(colocationStore.colocation);
-  if (colocationStore.colocation) {
+  const colocationStore = useColocationStore();
+  if (colocationStore.colocations.length) {
     void router.push('/app');
   }
+}
+
+async function checkIfColocationStoreHasBeenInitialized() {
+  const colocationStore = useColocationStore();
+  if (!colocationStore.colocationLoaded) {
+    const colocations = await colocationGateway.get();
+    colocationStore.setColocations([colocations]);
+  }
+  return true;
 }
 
 export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
   {
     path: '/app',
-    component: () => import('./protected/Board.vue'),
+    component: () => import('./protected/App.vue'),
     meta: { requiresAuth: true },
-    beforeEnter: checkIfUserHasColocation,
+    beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
     children: [
       {
         path: 'tasks',

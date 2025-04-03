@@ -1,4 +1,4 @@
-import { UserGateway } from '../../port/user.gateway.ts';
+import { UserGateway } from '../../ports/user.gateway.ts';
 import type { UserDto } from '../../dtos/user.dto.ts';
 
 export class InMemoryUserGateway extends UserGateway {

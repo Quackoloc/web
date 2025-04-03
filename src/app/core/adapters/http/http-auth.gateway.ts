@@ -3,7 +3,7 @@ import type { CreateUserDto } from '../../dtos/create-user.dto.ts';
 import type { UserDto } from '../../dtos/user.dto.ts';
 import type { TokensDto } from '../../dtos/tokens.dto.ts';
 import type { AccessTokenDto } from '../../dtos/access-token.dto.ts';
-import { AuthGateway } from '../../port/auth.gateway.ts';
+import { AuthGateway } from '../../ports/auth.gateway.ts';
 
 export class HttpAuthGateway extends AuthGateway {
   constructor() {

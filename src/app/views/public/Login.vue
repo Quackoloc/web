@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import { useAuthStore } from '../../core/store/auth.store.ts';
+  import { useAuthStore } from '../../core/stores/auth.store.ts';
   import { router } from '../../../config/router.config.ts';
   import { saveAuthTokensInCookies } from '../../core/utils/auth.utils.ts';
   import { ref } from 'vue';

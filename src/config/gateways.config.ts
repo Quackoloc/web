@@ -1,9 +1,9 @@
-import { HttpColocationGateway } from '../app/core/adapter/http/http-colocation.gateway.ts';
-import { UserGateway } from '../app/core/port/user.gateway.ts';
-import { AuthGateway } from '../app/core/port/auth.gateway.ts';
-import { InMemoryAuthGateway } from '../app/core/adapter/in-memory/in-memory-auth.gateway.ts';
-import { InMemoryUserGateway } from '../app/core/adapter/in-memory/in-memory-user.gateway.ts';
+import { HttpColocationGateway } from '../app/core/adapters/http/http-colocation.gateway.ts';
+import { UserGateway } from '../app/core/ports/user.gateway.ts';
+import { AuthGateway } from '../app/core/ports/auth.gateway.ts';
+import { HttpAuthGateway } from '../app/core/adapters/http/http-auth.gateway.ts';
+import { HttpUserGateway } from '../app/core/adapters/http/http-user.gateway.ts';
 
-export const authGateway = AuthGateway.getInstance(InMemoryAuthGateway);
-export const userGateway = UserGateway.getInstance(InMemoryUserGateway);
+export const authGateway = AuthGateway.getInstance(HttpAuthGateway);
+export const userGateway = UserGateway.getInstance(HttpUserGateway);
 export const colocationGateway = HttpColocationGateway.getInstance(HttpColocationGateway);

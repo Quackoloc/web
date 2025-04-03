@@ -1,7 +1,7 @@
 import type { CreateColocationDto } from '../../dtos/create-colocation.dto.ts';
 import type { ColocationDto } from '../../dtos/colocation.dto.ts';
 import { apiClient } from '../../../../config/axios.config.ts';
-import { ColocationGateway } from '../../port/colocation.gateway.ts';
+import { ColocationGateway } from '../../ports/colocation.gateway.ts';
 
 export class HttpColocationGateway extends ColocationGateway {
   constructor() {

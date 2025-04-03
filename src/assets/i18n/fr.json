@@ -1,21 +1,10 @@
 {
-  "login": {
-    "title": "Connexion"
-  },
-  "onboarding": {
-    "create": {
-      "form": {
-        "address-label": "Où se trouve votre colocation ?",
-        "address-placeholder": "Ex: 2 rue jean artus",
-        "submit": "Créer ma colocation",
-        "title-label": "Comment s'appelle votre colocation ?",
-        "title-placeholder": "Ex: Résidence Mozart"
-      },
-      "title": "Créer une colocation"
-    }
-  },
-  "usercard": {
-    "logout": "Déconnexion",
-    "settings": "Paramètres"
+  "layout": {
+    "overview": "Vue d'ensemble",
+    "settings": "Paramètres",
+    "documents": "Documents",
+    "shared-expenses": "Dépenses partagées",
+    "help": "Besoin d'aide ?",
+    "members": "Membres"
   }
 }
