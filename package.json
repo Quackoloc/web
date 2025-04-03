@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
+    "@nuxt/ui": "^3.0.1",
     "@tailwindcss/vite": "^4.0.9",
     "@testing-library/jest-dom": "^6.6.3",
     "axios": "^1.7.9",
-    "daisyui": "^5.0.0",
     "jsdom": "^26.0.0",
     "pinia": "^2.2.6",
     "sitemap": "^8.0.0",

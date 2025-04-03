@@ -1,17 +1,18 @@
 import { createApp } from 'vue';
 import './style.css';
-import App from './App.vue';
+import App from './app/App.vue';
 import { pinia } from './config/pinia.config.ts';
 import { router } from './config/router.config.ts';
 import { i18n } from './config/i18n.config.ts';
-import { useAuthStore } from './core/store/auth.store.ts';
+import { useAuthStore } from './app/core/stores/auth.store.ts';
 import {
   getAuthTokenFromCookies,
   saveAuthTokensInCookies,
   shouldReloadToken,
-} from './core/utils/auth.utils.ts';
-import { authGateway, colocationGateway } from './config/gateways.config.ts';
-import { colocationStore } from './core/store/colocation.store.ts';
+} from './app/core/utils/auth.utils.ts';
+import { authGateway } from './config/gateways.config.ts';
+import ui from '@nuxt/ui/vue-plugin';
+import { useColocationStore } from './app/core/stores/colocation.store.ts';
 
 async function bootstrap() {
   const app = createApp(App);
@@ -20,6 +21,7 @@ async function bootstrap() {
   app.use(i18n);
 
   const authStore = useAuthStore();
+  const colocationStore = useColocationStore();
   const tokens = getAuthTokenFromCookies();
 
   if (tokens && !shouldReloadToken(tokens.accessToken)) {
@@ -27,7 +29,6 @@ async function bootstrap() {
     authStore.setRefreshToken(tokens.refreshToken);
     saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
     await authStore.reloadIdentity();
-    colocationStore.colocation = await colocationGateway.get();
   }
 
   if (tokens && shouldReloadToken(tokens.accessToken) && !shouldReloadToken(tokens.refreshToken)) {
@@ -38,8 +39,14 @@ async function bootstrap() {
     await authStore.reloadIdentity();
   }
 
+  // if (authStore.connectedUser) {
+  //   const colocations = await colocationGateway.get();
+  //   colocationStore.setColocations([colocations]);
+  // }
+
   // init router after loading identity to be sure to have the connected user before loading routes
   app.use(router);
+  app.use(ui);
 
   app.mount('#app');
 }

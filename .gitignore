@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# NuxtUI
+auto-imports.d.ts
+components.d.ts

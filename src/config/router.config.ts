@@ -1,7 +1,7 @@
-import { publicRoutes } from '../views/public/public.routes.ts';
-import { protectedRoutes } from '../views/protected/protected.routes.ts';
+import { publicRoutes } from '../app/views/public.routes.ts';
+import { protectedRoutes } from '../app/views/protected.routes.ts';
 import { createRouter, createWebHistory } from 'vue-router';
-import { useAuthStore } from '../core/store/auth.store.ts';
+import { useAuthStore } from '../app/core/stores/auth.store.ts';
 
 const routes = [...publicRoutes, ...protectedRoutes];
 
