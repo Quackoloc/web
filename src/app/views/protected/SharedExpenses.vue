@@ -1,5 +1,5 @@
 <script setup lang="ts"></script>
 
-<template>shared expenses</template>
+<template>Shared expenses</template>
 
 <style scoped></style>

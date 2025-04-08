@@ -1,4 +1,4 @@
-import type { RouteRecordRaw } from 'vue-router';
+import type { RouteLocationNormalized, RouteRecordRaw } from 'vue-router';
 import { router } from '../../config/router.config.ts';
 import { useColocationStore } from '../core/stores/colocation.store.ts';
 import { colocationGateway } from '../../config/gateways.config.ts';
@@ -22,22 +22,33 @@ async function checkIfColocationStoreHasBeenInitialized() {
   if (!colocationStore.colocationLoaded) {
     const colocations = await colocationGateway.get();
     colocationStore.setColocations([colocations]);
+    colocationStore.setColocationLoaded(true);
   }
   return true;
 }
 
+async function setSelectedColocation(to: RouteLocationNormalized) {
+  const colocationStore = useColocationStore();
+  colocationStore.setSelectedColocation(Number(to.params.colocationId));
+}
+
 export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
   {
-    path: '/app',
-    component: () => import('./protected/App.vue'),
+    path: '/colocations',
+    component: () => import('./protected/ColocationsList.vue'),
     meta: { requiresAuth: true },
     beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
+  },
+  {
+    path: '/colocations/:colocationId',
+    component: () => import('./protected/Colocation.vue'),
+    beforeEnter: [
+      checkIfColocationStoreHasBeenInitialized,
+      checkIfUserHasColocation,
+      setSelectedColocation,
+    ],
+    meta: { requiresAuth: true },
     children: [
-      {
-        path: 'tasks',
-        component: () => import('./protected/Tasks.vue'),
-        meta: { requiresAuth: true },
-      },
       {
         path: 'shared-expenses',
         component: () => import('./protected/SharedExpenses.vue'),

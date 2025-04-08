@@ -1,13 +1,19 @@
 <script setup lang="ts">
-  import UserCard from './UserCard.vue';
   import { useColorMode } from '@vueuse/core';
+  import { ref } from 'vue';
 
   const mode = useColorMode();
+  const openMenu = ref(false);
 </script>
 
 <template>
-  <div class="flex flex-col-reverse p-3">
-    <UserCard />
+  <div class="w-full flex p-3 md:hidden">
+    <UButton
+      variant="outline"
+      color="neutral"
+      icon="i-lucide-align-justify"
+      @click="openMenu = true"
+    />
   </div>
 </template>
 

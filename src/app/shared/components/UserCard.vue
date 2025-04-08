@@ -52,8 +52,9 @@
       content: 'w-48',
     }"
   >
-    <button class="w-full flex items-center gap-2 p-1">
+    <button class="flex items-center gap-2 w-full bg-neutral-900 p-2 rounded light:bg-neutral-100">
       <UAvatar size="xl" :src="connectedUser?.avatar" />
+      <p class="font-semibold">{{ connectedUser?.firstname + ' ' + connectedUser?.lastname }}</p>
     </button>
   </UDropdownMenu>
 </template>

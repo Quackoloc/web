@@ -18,10 +18,8 @@ export const useColocationStore = defineStore('colocation', {
   actions: {
     setColocations(colocations: ColocationDto[]) {
       this.colocations = colocations;
-      // While we only have one colocation for now we can set the first one as selected
-      this.selectColocation(colocations[0].id);
     },
-    selectColocation(colocationId: number) {
+    setSelectedColocation(colocationId: number) {
       const colocationToSet = this.colocations.find((colocation) => colocation.id === colocationId);
       if (!colocationToSet) return;
       this.selectedColocation = colocationToSet;

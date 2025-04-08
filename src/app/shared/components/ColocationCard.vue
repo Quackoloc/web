@@ -5,7 +5,7 @@
 </script>
 
 <template>
-  <div class="flex flex-col bg-neutral-100 dark:bg-neutral-800 rounded">
+  <div class="flex flex-col bg-neutral-100 dark:bg-neutral-900 rounded">
     <img
       :src="selectedColocation?.backgroundImage"
       alt="background"

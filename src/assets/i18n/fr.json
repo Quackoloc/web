@@ -1,10 +1,13 @@
 {
   "layout": {
+    "documents": "Documents",
+    "help": "Besoin d'aide ?",
+    "members": "Membres",
     "overview": "Vue d'ensemble",
     "settings": "Paramètres",
-    "documents": "Documents",
-    "shared-expenses": "Dépenses partagées",
-    "help": "Besoin d'aide ?",
-    "members": "Membres"
+    "shared-expenses": "Dépenses partagées"
+  },
+  "login": {
+    "title": "Se connecter"
   }
 }

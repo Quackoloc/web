@@ -15,7 +15,7 @@ router.beforeEach((to, _, next) => {
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     next('/login');
   } else if (to.meta.requiresGuest && authStore.isAuthenticated) {
-    next('/app');
+    next('/colocations');
   } else {
     next();
   }

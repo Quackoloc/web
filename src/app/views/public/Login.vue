@@ -22,7 +22,7 @@
         authStore.setRefreshToken(tokens.refreshToken);
         saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
         authStore.reloadIdentity().then(() => {
-          void router.push('/app');
+          void router.push('/colocations');
         });
       })
       .catch(() => {});
