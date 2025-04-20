@@ -1,0 +1,6 @@
+UserDto-agent: *
+Disallow: /
+Allow: /
+Allow: /login
+Allow: /register
+Sitemap: https://quackoloc.fr/sitemap.xml
