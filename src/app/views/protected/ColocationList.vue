@@ -1,10 +1,8 @@
 <script setup lang="ts">
-  import { useAuthStore } from '../../core/stores/auth.store.ts';
   import { useRouter } from 'vue-router';
   import { effect } from 'vue';
   import { useColocationStore } from '../../core/stores/colocation.store.ts';
 
-  const { connectedUser } = useAuthStore();
   const colocationStore = useColocationStore();
   const router = useRouter();
 
@@ -21,15 +19,14 @@
 </script>
 
 <template>
-  <div>
-    <button
-      class="bg-primary-500"
-      v-for="colocation in colocationStore.colocations"
-      @click="setSelectedColocation(colocation.id)"
-    >
-      {{ colocation.title }}
-    </button>
-  </div>
+  <UButton
+    v-for="colocation in colocationStore.colocations"
+    :key="colocation.id"
+    color="neutral"
+    icon="i-lucide-house"
+    :label="colocation.title"
+    @click="setSelectedColocation(colocation.id)"
+  />
 </template>
 
 <style scoped></style>

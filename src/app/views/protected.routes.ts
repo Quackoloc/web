@@ -35,39 +35,45 @@ async function setSelectedColocation(to: RouteLocationNormalized) {
 export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
   {
     path: '/colocations',
-    component: () => import('./protected/ColocationsList.vue'),
+    component: () => import('../shared/layouts/ProtectedLayout.vue'),
     meta: { requiresAuth: true },
     beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
-  },
-  {
-    path: '/colocations/:colocationId',
-    component: () => import('./protected/Colocation.vue'),
-    beforeEnter: [
-      checkIfColocationStoreHasBeenInitialized,
-      checkIfUserHasColocation,
-      setSelectedColocation,
-    ],
-    meta: { requiresAuth: true },
     children: [
       {
-        path: 'shared-expenses',
-        component: () => import('./protected/SharedExpenses.vue'),
-        meta: { requiresAuth: true },
+        path: '',
+        component: () => import('./protected/ColocationList.vue'),
       },
       {
-        path: 'settings',
-        component: () => import('./protected/ColocationSettings.vue'),
+        path: ':colocationId',
+        component: () => import('./protected/Colocation.vue'),
+        beforeEnter: [
+          checkIfColocationStoreHasBeenInitialized,
+          checkIfUserHasColocation,
+          setSelectedColocation,
+        ],
         meta: { requiresAuth: true },
-      },
-      {
-        path: 'members',
-        component: () => import('./protected/ColocationMembers.vue'),
-        meta: { requiresAuth: true },
-      },
-      {
-        path: 'documents',
-        component: () => import('./protected/ColocationDocuments.vue'),
-        meta: { requiresAuth: true },
+        children: [
+          {
+            path: 'shared-expenses',
+            component: () => import('./protected/SharedExpenses.vue'),
+            meta: { requiresAuth: true },
+          },
+          {
+            path: 'settings',
+            component: () => import('./protected/ColocationSettings.vue'),
+            meta: { requiresAuth: true },
+          },
+          {
+            path: 'members',
+            component: () => import('./protected/ColocationMembers.vue'),
+            meta: { requiresAuth: true },
+          },
+          {
+            path: 'documents',
+            component: () => import('./protected/ColocationDocuments.vue'),
+            meta: { requiresAuth: true },
+          },
+        ],
       },
     ],
   },
