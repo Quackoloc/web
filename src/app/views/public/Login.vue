@@ -11,7 +11,6 @@
 
   const login = ref<string>('');
   const password = ref<string>('');
-
   const show = ref<boolean>(false);
 
   const onSubmit = () => {
@@ -25,36 +24,56 @@
           void router.push('/colocations');
         });
       })
-      .catch(() => {});
+      .catch(() => {
+        // Gérer les erreurs ici (ex: notification ou message d'erreur)
+      });
   };
 </script>
 
 <template>
-  <div class="p-3">
-    <form class="flex flex-col gap-3 max-w-sm mx-auto">
-      <h1 class="text-xl font-bold">{{ translate('login.title') }}</h1>
-      <UInput v-model="login" placeholder="Ex: john@doe.fr" />
-      <UInput
-        v-model="password"
-        placeholder="Password"
-        :type="show ? 'text' : 'password'"
-        :ui="{ trailing: 'pe-1' }"
-      >
-        <template #trailing>
-          <UButton
-            color="neutral"
-            variant="link"
-            size="sm"
-            :icon="show ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-            :aria-label="show ? 'Hide password' : 'Show password'"
-            :aria-pressed="show"
-            aria-controls="password"
-            @click="show = !show"
+  <div class="min-h-screen flex items-center justify-center bg-base-200 px-4">
+    <div class="w-full max-w-md shadow-lg bg-base-100 p-8 rounded-box">
+      <h2 class="text-2xl font-bold mb-6 text-center">{{ translate('login.title') }}</h2>
+      <form @submit.prevent="onSubmit" class="space-y-4">
+        <div class="form-control">
+          <label class="label" for="login">
+            <span class="label-text">{{ translate('login.username') }}</span>
+          </label>
+          <input
+            id="login"
+            v-model="login"
+            type="text"
+            placeholder="johndoe"
+            class="input input-bordered w-full"
+            required
           />
-        </template>
-      </UInput>
-      <UButton @click.prevent="onSubmit" block>Submit</UButton>
-    </form>
+        </div>
+
+        <div class="form-control">
+          <label class="label" for="password">
+            <span class="label-text">{{ translate('login.password') }}</span>
+          </label>
+          <input
+            id="password"
+            v-model="password"
+            :type="show ? 'text' : 'password'"
+            placeholder="••••••••"
+            class="input input-bordered w-full"
+            required
+          />
+          <label class="label cursor-pointer mt-1">
+            <span class="label-text">{{ translate('login.showPassword') }}</span>
+            <input type="checkbox" class="toggle" v-model="show" />
+          </label>
+        </div>
+
+        <div class="form-control mt-6">
+          <button class="btn btn-primary w-full" type="submit">
+            {{ translate('login.submit') }}
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 </template>
 

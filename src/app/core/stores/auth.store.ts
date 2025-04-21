@@ -2,7 +2,7 @@ import { defineStore } from 'pinia';
 import type { Nullable } from '../types/nullable.type.ts';
 import type { UserDto } from '../dtos/user.dto.ts';
 import { apiClient } from '../../../config/axios.config.ts';
-import { shouldReloadToken } from '../utils/auth.utils.ts';
+import { removeAuthTokensFromCookies, shouldReloadToken } from '../utils/auth.utils.ts';
 import { userGateway } from '../../../config/gateways.config.ts';
 
 interface AuthStoreInterface {
@@ -33,6 +33,11 @@ export const useAuthStore = defineStore('auth', {
     async reloadIdentity() {
       this.connectedUser = await userGateway.reloadIdentity();
     },
-    logout() {},
+    logout() {
+      this.accessToken = null;
+      this.refreshToken = null;
+      this.connectedUser = null;
+      removeAuthTokensFromCookies();
+    },
   },
 });

@@ -1,9 +1,9 @@
 <script lang="ts" setup></script>
 
 <template>
-  <UApp>
+  <div class="h-screen w-screen">
     <router-view />
-  </UApp>
+  </div>
 </template>
 
 <style scoped></style>
