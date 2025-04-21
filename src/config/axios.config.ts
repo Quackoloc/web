@@ -2,7 +2,7 @@ import axios, { HttpStatusCode } from 'axios';
 import { useAuthStore } from '../app/core/stores/auth.store.ts';
 
 export const apiClient = axios.create({
-  baseURL: import.meta.env.API_URL,
+  baseURL: import.meta.env.VITE_API_URL,
   headers: {
     'Content-Type': 'application/json',
   },

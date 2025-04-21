@@ -1,13 +1,9 @@
 {
-  "layout": {
-    "documents": "Documents",
-    "help": "Besoin d'aide ?",
-    "members": "Membres",
-    "overview": "Vue d'ensemble",
-    "settings": "Paramètres",
-    "shared-expenses": "Dépenses partagées"
-  },
   "login": {
-    "title": "Se connecter"
+    "title": "Connexion",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "submit": "Se connecter"
   }
 }

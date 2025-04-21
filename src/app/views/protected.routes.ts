@@ -23,8 +23,37 @@ async function checkIfColocationStoreHasBeenInitialized() {
 export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
   {
     path: '/colocations',
-    component: () => import('./protected/Colocations.vue'),
+    component: () => import('../shared/layouts/ProtectedLayout.vue'),
     meta: { requiresAuth: true },
     beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
+    children: [
+      {
+        path: '',
+        component: () => import('./protected/Colocations.vue'),
+      },
+      {
+        path: ':colocationId',
+        component: () => import('./protected/Colocation.vue'),
+        beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
+        meta: { requiresAuth: true },
+        children: [
+          {
+            path: '',
+            component: () => import('./protected/ColocationOverview.vue'),
+            meta: { requiresAuth: true },
+          },
+          {
+            path: 'documents',
+            component: () => import('./protected/ColocationDocuments.vue'),
+            meta: { requiresAuth: true },
+          },
+          {
+            path: 'settings',
+            component: () => import('./protected/ColocationSettings.vue'),
+            meta: { requiresAuth: true },
+          },
+        ],
+      },
+    ],
   },
 ];
