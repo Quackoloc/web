@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout the code
         uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v2
@@ -21,8 +23,27 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.PAT_TOKEN }}
 
+      - name: Inject .env from GitHub secret
+        run: echo "${{ secrets.ENV_FILE }}" > .env
+
       - name: Build and push WEB image
         run: |
           REPO_OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          docker build -t ghcr.io/$REPO_OWNER/quackoloc.web:latest -f ./build.Dockerfile .
+          TAG=$(git rev-parse --short HEAD)
+          docker build --no-cache -t ghcr.io/$REPO_OWNER/quackoloc.web:$TAG -f ./build.Dockerfile .
+          docker tag ghcr.io/$REPO_OWNER/quackoloc.web:$TAG ghcr.io/$REPO_OWNER/quackoloc.web:latest
+          docker push ghcr.io/$REPO_OWNER/quackoloc.web:$TAG
           docker push ghcr.io/$REPO_OWNER/quackoloc.web:latest
+
+      - name: Install Clever Tools
+        run: npm install -g clever-tools
+
+      - name: Login and trigger deploy
+        env:
+          CLEVER_TOKEN: ${{ secrets.CLEVER_TOKEN }}
+          CLEVER_SECRET: ${{ secrets.CLEVER_SECRET }}
+        run: |
+          clever login --token "$CLEVER_TOKEN" --secret "$CLEVER_SECRET"
+          clever link app_c78ee3f6-8371-4629-9456-a60e5499e7d6
+          clever deploy --force
+ 

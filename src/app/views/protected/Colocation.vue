@@ -1,12 +1,7 @@
-<script setup lang="ts">
-  import { useColocationStore } from '../../core/stores/colocation.store.ts';
-
-  const colocationStore = useColocationStore();
-  const selectedColocation = colocationStore.selectedColocation;
-</script>
+<script setup lang="ts"></script>
 
 <template>
-  <div class="p-2">
+  <div class="bg-base-200 h-screen p-4">
     <router-view />
   </div>
 </template>

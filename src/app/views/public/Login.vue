@@ -35,9 +35,9 @@
   <div class="h-screen w-screen flex flex-col bg-base-content lg:bg-base-100 lg:flex-row">
     <div class="h-full lg:h-auto lg:flex-1 lg:my-auto">
       <div class="h-full lg:max-w-[500px] lg:mx-auto">
-        <h1 class="p-6 text-2xl font-medium text-accent-content lg:text-accent">
+        <h1 class="p-6 text-3xl font-medium text-accent-content lg:text-accent">
           Marre des quacks en coloc ? <br />
-          On a pondu <span class="font-bold text-primary">la solution.</span>
+          On a pondu <span class="font-bold text-primary">la solution</span>
         </h1>
         <div class="w-full h-full rounded-t-3xl flex flex-col gap-4 bg-base-100 p-6 lg:h-auto">
           <h1 class="text-xl font-semibold">Connexion</h1>

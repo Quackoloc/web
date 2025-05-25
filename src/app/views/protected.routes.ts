@@ -16,8 +16,21 @@ async function checkIfColocationStoreHasBeenInitialized() {
     const colocations = await colocationGateway.get();
     colocationStore.setColocations([colocations]);
     colocationStore.setColocationLoaded(true);
+
+    const firstColocationId = colocationStore.colocations[0].id;
+    colocationStore.setSelectedColocation(firstColocationId);
   }
   return true;
+}
+
+async function redirectToFirstColocation() {
+  const colocationStore = useColocationStore();
+  if (colocationStore.colocations.length > 0) {
+    const firstColocationId = colocationStore.colocations[0].id;
+    colocationStore.setSelectedColocation(firstColocationId);
+    
+    void router.push(`/colocations/${colocationStore.selectedColocation?.id}`);
+  }
 }
 
 export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
@@ -30,6 +43,7 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
       {
         path: '',
         component: () => import('./protected/Colocations.vue'),
+        beforeEnter: [redirectToFirstColocation],
       },
       {
         path: ':colocationId',
@@ -40,16 +54,19 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
           {
             path: '',
             component: () => import('./protected/ColocationOverview.vue'),
+            name: 'overview',
             meta: { requiresAuth: true },
           },
           {
             path: 'documents',
             component: () => import('./protected/ColocationDocuments.vue'),
+            name: 'documents',
             meta: { requiresAuth: true },
           },
           {
             path: 'settings',
             component: () => import('./protected/ColocationSettings.vue'),
+            name: 'settings',
             meta: { requiresAuth: true },
           },
         ],
