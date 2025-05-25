@@ -21,6 +21,8 @@ async function bootstrap() {
   const authStore = useAuthStore();
   const tokens = getAuthTokenFromCookies();
 
+  console.log(tokens?.refreshToken);
+
   if (tokens && !shouldReloadToken(tokens.accessToken)) {
     authStore.setAccessToken(tokens.accessToken);
     authStore.setRefreshToken(tokens.refreshToken);
@@ -36,10 +38,8 @@ async function bootstrap() {
     await authStore.reloadIdentity();
   }
 
-  // if (authStore.connectedUser) {
-  //   const colocations = await colocationGateway.get();
-  //   colocationStore.setColocations([colocations]);
-  // }
+  if (authStore.connectedUser) {
+  }
 
   // init router after loading identity to be sure to have the connected user before loading routes
   app.use(router);

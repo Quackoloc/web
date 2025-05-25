@@ -5,7 +5,7 @@ import type { Nullable } from '../types/nullable.type.ts';
 export function saveAuthTokensInCookies(accessToken: string, refreshToken: string) {
   const accessTokenExpiration = getExpirationDate(decodeJwt(accessToken).exp);
   const refreshTokenExpiration = getExpirationDate(decodeJwt(refreshToken).exp);
-  
+
   document.cookie = `accessToken=${accessToken}; expires=${accessTokenExpiration}; path=/`;
   document.cookie = `refreshToken=${refreshToken}; expires=${refreshTokenExpiration}; path=/`;
 }
