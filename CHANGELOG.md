@@ -1,0 +1,13 @@
+# 1.0.0 (2025-06-11)
+
+
+### Bug Fixes
+
+* **router:** redirect to correct colocation from /colocations ([d8cfc0c](https://github.com/Quackoloc/web/commit/d8cfc0c21be8c451642fdb33f03ebbb5fe9d4f3c))
+
+
+### Features
+
+* **auth:** [QUAC-7]: ETQU, je peux m'inscrire et me connecter ([a0f9287](https://github.com/Quackoloc/web/commit/a0f9287f63a87401799bdbb1343165e9e605ca44))
+* **auth:** refonte login page ([4bfdf32](https://github.com/Quackoloc/web/commit/4bfdf329b6026eb73943d8e172aea0b5efda6b24))
+* **colocation:** add routing and pages for colocations ([3c26a2f](https://github.com/Quackoloc/web/commit/3c26a2f9a80c5daf012024f4f99422626ff71a40))
