@@ -8,7 +8,7 @@ export class HttpUserGateway extends UserGateway {
   }
 
   async reloadIdentity(): Promise<UserDto> {
-    const response = await apiClient.get<UserDto>('/users/me');
+    const response = await apiClient.get<UserDto>('/users/@me');
     return response.data;
   }
 }

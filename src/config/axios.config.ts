@@ -6,6 +6,7 @@ export const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  withCredentials: true,
 });
 
 apiClient.interceptors.response.use(
@@ -14,6 +15,9 @@ apiClient.interceptors.response.use(
     if (error.response.status === HttpStatusCode.Unauthorized) {
       const authStore = useAuthStore();
       authStore.logout();
+      return { data: null };
     }
+
+    return Promise.reject(error);
   }
 );
