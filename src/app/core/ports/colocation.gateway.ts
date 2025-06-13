@@ -13,7 +13,9 @@ export abstract class ColocationGateway {
     return ColocationGateway.instance;
   }
 
-  abstract get(): Promise<ColocationDto>;
+  abstract get(): Promise<ColocationDto[]>;
 
   abstract create(colocation: CreateColocationDto): Promise<ColocationDto>;
+
+  abstract join(code: string): Promise<void>;
 }
