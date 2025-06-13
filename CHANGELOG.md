@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/Quackoloc/web/compare/v1.0.0...v1.1.0) (2025-06-13)
+
+
+### Features
+
+* **auth:** update auth method (use cookie instead of returning the tokens in the json response) ([46333ff](https://github.com/Quackoloc/web/commit/46333ff423330b8621677bf64592e5b1ff8ce4bf))
+
 # 1.0.0 (2025-06-11)
 
 
