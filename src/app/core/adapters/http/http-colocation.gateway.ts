@@ -9,7 +9,7 @@ export class HttpColocationGateway extends ColocationGateway {
   }
 
   async get(): Promise<ColocationDto> {
-    const response = await apiClient.get<ColocationDto>('/colocations/me');
+    const response = await apiClient.get<ColocationDto>('/colocations/@me');
     return response.data;
   }
 

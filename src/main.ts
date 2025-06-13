@@ -5,12 +5,6 @@ import { pinia } from './config/pinia.config.ts';
 import { router } from './config/router.config.ts';
 import { i18n } from './config/i18n.config.ts';
 import { useAuthStore } from './app/core/stores/auth.store.ts';
-import {
-  getAuthTokenFromCookies,
-  saveAuthTokensInCookies,
-  shouldReloadToken,
-} from './app/core/utils/auth.utils.ts';
-import { authGateway } from './config/gateways.config.ts';
 
 async function bootstrap() {
   const app = createApp(App);
@@ -19,26 +13,11 @@ async function bootstrap() {
   app.use(i18n);
 
   const authStore = useAuthStore();
-  const tokens = getAuthTokenFromCookies();
 
-  console.log(tokens?.refreshToken);
-
-  if (tokens && !shouldReloadToken(tokens.accessToken)) {
-    authStore.setAccessToken(tokens.accessToken);
-    authStore.setRefreshToken(tokens.refreshToken);
-    saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
-    await authStore.reloadIdentity();
-  }
-
-  if (tokens && shouldReloadToken(tokens.accessToken) && !shouldReloadToken(tokens.refreshToken)) {
-    const { accessToken } = await authGateway.refreshAccessTokens(tokens.refreshToken);
-    authStore.setAccessToken(accessToken);
-    authStore.setRefreshToken(tokens.refreshToken);
-    saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
-    await authStore.reloadIdentity();
-  }
+  await authStore.reloadIdentity();
 
   if (authStore.connectedUser) {
+    void router.push('/colocations');
   }
 
   // init router after loading identity to be sure to have the connected user before loading routes

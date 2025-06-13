@@ -1,7 +1,6 @@
 <script lang="ts" setup>
   import { useAuthStore } from '../../core/stores/auth.store.ts';
   import { router } from '../../../config/router.config.ts';
-  import { saveAuthTokensInCookies } from '../../core/utils/auth.utils.ts';
   import { ref } from 'vue';
   import { authGateway } from '../../../config/gateways.config.ts';
   import { useTranslate } from '../../shared/composables/use-translate.composable.ts';
@@ -17,10 +16,7 @@
   const onSubmit = () => {
     authGateway
       .login(login.value, password.value)
-      .then((tokens) => {
-        authStore.setAccessToken(tokens.accessToken);
-        authStore.setRefreshToken(tokens.refreshToken);
-        saveAuthTokensInCookies(tokens.accessToken, tokens.refreshToken);
+      .then(() => {
         authStore.reloadIdentity().then(() => {
           void router.push('/colocations');
         });
