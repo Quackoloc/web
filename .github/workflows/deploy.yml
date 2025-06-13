@@ -30,7 +30,7 @@ jobs:
         run: |
           REPO_OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           TAG=$(git rev-parse --short HEAD)
-          docker build --no-cache -t ghcr.io/$REPO_OWNER/quackoloc.web:$TAG -f ./build.Dockerfile .
+          docker build --no-cache -t ghcr.io/$REPO_OWNER/quackoloc.web:$TAG -f ./dockerfiles/build.Dockerfile .
           docker tag ghcr.io/$REPO_OWNER/quackoloc.web:$TAG ghcr.io/$REPO_OWNER/quackoloc.web:latest
           docker push ghcr.io/$REPO_OWNER/quackoloc.web:$TAG
           docker push ghcr.io/$REPO_OWNER/quackoloc.web:latest
