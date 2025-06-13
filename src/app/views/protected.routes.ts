@@ -2,11 +2,12 @@ import type { RouteRecordRaw } from 'vue-router';
 import { router } from '../../config/router.config.ts';
 import { useColocationStore } from '../core/stores/colocation.store.ts';
 import { colocationGateway } from '../../config/gateways.config.ts';
+import { toRaw } from 'vue';
 
 function checkIfUserHasColocation() {
   const colocationStore = useColocationStore();
   if (!colocationStore.colocations.length) {
-    void router.push('/onboarding');
+    void router.push('/new-colocation');
   }
 }
 
@@ -14,11 +15,14 @@ async function checkIfColocationStoreHasBeenInitialized() {
   const colocationStore = useColocationStore();
   if (!colocationStore.colocationLoaded) {
     const colocations = await colocationGateway.get();
-    colocationStore.setColocations([colocations]);
+    colocationStore.setColocations(colocations);
     colocationStore.setColocationLoaded(true);
 
-    const firstColocationId = colocationStore.colocations[0].id;
-    colocationStore.setSelectedColocation(firstColocationId);
+    const rawColocations = toRaw(colocationStore.colocations);
+
+    if (rawColocations.length > 0) {
+      colocationStore.setSelectedColocation(colocationStore.colocations[0].id);
+    }
   }
   return true;
 }
@@ -28,7 +32,7 @@ async function redirectToFirstColocation() {
   if (colocationStore.colocations.length > 0) {
     const firstColocationId = colocationStore.colocations[0].id;
     colocationStore.setSelectedColocation(firstColocationId);
-    
+
     void router.push(`/colocations/${colocationStore.selectedColocation?.id}`);
   }
 }
@@ -72,5 +76,10 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
         ],
       },
     ],
+  },
+  {
+    path: '/new-colocation',
+    component: () => import('./protected/NewColocation.vue'),
+    meta: { requiresAuth: true },
   },
 ];

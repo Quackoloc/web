@@ -8,13 +8,18 @@ export class HttpColocationGateway extends ColocationGateway {
     super();
   }
 
-  async get(): Promise<ColocationDto> {
-    const response = await apiClient.get<ColocationDto>('/colocations/@me');
+  async get(): Promise<ColocationDto[]> {
+    const response = await apiClient.get<ColocationDto[]>('/colocations/@me');
     return response.data;
   }
 
   async create(colocation: CreateColocationDto): Promise<ColocationDto> {
     const response = await apiClient.post<ColocationDto>('/colocations', colocation);
+    return response.data;
+  }
+
+  async join(code: string): Promise<void> {
+    const response = await apiClient.post('/colocations/join', { invitationCode: code });
     return response.data;
   }
 }
