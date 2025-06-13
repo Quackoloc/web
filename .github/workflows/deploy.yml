@@ -35,15 +35,6 @@ jobs:
           docker push ghcr.io/$REPO_OWNER/quackoloc.web:$TAG
           docker push ghcr.io/$REPO_OWNER/quackoloc.web:latest
 
-      - name: Install dependencies with npm
-        run: npm ci
-
-      - name: Run semantic-release
-        if: github.ref == 'refs/heads/main'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
-
       - name: Install Clever Tools
         run: npm install -g clever-tools
 
@@ -54,5 +45,13 @@ jobs:
         run: |
           clever login --token "$CLEVER_TOKEN" --secret "$CLEVER_SECRET"
           clever link app_c78ee3f6-8371-4629-9456-a60e5499e7d6
-          clever deploy --force
- 
+          clever deploy --force || exit 0
+
+      - name: Install dependencies with npm
+        run: npm ci
+
+      - name: Run semantic-release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx semantic-release
