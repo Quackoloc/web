@@ -29,3 +29,7 @@ dist-ssr
 # NuxtUI
 auto-imports.d.ts
 components.d.ts
+
+
+# Clever Cloud
+.clever.json
