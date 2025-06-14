@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/Quackoloc/web/compare/v1.1.0...v1.2.0) (2025-06-14)
+
+
+### Features
+
+* **colocation:** [QUAC-46] Ajouter un membre à la colocation ([b786938](https://github.com/Quackoloc/web/commit/b7869380a4d6c44a51412408673217a9003b2fd6))
+
 # [1.1.0](https://github.com/Quackoloc/web/compare/v1.0.0...v1.1.0) (2025-06-13)
 
 
