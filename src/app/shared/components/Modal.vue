@@ -1,0 +1,59 @@
+<script setup lang="ts">
+  import { computed, ref, watch } from 'vue';
+  import { XMarkIcon } from '@heroicons/vue/24/outline';
+
+  const props = defineProps<{
+    modelValue: boolean;
+    title?: string;
+    position?: 'center' | 'left' | 'right';
+  }>();
+
+  const emit = defineEmits(['update:modelValue']);
+
+  const dialogRef = ref<HTMLDialogElement | null>(null);
+
+  watch(
+    () => props.modelValue,
+    (v) => dialogRef.value?.[v ? 'showModal' : 'close']()
+  );
+
+  const positionClass = computed(() => {
+    if (props.position === 'left') return 'modal-start';
+    if (props.position === 'right') return 'modal-end';
+    return 'modal-middle';
+  });
+
+  const closeModal = () => {
+    emit('update:modelValue', false);
+  };
+</script>
+
+<template>
+  <dialog ref="dialogRef" class="modal" :class="positionClass" @close="closeModal">
+    <div class="modal-box w-full lg:w-lg p-0">
+      <!-- Header slot with fallback -->
+      <div
+        class="flex py-4 px-6 justify-between items-center border-b border-base-300"
+        v-if="$slots.header || title"
+      >
+        <template v-if="$slots.header">
+          <slot name="header" />
+        </template>
+        <template v-else>
+          <h3 class="text-lg font-bold">{{ title }}</h3>
+          <button @click="closeModal" class="btn btn-sm btn-circle btn-ghost text-xl leading-none">
+            <XMarkIcon class="h-6 w-6" />
+          </button>
+        </template>
+      </div>
+
+      <div class="px-6 pb-0 flex-grow">
+        <slot />
+      </div>
+    </div>
+
+    <form method="dialog" class="modal-backdrop" @click="closeModal">
+      <button aria-label="close" />
+    </form>
+  </dialog>
+</template>

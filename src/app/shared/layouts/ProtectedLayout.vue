@@ -55,10 +55,10 @@
       <label for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
       <div class="menu bg-base-100 text-base-content min-h-full w-80 px-4 flex flex-col">
         <button
-          class="flex items-center gap-2 px-2 py-2 rounded-xl hover:bg-base-200 cursor-pointer mb-3"
+          class="flex items-center gap-2 px-2 py-2 rounded-xl hover:bg-base-200 cursor-pointer mb-3 border border-base-200"
         >
           <img
-            class="w-8 h-8 rounded-md"
+            class="w-9 h-9 rounded-md"
             :src="colocationStore.selectedColocation?.backgroundImage"
             alt="Colocation Background"
           />
