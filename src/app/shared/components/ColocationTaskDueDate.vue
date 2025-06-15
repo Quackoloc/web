@@ -3,6 +3,7 @@
 
   const props = defineProps<{
     dueDate: string;
+    readOnly?: boolean;
   }>();
 
   const taskDueDate = computed(() => {

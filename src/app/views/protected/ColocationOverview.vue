@@ -1,27 +1,139 @@
 <script setup lang="ts">
-  import ColocationTaskModal from '../../shared/components/ColocationTaskModal.vue';
-  import { onMounted, ref } from 'vue';
+  import { onMounted, type Ref, ref } from 'vue';
+  import draggable from 'vuedraggable';
+  import ColocationTask from '../../shared/components/ColocationTask.vue';
   import { useColocationStore } from '../../core/stores/colocation.store.ts';
   import { colocationTaskGateway } from '../../../config/gateways.config.ts';
   import type { ColocationTaskDto } from '../../core/dtos/colocation-task.dto.ts';
+  import { ColocationTaskStatusEnum } from '../../core/enums/colocation-task-status.enum.ts';
+
+  type DragAddedEvent = {
+    element: ColocationTaskDto;
+    newIndex: number;
+  };
+
+  type DragChangeEvent = {
+    added?: DragAddedEvent;
+  };
 
   const colocationStore = useColocationStore();
 
-  const colocationTasks = ref<ColocationTaskDto[]>([]);
+  const todoTasks = ref<ColocationTaskDto[]>([]);
+  const doingTasks = ref<ColocationTaskDto[]>([]);
+  const doneTasks = ref<ColocationTaskDto[]>([]);
+
+  const onDrag = (newStatus: ColocationTaskStatusEnum, evt: DragChangeEvent) => {
+    if (!colocationStore.selectedColocation || !evt.added) return;
+
+    const task = evt.added.element;
+    const oldStatus = task.status;
+
+    if (task.id) {
+      colocationTaskGateway
+        .updateStatus(colocationStore.selectedColocation.id, task.id, newStatus)
+        .then(() => {
+          // Supprime la tâche de l'ancien tableau pour éviter duplication
+          const removeFrom = (arr: Ref<ColocationTaskDto[]>) => {
+            const index = arr.value.findIndex((t) => t.id === task.id);
+            if (index !== -1) arr.value.splice(index, 1);
+          };
+
+          if (oldStatus === ColocationTaskStatusEnum.TODO) removeFrom(todoTasks);
+          else if (oldStatus === ColocationTaskStatusEnum.DOING) removeFrom(doingTasks);
+          else if (oldStatus === ColocationTaskStatusEnum.DONE) removeFrom(doneTasks);
+
+          // Mets à jour le status dans la tâche (la tâche est déjà ajoutée dans le nouveau tableau par draggable)
+          task.status = newStatus;
+        });
+    }
+  };
+
+  const dragOptions = {
+    group: 'tasks',
+    animation: 150,
+    forceFallback: true,
+    fallbackTolerance: 5,
+  };
 
   onMounted(async () => {
-    if (colocationStore.selectedColocation && colocationStore.selectedColocation.id) {
-      colocationTasks.value = await colocationTaskGateway.get(
-        colocationStore.selectedColocation.id
-      );
+    if (colocationStore.selectedColocation?.id) {
+      const tasks = await colocationTaskGateway.get(colocationStore.selectedColocation.id);
+      doneTasks.value = tasks.filter((t) => t.status === ColocationTaskStatusEnum.DONE);
+      doingTasks.value = tasks.filter((t) => t.status === ColocationTaskStatusEnum.DOING);
+      todoTasks.value = tasks.filter((t) => t.status === ColocationTaskStatusEnum.TODO);
     }
   });
 </script>
 
 <template>
-  <div v-for="colocationTask in colocationTasks" :key="colocationTask.id">
-    <ColocationTaskModal :task="colocationTask" />
+  <div class="flex max-h-screen gap-4 p-6 overflow-y-auto">
+    <!-- Undone Tasks -->
+    <div class="rounded-xl bg-base-200 min-w-[246px] lg:min-w-[326px]">
+      <h2 class="text-lg font-semibold p-2 flex items-center gap-2">
+        <span class="h-2 w-2 bg-red-400 flex rounded-full"></span>
+        À faire
+      </h2>
+      <draggable
+        :list="todoTasks"
+        itemKey="id"
+        @change="onDrag(ColocationTaskStatusEnum.TODO, $event)"
+        class="flex flex-col gap-2 p-2 min-h-24 draggable-container"
+        v-bind="dragOptions"
+      >
+        <template #item="{ element }">
+          <div>
+            <ColocationTask :task="element" />
+          </div>
+        </template>
+      </draggable>
+    </div>
+
+    <!-- Doing Tasks -->
+    <div class="rounded-xl bg-base-200 min-w-[246px] lg:min-w-[326px]">
+      <h2 class="text-lg font-semibold p-2 flex items-center gap-2">
+        <span class="h-2 w-2 bg-yellow-400 flex rounded-full"></span>
+        En cours
+      </h2>
+      <draggable
+        :list="doingTasks"
+        itemKey="id"
+        @change="onDrag(ColocationTaskStatusEnum.DOING, $event)"
+        class="flex flex-col gap-2 p-2 min-h-24 draggable-container"
+        v-bind="dragOptions"
+      >
+        <template #item="{ element }">
+          <div>
+            <ColocationTask :task="element" />
+          </div>
+        </template>
+      </draggable>
+    </div>
+
+    <!-- Done Tasks -->
+    <div class="rounded-xl bg-base-200 min-w-[246px] lg:min-w-[326px]">
+      <h2 class="text-lg font-semibold p-2 flex items-center gap-2">
+        <span class="h-2 w-2 bg-green-400 flex rounded-full"></span>
+        Terminées
+      </h2>
+      <draggable
+        :list="doneTasks"
+        v-bind="dragOptions"
+        itemKey="id"
+        @change="onDrag(ColocationTaskStatusEnum.DONE, $event)"
+        class="flex flex-col gap-2 p-2 min-h-24 draggable-container"
+      >
+        <template #item="{ element }">
+          <div>
+            <ColocationTask :task="element" />
+          </div>
+        </template>
+      </draggable>
+    </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+  .draggable-container {
+    height: calc(100% - 3rem);
+  }
+</style>

@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="bg-base-200 h-screen p-4">
+  <div class="bg-base-100 h-screen">
     <router-view />
   </div>
 </template>
