@@ -1,8 +1,7 @@
 import { defineStore } from 'pinia';
 import type { Nullable } from '../types/nullable.type.ts';
 import type { UserDto } from '../dtos/user.dto.ts';
-import { removeAuthTokensFromCookies } from '../utils/auth.utils.ts';
-import { userGateway } from '../../../config/gateways.config.ts';
+import { authGateway, userGateway } from '../../../config/gateways.config.ts';
 
 interface AuthStoreInterface {
   connectedUser: Nullable<UserDto>;
@@ -25,9 +24,9 @@ export const useAuthStore = defineStore('auth', {
         this.connectedUser = null;
       }
     },
-    logout() {
+    async logout() {
+      await authGateway.logout();
       this.connectedUser = null;
-      removeAuthTokensFromCookies();
     },
   },
 });

@@ -17,9 +17,9 @@
   const colocationStore = useColocationStore();
   const authStore = useAuthStore();
 
-  const logout = () => {
-    authStore.logout();
-    router.push('/login');
+  const logout = async () => {
+    await authStore.logout();
+    void router.push('/login');
   };
 
   const activeTab = computed(() => {

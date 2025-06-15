@@ -17,6 +17,8 @@ export abstract class AuthGateway {
 
   abstract login(email: string, password: string): Promise<TokensDto>;
 
+  abstract logout(): Promise<void>;
+
   abstract register(createUserDto: CreateUserDto): Promise<UserDto>;
 
   abstract refreshAccessTokens(refreshToken: string): Promise<AccessTokenDto>;

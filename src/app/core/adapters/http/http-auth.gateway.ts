@@ -15,6 +15,10 @@ export class HttpAuthGateway extends AuthGateway {
     return response.data;
   }
 
+  async logout(): Promise<void> {
+    await apiClient.post('/auth/logout');
+  }
+
   async register(createUserDto: CreateUserDto): Promise<UserDto> {
     const response = await apiClient.post<UserDto>('/auth/register', createUserDto);
     return response.data;
