@@ -8,7 +8,13 @@
   import ColocationTaskStatus from './ColocationTaskStatus.vue';
   import UserAvatar from './UserAvatar.vue';
   import { AvatarSizeEnum } from '../../core/enums/avatar-size.enum.ts';
-  import { BarsArrowUpIcon, CheckCircleIcon, UserIcon, XMarkIcon } from '@heroicons/vue/24/outline';
+  import {
+    BarsArrowUpIcon,
+    CalendarIcon,
+    CheckCircleIcon,
+    UserIcon,
+    XMarkIcon,
+  } from '@heroicons/vue/24/outline';
   import ColocationTaskDueDate from './ColocationTaskDueDate.vue';
 
   const props = defineProps<{
@@ -29,7 +35,25 @@
 </script>
 
 <template>
-  <button class="btn" @click="showModal = true">{{ task.title }}</button>
+  <div
+    class="w-52 lg:w-72 p-2 bg-base-100 rounded-xl flex flex-col gap-2 select-none border-3 border-transparent hover:border-primary box-content"
+    @click="showModal = true"
+  >
+    <ColocationTaskStatus :status="task.status" />
+    <p class="font-semibold text-sm">{{ task.title }}</p>
+    <p class="text-description text-sm truncate">{{ task.description }}</p>
+    <div class="flex gap-2 items-center">
+      <CalendarIcon class="h-4 w-4 text-description" />
+      <ColocationTaskDueDate class="text-sm" :dueDate="task.dueDate" read-only />
+      <ColocationTaskPriority :priority="task.priority" />
+      <UserAvatar
+        v-if="taskAssignedToUser"
+        :user="taskAssignedToUser"
+        :size="AvatarSizeEnum.XS"
+        class="ml-auto"
+      />
+    </div>
+  </div>
   <Modal v-model="showModal" position="right">
     <template v-slot:header>
       <div class="flex justify-between items-center w-full">
@@ -50,7 +74,7 @@
           <CheckCircleIcon class="h-4 w-4" />
           Status
         </p>
-        <ColocationTaskStatus :status="task.completed" />
+        <ColocationTaskStatus :status="task.status" />
 
         <p class="flex gap-2 items-center text-description">
           <BarsArrowUpIcon class="h-4 w-4" />
@@ -59,7 +83,7 @@
         <ColocationTaskPriority :priority="task.priority" />
 
         <p class="flex gap-2 items-center text-description">
-          <UserIcon class="h-4 w-4" />
+          <CalendarIcon class="h-4 w-4" />
           À faire avant le
         </p>
         <ColocationTaskDueDate :dueDate="task.dueDate" />
