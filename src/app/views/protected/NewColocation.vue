@@ -20,7 +20,7 @@
 </script>
 
 <template>
-  <div class="h-screen w-screen flex bg-[url('assets/grid-pattern.svg')] bg-cover">
+  <div class="h-screen w-screen flex">
     <div class="mx-auto my-auto p-4 w-full max-w-sm">
       <div class="flex flex-col  w-full">
         <form class="flex flex-col gap-2 bg-base-200 p-3 rounded-xl" @submit.prevent="onSubmit">
