@@ -9,6 +9,8 @@
 
   const getSizeClass = (size?: AvatarSizeEnum) => {
     switch (size) {
+      case AvatarSizeEnum.XS:
+        return 'w-6 h-6';
       case AvatarSizeEnum.SM:
         return 'w-8 h-8';
       case AvatarSizeEnum.MD:

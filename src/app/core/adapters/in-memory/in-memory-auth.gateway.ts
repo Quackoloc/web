@@ -25,4 +25,8 @@ export class InMemoryAuthGateway extends AuthGateway {
   register(_createUserDto: CreateUserDto): Promise<UserDto> {
     throw new Error('Method not implemented');
   }
+
+  logout(): Promise<void> {
+    return Promise.resolve(undefined);
+  }
 }

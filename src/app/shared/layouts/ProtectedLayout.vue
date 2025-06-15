@@ -53,7 +53,7 @@
     </div>
     <div class="drawer-side">
       <label for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
-      <div class="menu bg-base-100 text-base-content min-h-full w-80 px-4 flex flex-col">
+      <div class="menu bg-base-200 text-base-content min-h-full w-80 px-4 flex flex-col">
         <button
           class="flex items-center gap-2 px-2 py-2 rounded-xl hover:bg-base-200 cursor-pointer mb-3 border border-base-200"
         >
