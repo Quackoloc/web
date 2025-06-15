@@ -1,3 +1,12 @@
+# [1.3.0](https://github.com/Quackoloc/web/compare/v1.2.0...v1.3.0) (2025-06-15)
+
+
+### Features
+
+* **auth:** implement logout route ([a0c75d2](https://github.com/Quackoloc/web/commit/a0c75d299a81a62568033f57082388646d944d75))
+* **task:** [QUAC-51] Créer les composants d'affichage d'une tâche ([c4201af](https://github.com/Quackoloc/web/commit/c4201afd6bbbebeac67f1247776c159ede5631f3))
+* **task:** Add task component & drag & drop + update task status ([519721f](https://github.com/Quackoloc/web/commit/519721f38dbae8f710da4fcf32321fe2c4341ff1))
+
 # [1.2.0](https://github.com/Quackoloc/web/compare/v1.1.0...v1.2.0) (2025-06-14)
 
 
