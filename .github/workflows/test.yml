@@ -1,4 +1,4 @@
-name: Build and Deploy to Clever Cloud
+name: Test and create release
 
 on:
   push:
