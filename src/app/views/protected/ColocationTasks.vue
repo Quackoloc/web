@@ -66,9 +66,20 @@
 </script>
 
 <template>
-  <div class="flex max-h-screen gap-4 p-6 overflow-y-auto">
+  <div class="hidden lg:block lg:pt-6 pl-6">
+    <h1 class="text lg:text-3xl mb-1">Tâches ménagères</h1>
+    <p class="text-description">Ici, vous trouverez toutes les tâches de votre colocation.</p>
+  </div>
+
+  <div role="tablist" class="lg:mt-6 mx-6 tabs tabs-border border-b border-base-300">
+    <a role="tab" class="tab">Vue d'ensemble</a>
+    <a role="tab" class="tab tab-active">Tableau</a>
+    <a role="tab" class="tab">Liste</a>
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-4 p-6 overflow-y-auto">
     <!-- Undone Tasks -->
-    <div class="rounded-xl bg-base-200 min-w-[246px] lg:min-w-[326px]">
+    <div class="rounded-xl bg-base-200 lg:min-w-[326px]">
       <h2 class="text-lg font-semibold p-2 flex items-center gap-2">
         <span class="h-2 w-2 bg-red-400 flex rounded-full"></span>
         À faire
@@ -89,7 +100,7 @@
     </div>
 
     <!-- Doing Tasks -->
-    <div class="rounded-xl bg-base-200 min-w-[246px] lg:min-w-[326px]">
+    <div class="rounded-xl bg-base-200 lg:min-w-[326px]">
       <h2 class="text-lg font-semibold p-2 flex items-center gap-2">
         <span class="h-2 w-2 bg-yellow-400 flex rounded-full"></span>
         En cours

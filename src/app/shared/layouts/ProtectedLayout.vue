@@ -1,11 +1,13 @@
 <script setup lang="ts">
   import { useColocationStore } from '../../core/stores/colocation.store.ts';
   import {
+    BanknotesIcon,
     Bars3Icon,
     ChevronUpDownIcon,
     Cog6ToothIcon,
     FolderIcon,
     HomeIcon,
+    RectangleStackIcon,
   } from '@heroicons/vue/24/outline';
   import { useRouter } from 'vue-router';
   import { useAuthStore } from '../../core/stores/auth.store.ts';
@@ -51,7 +53,7 @@
       </div>
       <router-view />
     </div>
-    <div class="drawer-side">
+    <div class="drawer-side border-r border-base-300">
       <label for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
       <div class="menu bg-base-200 text-base-content min-h-full w-80 px-4 flex flex-col">
         <button
@@ -74,6 +76,24 @@
             >
               <HomeIcon class="h-6 w-6" />
               <p>Vue d'ensemble</p>
+            </router-link>
+          </li>
+          <li>
+            <router-link
+              :to="`/colocations/${colocationStore.selectedColocation?.id}/tasks`"
+              :class="{ 'bg-base-200': activeTab === 'overview' }"
+            >
+              <RectangleStackIcon class="h-6 w-6" />
+              <p>Tâches</p>
+            </router-link>
+          </li>
+          <li>
+            <router-link
+              :to="`/colocations/${colocationStore.selectedColocation?.id}`"
+              :class="{ 'bg-base-200': activeTab === 'overview' }"
+            >
+              <BanknotesIcon class="h-6 w-6" />
+              <p>Dépenses communes</p>
             </router-link>
           </li>
           <li>

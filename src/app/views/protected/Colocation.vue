@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="bg-base-100 h-screen">
+  <div class="h-[calc(100vh-4rem)] lg:h-screen bg-base-100">
     <router-view />
   </div>
 </template>
