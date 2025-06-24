@@ -57,7 +57,13 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
         children: [
           {
             path: '',
-            component: () => import('./protected/ColocationOverview.vue'),
+            component: () => import('./protected/ColocationTasks.vue'),
+            name: 'overview',
+            meta: { requiresAuth: true },
+          },
+          {
+            path: 'tasks',
+            component: () => import('./protected/ColocationTasks.vue'),
             name: 'overview',
             meta: { requiresAuth: true },
           },

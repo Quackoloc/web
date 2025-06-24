@@ -36,16 +36,17 @@
 
 <template>
   <div
-    class="w-52 lg:w-72 p-2 bg-base-100 rounded-xl flex flex-col gap-2 select-none border-3 border-transparent hover:border-primary box-content"
+    class="w-auto lg:w-72 p-2 bg-base-100 rounded-xl flex flex-col gap-2 select-none border border-base-300 hover:border-primary box-content"
     @click="showModal = true"
   >
-    <ColocationTaskStatus :status="task.status" />
+    <ColocationTaskPriority :priority="task.priority" />
+
+    <!--    <ColocationTaskStatus class="hidden lg:flex" :status="task.status" />-->
     <p class="font-semibold text-sm">{{ task.title }}</p>
     <p class="text-description text-sm truncate">{{ task.description }}</p>
     <div class="flex gap-2 items-center">
       <CalendarIcon class="h-4 w-4 text-description" />
       <ColocationTaskDueDate class="text-sm" :dueDate="task.dueDate" read-only />
-      <ColocationTaskPriority :priority="task.priority" />
       <UserAvatar
         v-if="taskAssignedToUser"
         :user="taskAssignedToUser"
