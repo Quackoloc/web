@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/Quackoloc/web/compare/v1.3.1...v1.3.2) (2025-06-24)
+
+
+### Bug Fixes
+
+* **ci:** update ci filename ([a3c8b67](https://github.com/Quackoloc/web/commit/a3c8b67f096a6ea2c47e2176ccd2868d3c97d7dd))
+
 ## [1.3.1](https://github.com/Quackoloc/web/compare/v1.3.0...v1.3.1) (2025-06-24)
 
 
