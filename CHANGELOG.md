@@ -1,3 +1,10 @@
+## [1.3.1](https://github.com/Quackoloc/web/compare/v1.3.0...v1.3.1) (2025-06-24)
+
+
+### Bug Fixes
+
+* **task:** improve mobile UI ([ae54357](https://github.com/Quackoloc/web/commit/ae54357a4a34ea6e8de28ab245a1014100efe2b7))
+
 # [1.3.0](https://github.com/Quackoloc/web/compare/v1.2.0...v1.3.0) (2025-06-15)
 
 
