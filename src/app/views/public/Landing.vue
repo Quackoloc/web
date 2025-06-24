@@ -13,11 +13,25 @@
         <div class="lg:hidden">
           <div class="dppropdown dropdown-end">
             <label tabindex="0" class="btn btn-ghost">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
               </svg>
             </label>
-            <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+            <ul
+              tabindex="0"
+              class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+            >
               <li><a href="#features">Fonctionnalités</a></li>
               <li><a href="#pricing">Tarifs</a></li>
               <li><router-link to="/login">Connexion</router-link></li>
@@ -38,7 +52,8 @@
             Gérez votre <span class="text-primary">colocation</span> en toute simplicité
           </h1>
           <p class="text-lg md:text-xl mb-8">
-            Simplifiez la gestion de votre colocation : charges, factures, tâches ménagères et plus encore. Tout au même endroit.
+            Simplifiez la gestion de votre colocation : charges, factures, tâches ménagères et plus
+            encore. Tout au même endroit.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <router-link to="/register" class="btn btn-primary btn-lg w-full sm:w-auto">
@@ -46,8 +61,17 @@
             </router-link>
             <a href="#demo" class="btn btn-outline btn-lg w-full sm:w-auto">
               <span>Voir la démo</span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
               </svg>
             </a>
           </div>
@@ -69,9 +93,7 @@
                 </div>
               </div>
             </div>
-            <div>
-              <span class="font-semibold">+10,000</span> colocations gérées
-            </div>
+            <div><span class="font-semibold">+10,000</span> colocations gérées</div>
           </div>
         </div>
       </div>
@@ -92,39 +114,75 @@
           <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
             <div class="card-body">
               <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                  />
                 </svg>
               </div>
               <h3 class="card-title">Gestion des charges</h3>
               <p>
-                Suivez et partagez facilement les charges communes : électricité, eau, internet et plus encore.
+                Suivez et partagez facilement les charges communes : électricité, eau, internet et
+                plus encore.
               </p>
             </div>
           </div>
           <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
             <div class="card-body">
               <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
                 </svg>
               </div>
               <h3 class="card-title">Tâches ménagères</h3>
               <p>
-                Organisez et suivez les tâches ménagères avec un planning rotatif et des rappels automatiques.
+                Organisez et suivez les tâches ménagères avec un planning rotatif et des rappels
+                automatiques.
               </p>
             </div>
           </div>
           <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
             <div class="card-body">
               <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-6 w-6 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
                 </svg>
               </div>
               <h3 class="card-title">Communication</h3>
               <p>
-                Communiquez facilement avec vos colocataires via notre messagerie intégrée et partagez les informations importantes.
+                Communiquez facilement avec vos colocataires via notre messagerie intégrée et
+                partagez les informations importantes.
               </p>
             </div>
           </div>
@@ -136,9 +194,7 @@
     <div id="pricing" class="py-20 bg-base-200">
       <div class="container mx-auto px-4">
         <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold mb-4">
-            Des tarifs simples et transparents
-          </h2>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Des tarifs simples et transparents</h2>
           <p class="text-lg md:text-xl max-w-2xl mx-auto">
             Choisissez le plan qui correspond à vos besoins
           </p>
@@ -147,24 +203,44 @@
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
               <h3 class="card-title justify-center">Gratuit</h3>
-              <div class="text-4xl font-bold text-center mb-6">0€<span class="text-base-content/70 text-lg font-normal">/mois</span></div>
+              <div class="text-4xl font-bold text-center mb-6">
+                0€<span class="text-base-content/70 text-lg font-normal">/mois</span>
+              </div>
               <ul class="space-y-4 mb-8">
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Recherche de base</span>
                 </li>
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>5 messages/mois</span>
                 </li>
               </ul>
-              <router-link to="/register" class="btn btn-outline w-full">
-                Commencer
-              </router-link>
+              <router-link to="/register" class="btn btn-outline w-full"> Commencer </router-link>
             </div>
           </div>
           <div class="card bg-base-100 shadow-xl border-2 border-primary relative">
@@ -173,59 +249,119 @@
             </div>
             <div class="card-body">
               <h3 class="card-title justify-center">Premium</h3>
-              <div class="text-4xl font-bold text-center mb-6">9.99€<span class="text-base-content/70 text-lg font-normal">/mois</span></div>
+              <div class="text-4xl font-bold text-center mb-6">
+                9.99€<span class="text-base-content/70 text-lg font-normal">/mois</span>
+              </div>
               <ul class="space-y-4 mb-8">
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Tout le plan Gratuit</span>
                 </li>
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Messages illimités</span>
                 </li>
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Recherche avancée</span>
                 </li>
               </ul>
-              <router-link to="/register" class="btn btn-primary w-full">
-                Commencer
-              </router-link>
+              <router-link to="/register" class="btn btn-primary w-full"> Commencer </router-link>
             </div>
           </div>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
               <h3 class="card-title justify-center">Pro</h3>
-              <div class="text-4xl font-bold text-center mb-6">19.99€<span class="text-base-content/70 text-lg font-normal">/mois</span></div>
+              <div class="text-4xl font-bold text-center mb-6">
+                19.99€<span class="text-base-content/70 text-lg font-normal">/mois</span>
+              </div>
               <ul class="space-y-4 mb-8">
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Tout le plan Premium</span>
                 </li>
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Support prioritaire</span>
                 </li>
                 <li class="flex items-center gap-2">
-                  <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  <svg
+                    class="w-5 h-5 text-success"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span>Statistiques avancées</span>
                 </li>
               </ul>
-              <router-link to="/register" class="btn btn-outline w-full">
-                Commencer
-              </router-link>
+              <router-link to="/register" class="btn btn-outline w-full"> Commencer </router-link>
             </div>
           </div>
         </div>
@@ -264,9 +400,7 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div class="text-2xl font-bold text-primary mb-4">Quackoloc</div>
-            <p>
-              La meilleure façon de trouver votre colocation idéale.
-            </p>
+            <p>La meilleure façon de trouver votre colocation idéale.</p>
           </div>
           <div class="flex flex-col">
             <h4 class="footer-title">Produit</h4>
@@ -303,20 +437,31 @@
 </template>
 
 <script setup lang="ts">
-// No additional setup needed for this component
+  // No additional setup needed for this component
 </script>
 
 <style scoped>
-.bg-grid-pattern {
-  background-image: 
-    radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
-    linear-gradient(to right, currentColor 1px, transparent 1px),
-    linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 150% 150%, 40px 40px, 40px 40px;
-  background-position: center center, center center, center center;
-}
+  .bg-grid-pattern {
+    background-image:
+      radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        transparent 100%
+      ),
+      linear-gradient(to right, currentColor 1px, transparent 1px),
+      linear-gradient(to bottom, currentColor 1px, transparent 1px);
+    background-size:
+      150% 150%,
+      40px 40px,
+      40px 40px;
+    background-position:
+      center center,
+      center center,
+      center center;
+  }
 
-:global(html) {
-  scroll-behavior: smooth;
-}
-</style> 
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+</style>
