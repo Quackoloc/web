@@ -6,6 +6,8 @@
   import { colocationTaskGateway } from '../../../config/gateways.config.ts';
   import type { ColocationTaskDto } from '../../core/dtos/colocation-task.dto.ts';
   import { ColocationTaskStatusEnum } from '../../core/enums/colocation-task-status.enum.ts';
+  import { useRoute, useRouter } from 'vue-router';
+  import type { Nullable } from '../../core/types/nullable.type.ts';
 
   type DragAddedEvent = {
     element: ColocationTaskDto;
@@ -16,11 +18,16 @@
     added?: DragAddedEvent;
   };
 
+  const route = useRoute();
+  const router = useRouter();
+
   const colocationStore = useColocationStore();
 
   const todoTasks = ref<ColocationTaskDto[]>([]);
   const doingTasks = ref<ColocationTaskDto[]>([]);
   const doneTasks = ref<ColocationTaskDto[]>([]);
+
+  const taskIdToOpen = ref<number>();
 
   const onDrag = (newStatus: ColocationTaskStatusEnum, evt: DragChangeEvent) => {
     if (!colocationStore.selectedColocation || !evt.added) return;
@@ -55,12 +62,32 @@
     fallbackTolerance: 5,
   };
 
+  const onClickTask = (taskId: Nullable<number>) => {
+    router.push({
+      query: {
+        ...route.query,
+        taskId,
+      },
+    });
+    if (taskId) {
+      taskIdToOpen.value = taskId;
+    }
+  };
+
   onMounted(async () => {
     if (colocationStore.selectedColocation?.id) {
       const tasks = await colocationTaskGateway.get(colocationStore.selectedColocation.id);
       doneTasks.value = tasks.filter((t) => t.status === ColocationTaskStatusEnum.DONE);
       doingTasks.value = tasks.filter((t) => t.status === ColocationTaskStatusEnum.DOING);
       todoTasks.value = tasks.filter((t) => t.status === ColocationTaskStatusEnum.TODO);
+    }
+
+    const taskIdParam = route.query.taskId;
+    if (typeof taskIdParam === 'string') {
+      const parsedId = parseInt(taskIdParam, 10);
+      if (!isNaN(parsedId)) {
+        taskIdToOpen.value = parsedId;
+      }
     }
   });
 </script>
@@ -79,6 +106,7 @@
 
   <div class="flex flex-col lg:flex-row gap-4 p-6 overflow-y-auto">
     <!-- Undone Tasks -->
+
     <div class="rounded-xl bg-base-200 lg:min-w-[326px]">
       <h2 class="text-lg font-semibold p-2 flex items-center gap-2">
         <span class="h-2 w-2 bg-red-400 flex rounded-full"></span>
@@ -93,7 +121,12 @@
       >
         <template #item="{ element }">
           <div>
-            <ColocationTask :task="element" />
+            <ColocationTask
+              :opened="taskIdToOpen === element.id"
+              @open="onClickTask"
+              @close="onClickTask"
+              :task="element"
+            />
           </div>
         </template>
       </draggable>
@@ -114,7 +147,12 @@
       >
         <template #item="{ element }">
           <div>
-            <ColocationTask :task="element" />
+            <ColocationTask
+              :opened="taskIdToOpen === element.id"
+              @open="onClickTask"
+              @close="onClickTask"
+              :task="element"
+            />
           </div>
         </template>
       </draggable>
@@ -135,7 +173,12 @@
       >
         <template #item="{ element }">
           <div>
-            <ColocationTask :task="element" />
+            <ColocationTask
+              :opened="taskIdToOpen === element.id"
+              @open="onClickTask"
+              @close="onClickTask"
+              :task="element"
+            />
           </div>
         </template>
       </draggable>
