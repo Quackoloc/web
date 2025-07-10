@@ -63,15 +63,17 @@
   };
 
   const onClickTask = (taskId: Nullable<number>) => {
-    router.push({
-      query: {
-        ...route.query,
-        taskId,
-      },
-    });
-    if (taskId) {
+    const query = { ...route.query };
+
+    if (taskId !== null && taskId !== undefined) {
+      query.taskId = String(taskId);
       taskIdToOpen.value = taskId;
+    } else {
+      delete query.taskId;
+      taskIdToOpen.value = undefined;
     }
+
+    router.push({ query });
   };
 
   onMounted(async () => {
