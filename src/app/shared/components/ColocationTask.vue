@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import Modal from './Modal.vue';
-  import { computed, onMounted, ref, watch } from 'vue';
+  import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
   import type { ColocationTaskDto } from '../../core/dtos/colocation-task.dto.ts';
   import ColocationTaskPriority from './ColocationTaskPriority.vue';
   import ColocationTaskDescription from './ColocationTaskDescription.vue';
@@ -17,13 +17,8 @@
   } from '@heroicons/vue/24/outline';
   import ColocationTaskDueDate from './ColocationTaskDueDate.vue';
   import type { Nullable } from '../../core/types/nullable.type.ts';
-
-  const LABELS = {
-    STATUS: 'Status',
-    PRIORITY: 'Priorité',
-    DUE_DATE: 'À faire avant le',
-    ASSIGNED_TO: 'Assigné à',
-  } as const;
+  import { useColocationTasksStore } from '../../core/stores/colocation-tasks.store.ts';
+  import type { ColocationTaskStatusEnum } from '../../core/enums/colocation-task-status.enum.ts';
 
   const props = defineProps<{
     task: ColocationTaskDto;
@@ -33,10 +28,14 @@
   const emit = defineEmits<{
     (e: 'open', taskId: Nullable<number>): void;
     (e: 'close', taskId: Nullable<number>): void;
+    (e: 'taskUpdated', task: ColocationTaskDto): void;
   }>();
 
   const colocationStore = useColocationStore();
+  const colocationTasksStore = useColocationTasksStore();
+
   const openTask = ref(false);
+  const modalPosition = ref<'bottom' | 'right'>('right');
 
   const taskAssignedToUser = computed(() => {
     if (!props.task.assignedToId) return null;
@@ -47,10 +46,26 @@
     );
   });
 
+  const updateModalPosition = () => {
+    modalPosition.value = window.matchMedia('(max-width: 1023px)').matches ? 'bottom' : 'right';
+  };
+
+  const updateTaskStatus = async (newStatus: ColocationTaskStatusEnum) => {
+    emit('close', null);
+    await colocationTasksStore.updateTaskStatus(props.task.id, newStatus);
+  };
+
   onMounted(() => {
     if (props.opened) {
       openTask.value = true;
     }
+
+    updateModalPosition();
+    window.addEventListener('resize', updateModalPosition);
+  });
+
+  onUnmounted(() => {
+    window.removeEventListener('resize', updateModalPosition);
   });
 
   watch(openTask, (newValue) => {
@@ -69,7 +84,7 @@
 
 <template>
   <div
-    class="w-auto lg:w-72 p-2 bg-base-100 rounded-xl flex flex-col gap-2 select-none border border-base-300 hover:border-primary box-content cursor-pointer"
+    class="w-auto lg:w-72 p-2 bg-base-200 rounded-xl flex flex-col gap-2 select-none border border-base-300 hover:border-primary box-content cursor-pointer"
     @click="emit('open', task.id)"
     role="button"
     tabindex="0"
@@ -91,11 +106,11 @@
       />
     </div>
   </div>
-  <Modal v-model="openTask" position="right">
+  <Modal v-model="openTask" :position="modalPosition">
     <template v-slot:header>
       <div class="flex justify-between items-center w-full">
         <button
-          @click="openTask = false"
+          @click="emit('close', null)"
           class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
           aria-label="Fermer la tâche"
         >
@@ -110,25 +125,27 @@
       <div class="grid grid-cols-2 gap-4 items-center mb-4">
         <p class="flex gap-2 items-center text-description">
           <CheckCircleIcon class="h-4 w-4" aria-hidden="true" />
-          {{ LABELS.STATUS }}
+          Status
         </p>
-        <ColocationTaskStatus :status="task.status" />
-
+        <ColocationTaskStatus
+          :status="task.status"
+          @update:status="(newStatus) => updateTaskStatus(newStatus)"
+        />
         <p class="flex gap-2 items-center text-description">
           <BarsArrowUpIcon class="h-4 w-4" aria-hidden="true" />
-          {{ LABELS.PRIORITY }}
+          Priorité
         </p>
         <ColocationTaskPriority :priority="task.priority" />
 
         <p class="flex gap-2 items-center text-description">
           <CalendarIcon class="h-4 w-4" aria-hidden="true" />
-          {{ LABELS.DUE_DATE }}
+          À faire avant le
         </p>
         <ColocationTaskDueDate :dueDate="task.dueDate" />
 
         <p class="flex gap-2 items-center text-description">
           <UserIcon class="h-4 w-4" aria-hidden="true" />
-          {{ LABELS.ASSIGNED_TO }}
+          Assigné à
         </p>
         <UserAvatar
           v-if="taskAssignedToUser"
