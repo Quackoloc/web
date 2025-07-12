@@ -5,7 +5,7 @@
   const props = defineProps<{
     modelValue: boolean;
     title?: string;
-    position?: 'center' | 'left' | 'right';
+    position?: 'center' | 'left' | 'right' | 'bottom';
   }>();
 
   const emit = defineEmits(['update:modelValue']);
@@ -20,7 +20,13 @@
   const positionClass = computed(() => {
     if (props.position === 'left') return 'modal-start';
     if (props.position === 'right') return 'modal-end';
+    if (props.position === 'bottom') return 'modal-bottom';
     return 'modal-middle';
+  });
+
+  const heightClass = computed(() => {
+    if (props.position === 'bottom') return 'h-3/4';
+    return 'h-full';
   });
 
   const closeModal = () => {
@@ -30,7 +36,7 @@
 
 <template>
   <dialog ref="dialogRef" class="modal" :class="positionClass" @close="closeModal">
-    <div class="modal-box w-full lg:w-lg p-0">
+    <div class="modal-box w-full lg:w-lg p-0" :class="heightClass">
       <!-- Header slot with fallback -->
       <div
         class="flex py-4 px-6 justify-between items-center border-b border-base-300"

@@ -1,8 +1,6 @@
 <script setup lang="ts">
   import { useColocationStore } from '../../core/stores/colocation.store.ts';
   import {
-    BanknotesIcon,
-    Bars3Icon,
     ChevronUpDownIcon,
     Cog6ToothIcon,
     FolderIcon,
@@ -12,7 +10,6 @@
   import { useRouter } from 'vue-router';
   import { useAuthStore } from '../../core/stores/auth.store.ts';
   import { computed } from 'vue';
-  import LogoAppName from '../components/LogoAppName.vue';
 
   const router = useRouter();
 
@@ -25,32 +22,21 @@
   };
 
   const activeTab = computed(() => {
-    if (router.currentRoute.value.name === 'overview') {
-      return 'overview';
-    } else if (router.currentRoute.value.name === 'documents') {
+    if (router.currentRoute.value.name === 'documents') {
       return 'documents';
+    } else if (router.currentRoute.value.name === 'tasks') {
+      return 'tasks';
     } else if (router.currentRoute.value.name === 'settings') {
       return 'settings';
     }
+    return 'overview';
   });
 </script>
 
 <template>
-  <div class="drawer lg:drawer-open">
+  <div class="drawer drawer-close lg:drawer-open">
     <input id="my-drawer" type="checkbox" class="drawer-toggle" />
     <div class="drawer-content">
-      <!-- Page content here -->
-      <div class="navbar bg-base-100 shadow-sm lg:hidden">
-        <div class="navbar-start">
-          <label for="my-drawer" class="btn btn-ghost btn-circle lg:hidden">
-            <Bars3Icon class="h-6 w-6" />
-          </label>
-        </div>
-        <div class="navbar-center">
-          <LogoAppName />
-        </div>
-        <div class="navbar-end"></div>
-      </div>
       <router-view />
     </div>
     <div class="drawer-side border-r border-base-300">
@@ -89,15 +75,6 @@
           </li>
           <li>
             <router-link
-              :to="`/colocations/${colocationStore.selectedColocation?.id}`"
-              :class="{ 'bg-base-200': activeTab === 'overview' }"
-            >
-              <BanknotesIcon class="h-6 w-6" />
-              <p>Dépenses communes</p>
-            </router-link>
-          </li>
-          <li>
-            <router-link
               :to="`/colocations/${colocationStore.selectedColocation?.id}/documents`"
               :class="{ 'bg-base-200': activeTab === 'documents' }"
             >
@@ -118,6 +95,36 @@
         <button class="btn mt-auto" @click="logout">Se déconnecter</button>
       </div>
     </div>
+  </div>
+
+  <div class="dock dock-xl lg:hidden">
+    <router-link
+      :to="`/colocations/${colocationStore.selectedColocation?.id}`"
+      :class="{ 'dock-active': activeTab === 'overview' }"
+    >
+      <HomeIcon class="h-6 w-6" />
+    </router-link>
+
+    <router-link
+      :to="`/colocations/${colocationStore.selectedColocation?.id}/tasks`"
+      :class="{ 'dock-active': activeTab === 'tasks' }"
+    >
+      <RectangleStackIcon class="h-6 w-6" />
+    </router-link>
+
+    <router-link
+      :to="`/colocations/${colocationStore.selectedColocation?.id}/documents`"
+      :class="{ 'dock-active': activeTab === 'documents' }"
+    >
+      <FolderIcon class="h-6 w-6" />
+    </router-link>
+
+    <router-link
+      :to="`/colocations/${colocationStore.selectedColocation?.id}/settings`"
+      :class="{ 'dock-active': activeTab === 'settings' }"
+    >
+      <Cog6ToothIcon class="h-6 w-6" />
+    </router-link>
   </div>
 </template>
 
