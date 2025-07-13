@@ -7,7 +7,7 @@
 
 @plugin "daisyui/theme" {
     name: "light";
-    default: false;
+    default: true;
     prefersdark: false;
     color-scheme: "light";
     --color-base-100: oklch(100% 0 0);
@@ -42,8 +42,7 @@
 
 @plugin "daisyui/theme" {
     name: "dark-soft";
-    default: false;
-    prefersdark: false;
+    prefersdark: true;
     color-scheme: "dark";
     --color-base-100: oklch(20% 0 0); /* gris très foncé */
     --color-base-200: oklch(25% 0 0);

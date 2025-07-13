@@ -3,6 +3,7 @@ import type { Nullable } from '../types/nullable.type.ts';
 import type { ColocationTaskDto } from '../dtos/colocation-task.dto.ts';
 import { colocationTaskGateway } from '../../../config/gateways.config.ts';
 import type { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
+import type { CreateColocationTaskDto } from '../dtos/create-colocation-task.dto.ts';
 
 interface ColocationTasksStoreInterface {
   selectedColocationId: Nullable<number>;
@@ -39,6 +40,12 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
       if (!this.selectedColocationId) return;
       await colocationTaskGateway.updateStatus(this.selectedColocationId, taskId, status);
       this.tasks = this.tasks.map((t) => (t.id === taskId ? { ...t, status } : t));
+    },
+    async createTask(dto: CreateColocationTaskDto) {
+      // todo: Should throw an error
+      if (!this.selectedColocationId) return;
+      const createdTask = await colocationTaskGateway.create(this.selectedColocationId, dto);
+      this.tasks = [...this.tasks, createdTask];
     },
   },
 });
