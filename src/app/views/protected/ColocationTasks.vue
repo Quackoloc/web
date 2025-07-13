@@ -6,6 +6,7 @@
   import type { Nullable } from '../../core/types/nullable.type.ts';
   import { useColocationTasksStore } from '../../core/stores/colocation-tasks.store.ts';
   import { ColocationTaskStatusEnum } from '../../core/enums/colocation-task-status.enum.ts';
+  import CreateColocationTask from '../../shared/components/CreateColocationTask.vue';
 
   const route = useRoute();
   const router = useRouter();
@@ -69,7 +70,7 @@
 </script>
 
 <template>
-  <div class="m-3">
+  <div class="p-3">
     <h1 class="text text-2xl font-semibold">Tâches ménagères</h1>
   </div>
 
@@ -103,7 +104,7 @@
     </a>
   </div>
 
-  <div v-if="visibleTasks.length > 0" class="m-3 flex flex-col gap-2">
+  <div v-if="visibleTasks.length > 0" class="h-[80vh] m-3 flex flex-col gap-2 overflow-auto pb-10">
     <ColocationTask
       v-for="task in visibleTasks"
       :key="task.id"
@@ -113,6 +114,7 @@
       @close="onClickTask"
     />
   </div>
+  <CreateColocationTask />
 </template>
 
 <style scoped></style>

@@ -6,6 +6,7 @@
     modelValue: boolean;
     title?: string;
     position?: 'center' | 'left' | 'right' | 'bottom';
+    fullscreen?: boolean;
   }>();
 
   const emit = defineEmits(['update:modelValue']);
@@ -25,7 +26,7 @@
   });
 
   const heightClass = computed(() => {
-    if (props.position === 'bottom') return 'h-3/4';
+    if (props.position === 'bottom' && !props.fullscreen) return 'h-4/5';
     return 'h-full';
   });
 
