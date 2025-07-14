@@ -66,7 +66,7 @@
 <template>
   <button
     @click="openModal = true"
-    class="absolute right-4 bottom-10 bg-blue-600 p-3 rounded-full hover:bg-blue-700 active:bg-blue-800 transition-colors duration-200 ease-in-out cursor-pointer"
+    class="absolute right-4 bottom-10 btn btn-circle btn-primary btn-xl"
   >
     <PlusIcon class="h-8 w-8" aria-hidden="true" />
   </button>
