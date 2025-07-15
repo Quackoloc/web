@@ -1,8 +1,8 @@
-import { publicRoutes } from '../app/views/public.routes.ts';
-import { protectedRoutes } from '../app/views/protected.routes.ts';
+import { publicRoutes } from '../routers/routes/public.routes.ts';
+import { protectedRoutes } from '../routers/routes/protected.routes.ts';
 import { createRouter, createWebHistory } from 'vue-router';
-import { useAuthStore } from '../app/core/stores/auth.store.ts';
-import { useColocationStore } from '../app/core/stores/colocation.store.ts';
+import { useAuthStore } from '../features/auth/stores/auth.store.ts';
+import { useColocationStore } from '../features/colocations/stores/colocation.store.ts';
 
 const routes = [...publicRoutes, ...protectedRoutes];
 
