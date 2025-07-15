@@ -1,9 +1,12 @@
 {
   "login": {
-    "password": "Mot de passe",
-    "showPassword": "Afficher le mot de passe",
-    "submit": "Se connecter",
-    "title": "Connexion",
-    "username": "Adresse mail"
+    "email": {
+      "label": "Adresse mail"
+    },
+    "password": {
+      "label": "Mot de passe",
+      "placeholder": "Mot de passe"
+    },
+    "submit": "Se connecter"
   }
 }

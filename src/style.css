@@ -48,7 +48,7 @@
     --color-base-200: oklch(25% 0 0);
     --color-base-300: oklch(30% 0 0);
     --color-base-content: oklch(95% 0 0); /* texte très clair */
-    --color-primary: oklch(75% 0.18 270); /* violet doux */
+    --color-primary: oklch(85% 0.199 91.936);
     --color-primary-content: oklch(20% 0.05 270);
     --color-secondary: oklch(65% 0.15 50); /* jaune orangé doux */
     --color-secondary-content: oklch(20% 0.05 50);

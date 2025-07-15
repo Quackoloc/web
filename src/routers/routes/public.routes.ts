@@ -1,0 +1,23 @@
+import type { RouteRecordRaw } from 'vue-router';
+
+export const publicRoutes: Readonly<RouteRecordRaw[]> = [
+  {
+    path: '',
+    redirect: '/login',
+  },
+  {
+    path: '/login',
+    component: () => import('../../pages/auth/Login.vue'),
+    meta: { requiresGuest: true },
+  },
+  {
+    path: '/register',
+    redirect: '/login',
+    meta: { requiresGuest: true },
+  },
+  {
+    path: '/404',
+    name: 'Not found',
+    component: () => import('../../pages/404.vue'),
+  },
+];
