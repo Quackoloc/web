@@ -19,7 +19,10 @@
 
   onMounted(() => {
     const { activeTab: tab } = router.currentRoute.value.query;
-    onChangeTab(typeof tab === 'string' ? tab : ColocationTaskStatusEnum.TODO);
+    const validTab = Object.values(ColocationTaskStatusEnum).includes(tab as ColocationTaskStatusEnum)
+      ? tab as ColocationTaskStatusEnum
+      : ColocationTaskStatusEnum.TODO;
+    onChangeTab(validTab);
   });
 </script>
 

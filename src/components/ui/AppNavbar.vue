@@ -3,10 +3,8 @@
   import { useRoute } from 'vue-router';
   import { computed } from 'vue';
   import { AppRouteNamesEnum } from '../../enums/app-route-names.enum.ts';
-  import { useAuthStore } from '../../features/auth/stores/auth.store.ts';
 
   const route = useRoute();
-  const authStore = useAuthStore();
 
   const routeName = computed(() => {
     switch (route.name) {
