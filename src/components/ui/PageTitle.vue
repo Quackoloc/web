@@ -8,9 +8,7 @@
 </script>
 
 <template>
-  <div class="p-3">
-    <h1 class="text text-2xl font-semibold">{{ title }}</h1>
-  </div>
+  <h1 class="text text-2xl font-semibold">{{ title }}</h1>
 </template>
 
 <style scoped></style>

@@ -3,6 +3,7 @@ import { router } from '../../config/router.config.ts';
 import { useColocationStore } from '../../features/colocations/stores/colocation.store.ts';
 import { colocationGateway } from '../../config/gateways.config.ts';
 import { toRaw } from 'vue';
+import { AppRouteNamesEnum } from '../../enums/app-route-names.enum.ts';
 
 function checkIfUserHasColocation() {
   const colocationStore = useColocationStore();
@@ -46,7 +47,7 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
     children: [
       {
         path: '',
-        component: () => import('../../pages/colocations/Colocations.vue'),
+        component: () => import('../../pages/colocations/Colocation.vue'),
         beforeEnter: [redirectToFirstColocation],
       },
       {
@@ -58,25 +59,25 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
           {
             path: '',
             component: () => import('../../pages/colocations/Colocation.vue'),
-            name: 'overview',
+            name: AppRouteNamesEnum.OVERVIEW,
             meta: { requiresAuth: true },
           },
           {
             path: 'tasks',
             component: () => import('../../pages/tasks/ColocationTasks.vue'),
-            name: 'tasks',
+            name: AppRouteNamesEnum.TASKS,
             meta: { requiresAuth: true },
           },
           {
             path: 'documents',
             component: () => import('../../pages/documents/ColocationDocuments.vue'),
-            name: 'documents',
+            name: AppRouteNamesEnum.DOCUMENTS,
             meta: { requiresAuth: true },
           },
           {
             path: 'settings',
             component: () => import('../../pages/settings/ColocationSettings.vue'),
-            name: 'settings',
+            name: AppRouteNamesEnum.SETTINGS,
             meta: { requiresAuth: true },
           },
         ],

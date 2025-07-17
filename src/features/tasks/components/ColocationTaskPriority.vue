@@ -19,9 +19,9 @@
 <template>
   <div
     :class="{
-      'badge badge-soft badge-info': priority === 'low',
-      'badge badge-soft badge-warning': priority === 'medium',
-      'badge badge-soft badge-error': priority === 'high',
+      'badge badge-info': priority === 'low',
+      'badge badge-warning': priority === 'medium',
+      'badge badge-error': priority === 'high',
     }"
   >
     {{ priorityLabel }}
