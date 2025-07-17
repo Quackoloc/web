@@ -76,7 +76,6 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
     async createTask(dto: CreateColocationTaskDto) {
       // todo: Should throw an error
       if (!this.selectedColocationId) return;
-      debugger;
       const createdTask = await colocationTaskGateway.create(this.selectedColocationId, dto);
       this.tasks = [...this.tasks, createdTask];
     },

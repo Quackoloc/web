@@ -16,12 +16,12 @@
   const openModal = ref(false);
   const modalPosition = ref<'bottom' | 'right'>('right');
 
-  const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+  // const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 
   const taskTitle = ref<string>('');
   const taskDescription = ref<string>('');
   const taskPriority = ref<ColocationTaskPriorityEnum>(ColocationTaskPriorityEnum.LOW);
-  const dueDate = ref<Nullable<string>>(formatDate(new Date()));
+  const dueDate = ref<Nullable<Date>>(new Date());
   const assignedTo = ref<Nullable<UserDto>>(selectedColocation?.members[0] ?? null);
 
   const isRecurrent = ref<boolean>(false);
@@ -54,7 +54,7 @@
     taskTitle.value = '';
     taskDescription.value = '';
     taskPriority.value = ColocationTaskPriorityEnum.LOW;
-    dueDate.value = formatDate(new Date());
+    dueDate.value = new Date();
     assignedTo.value = selectedColocation?.members[0] ?? null;
   };
 
@@ -131,7 +131,7 @@
             <option :value="ColocationTaskPriorityEnum.HIGH">Haute</option>
           </select>
         </div>
-        
+
         <div class="flex gap-2">
           <input id="isRecurrent" type="checkbox" v-model="isRecurrent" class="toggle" />
           <label for="isRecurrent">Tâche récurrente</label>
