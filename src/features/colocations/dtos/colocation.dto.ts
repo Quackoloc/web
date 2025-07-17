@@ -6,4 +6,6 @@ export type ColocationDto = {
   address: string;
   members: UserDto[];
   backgroundImage: string;
+  tasksRotationFrequency: number;
+  nextRotationDate: string;
 };

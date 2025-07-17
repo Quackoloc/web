@@ -2,8 +2,9 @@ import { defineStore } from 'pinia';
 import type { Nullable } from '../../../types/nullable.type.ts';
 import type { ColocationTaskDto } from '../dtos/colocation-task.dto.ts';
 import { colocationTaskGateway } from '../../../config/gateways.config.ts';
-import type { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
+import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
 import type { CreateColocationTaskDto } from '../dtos/create-colocation-task.dto.ts';
+import { useAuthStore } from '../../auth/stores/auth.store.ts';
 
 interface ColocationTasksStoreInterface {
   selectedColocationId: Nullable<number>;
@@ -16,14 +17,45 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
     tasks: [],
   }),
   getters: {
-    todoTasks(state): ColocationTaskDto[] {
-      return state.tasks.filter((t) => t.status === 'todo');
+    myTasks(state) {
+      const authStore = useAuthStore();
+      const connectedUserUd = authStore.connectedUser?.id;
+
+      return state.tasks
+        .filter((t) => t.assignedToId === connectedUserUd)
+        .sort((a, b) => {
+          // Tri par statut : TODO en premier, DONE en dernier
+          if (
+            a.status === ColocationTaskStatusEnum.TODO &&
+            b.status === ColocationTaskStatusEnum.DONE
+          )
+            return -1;
+          if (
+            a.status === ColocationTaskStatusEnum.DONE &&
+            b.status === ColocationTaskStatusEnum.TODO
+          )
+            return 1;
+          return 0;
+        });
     },
-    doingTasks(state) {
-      return state.tasks.filter((t) => t.status === 'doing');
+    allTasks(state) {
+      return state.tasks.sort((a, b) => {
+        // Tri par statut : TODO en premier, DONE en dernier
+        if (
+          a.status === ColocationTaskStatusEnum.TODO &&
+          b.status === ColocationTaskStatusEnum.DONE
+        )
+          return -1;
+        if (
+          a.status === ColocationTaskStatusEnum.DONE &&
+          b.status === ColocationTaskStatusEnum.TODO
+        )
+          return 1;
+        return 0;
+      });
     },
-    doneTasks(state) {
-      return state.tasks.filter((t) => t.status === 'done');
+    totalDoneTasks(state) {
+      return state.tasks.filter((t) => t.status === ColocationTaskStatusEnum.DONE).length;
     },
   },
   actions: {
@@ -44,6 +76,7 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
     async createTask(dto: CreateColocationTaskDto) {
       // todo: Should throw an error
       if (!this.selectedColocationId) return;
+      debugger;
       const createdTask = await colocationTaskGateway.create(this.selectedColocationId, dto);
       this.tasks = [...this.tasks, createdTask];
     },

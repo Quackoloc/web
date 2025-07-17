@@ -9,7 +9,6 @@
 <template>
   <select class="select" v-model="status">
     <option value="todo">À faire</option>
-    <option value="doing">En cours</option>
     <option value="done">Terminé</option>
   </select>
 </template>

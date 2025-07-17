@@ -1,9 +1,5 @@
-<script setup lang="ts">
-  import PageTitle from '../../components/ui/PageTitle.vue';
-</script>
+<script setup lang="ts"></script>
 
-<template>
-  <PageTitle title="Documents" />
-</template>
+<template></template>
 
 <style scoped></style>

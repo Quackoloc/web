@@ -7,6 +7,7 @@
   import type { Nullable } from '../../../types/nullable.type.ts';
   import type { UserDto } from '../../profile/dtos/user.dto.ts';
   import { useColocationTasksStore } from '../../tasks/stores/colocation-tasks.store.ts';
+  import type { CreateColocationTaskDto } from '../../tasks/dtos/create-colocation-task.dto.ts';
 
   const colocationStore = useColocationStore();
   const colocationTasksStore = useColocationTasksStore();
@@ -20,10 +21,10 @@
   const taskTitle = ref<string>('');
   const taskDescription = ref<string>('');
   const taskPriority = ref<ColocationTaskPriorityEnum>(ColocationTaskPriorityEnum.LOW);
-  const dueDate = ref<string>(formatDate(new Date()));
+  const dueDate = ref<Nullable<string>>(formatDate(new Date()));
   const assignedTo = ref<Nullable<UserDto>>(selectedColocation?.members[0] ?? null);
-  // const isRecurrentTask = ref<boolean>(false);
-  // const frequency = ref<number>(0);
+
+  const isRecurrent = ref<boolean>(false);
 
   const updateModalPosition = () => {
     modalPosition.value = window.matchMedia('(max-width: 1023px)').matches ? 'bottom' : 'right';
@@ -33,13 +34,17 @@
     //todo: better validation
     if (!assignedTo.value) return;
 
-    const createTaskDto = {
+    console.log(isRecurrent.value);
+
+    const createTaskDto: CreateColocationTaskDto = {
       title: taskTitle.value,
       description: taskDescription.value,
-      dueDate: new Date(dueDate.value),
+      dueDate: isRecurrent.value ? null : dueDate.value,
       priority: taskPriority.value,
-      assignToId: assignedTo.value?.id,
+      assignToId: isRecurrent.value ? null : assignedTo.value?.id,
+      isRecurrent: isRecurrent.value,
     };
+
     await colocationTasksStore.createTask(createTaskDto);
     resetForm();
     openModal.value = false;
@@ -66,7 +71,7 @@
 <template>
   <button
     @click="openModal = true"
-    class="absolute right-4 bottom-10 btn btn-circle btn-primary btn-xl"
+    class="fixed right-4 bottom-30 btn btn-circle btn-primary btn-xl"
   >
     <PlusIcon class="h-8 w-8" aria-hidden="true" />
   </button>
@@ -118,17 +123,6 @@
 
         <div class="flex flex-col">
           <label class="label">
-            <span class="label-text">Assigner à</span>
-          </label>
-          <select class="select lg:w-1/3 validator" v-model="assignedTo">
-            <option v-for="member in selectedColocation?.members" :value="member">
-              {{ `${member.firstname} ${member.lastname}` }}
-            </option>
-          </select>
-        </div>
-
-        <div class="flex flex-col">
-          <label class="label">
             <span class="label-text">Priorité</span>
           </label>
           <select class="select lg:w-1/3 validator" v-model="taskPriority">
@@ -137,12 +131,32 @@
             <option :value="ColocationTaskPriorityEnum.HIGH">Haute</option>
           </select>
         </div>
+        
+        <div class="flex gap-2">
+          <input id="isRecurrent" type="checkbox" v-model="isRecurrent" class="toggle" />
+          <label for="isRecurrent">Tâche récurrente</label>
+        </div>
 
-        <div class="flex flex-col">
+        <div class="flex flex-col" v-if="!isRecurrent">
           <label class="label">
             <span class="label-text">À faire avant le</span>
           </label>
-          <input class="input lg:w-1/3 validator" type="date" v-model="dueDate" />
+          <input class="input lg:w-1/3 validator" type="date" v-if="dueDate" v-model="dueDate" />
+        </div>
+
+        <div class="flex flex-col" v-if="!isRecurrent">
+          <label class="label">
+            <span class="label-text">Assigner à</span>
+          </label>
+          <select class="select lg:w-1/3 validator" v-model="assignedTo">
+            <option
+              v-for="member in selectedColocation?.members"
+              :value="member"
+              v-bind:key="member.id"
+            >
+              {{ `${member.firstname} ${member.lastname}` }}
+            </option>
+          </select>
         </div>
 
         <button class="btn btn-primary w-full" type="submit">Créer la tâche</button>

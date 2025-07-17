@@ -18,7 +18,7 @@
   import ColocationTaskDueDate from './ColocationTaskDueDate.vue';
   import type { Nullable } from '../../../types/nullable.type.ts';
   import { useColocationTasksStore } from '../stores/colocation-tasks.store.ts';
-  import type { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
+  import { type ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
 
   const props = defineProps<{
     task: ColocationTaskDto;
@@ -84,7 +84,7 @@
 
 <template>
   <div
-    class="w-auto lg:w-72 p-2 bg-base-200 rounded-xl flex flex-col gap-2 select-none border border-base-300 hover:border-primary box-content cursor-pointer"
+    class="w-auto lg:w-72 p-3 bg-base-200 rounded-3xl flex flex-col gap-2 select-none hover:border-primary box-content cursor-pointer"
     @click="emit('open', task.id)"
     role="button"
     tabindex="0"
@@ -93,11 +93,20 @@
     <ColocationTaskPriority :priority="task.priority" />
 
     <!--    <ColocationTaskStatus class="hidden lg:flex" :status="task.status" />-->
-    <p class="font-semibold text-sm">{{ task.title }}</p>
+    <p class="font-semibold text-sm" :class="{ 'line-through': task.status === 'done' }">
+      {{ task.title }}
+    </p>
     <p class="text-description text-sm truncate">{{ task.description }}</p>
     <div class="flex gap-2 items-center">
-      <CalendarIcon class="h-4 w-4 text-description" aria-hidden="true" />
-      <ColocationTaskDueDate class="text-sm" :dueDate="task.dueDate" read-only />
+      <div v-if="task.dueDate" class="flex gap-2 items-center">
+        <CalendarIcon class="h-4 w-4 text-description" aria-hidden="true" />
+        <ColocationTaskDueDate class="text-sm" :dueDate="task.dueDate" read-only />
+      </div>
+
+      <div v-if="task.isRecurrent">
+        <p class="text-description text-sm">Tâche récurrente</p>
+      </div>
+
       <UserAvatar
         v-if="taskAssignedToUser"
         :user="taskAssignedToUser"
@@ -137,11 +146,11 @@
         </p>
         <ColocationTaskPriority :priority="task.priority" />
 
-        <p class="flex gap-2 items-center text-description">
+        <p v-if="task.dueDate" class="flex gap-2 items-center text-description">
           <CalendarIcon class="h-4 w-4" aria-hidden="true" />
           À faire avant le
         </p>
-        <ColocationTaskDueDate :dueDate="task.dueDate" />
+        <ColocationTaskDueDate v-if="task.dueDate" :dueDate="task.dueDate" />
 
         <p class="flex gap-2 items-center text-description">
           <UserIcon class="h-4 w-4" aria-hidden="true" />
