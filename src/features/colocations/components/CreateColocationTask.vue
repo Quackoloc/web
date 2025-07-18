@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { onMounted, onUnmounted, ref } from 'vue';
-  import Modal from '../../../components/ui/Modal.vue';
+  import Modal from '../../../components/ui/AppModal.vue';
   import { PlusIcon, XMarkIcon } from '@heroicons/vue/24/outline';
   import { ColocationTaskPriorityEnum } from '../../tasks/enums/colocation-task-priority.enum.ts';
   import { useColocationStore } from '../stores/colocation.store.ts';

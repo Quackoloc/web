@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import Modal from '../../../components/ui/Modal.vue';
+  import Modal from '../../../components/ui/AppModal.vue';
   import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
   import type { ColocationTaskDto } from '../dtos/colocation-task.dto.ts';
   import ColocationTaskPriority from './ColocationTaskPriority.vue';

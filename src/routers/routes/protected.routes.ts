@@ -47,7 +47,7 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
     children: [
       {
         path: '',
-        component: () => import('../../pages/colocations/Colocation.vue'),
+        component: () => import('../../pages/colocations/ColocationPage.vue'),
         beforeEnter: [redirectToFirstColocation],
       },
       {
@@ -58,7 +58,7 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
         children: [
           {
             path: '',
-            component: () => import('../../pages/colocations/Colocation.vue'),
+            component: () => import('../../pages/colocations/ColocationPage.vue'),
             name: AppRouteNamesEnum.OVERVIEW,
             meta: { requiresAuth: true },
           },

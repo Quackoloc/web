@@ -18,11 +18,7 @@ export const useAuthStore = defineStore('auth', {
   },
   actions: {
     async reloadIdentity() {
-      try {
-        this.connectedUser = await userGateway.reloadIdentity();
-      } catch (error) {
-        this.connectedUser = null;
-      }
+      this.connectedUser = await userGateway.reloadIdentity().catch(() => null);
     },
     async logout() {
       await authGateway.logout();

@@ -7,7 +7,7 @@ export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   },
   {
     path: '/login',
-    component: () => import('../../pages/auth/Login.vue'),
+    component: () => import('../../pages/auth/LoginPage.vue'),
     meta: { requiresGuest: true },
   },
   {
@@ -18,6 +18,6 @@ export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   {
     path: '/404',
     name: 'Not found',
-    component: () => import('../../pages/404.vue'),
+    component: () => import('../../pages/404Page.vue'),
   },
 ];
