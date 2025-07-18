@@ -1,3 +1,23 @@
+# [1.4.0](https://github.com/Quackoloc/web/compare/v1.3.2...v1.4.0) (2025-07-18)
+
+
+### Bug Fixes
+
+* **app:** remove unused code & date <=> string to build ([b7330d2](https://github.com/Quackoloc/web/commit/b7330d2039bf3e0db5ebc1449ed77508d96ef944))
+* **format:** reformat with prettier + fix eslint problems ([bcb20b7](https://github.com/Quackoloc/web/commit/bcb20b74a9cf46e24a742884e50e31a32bc60925))
+* **task:** remove url param when task is closed ([e1e455f](https://github.com/Quackoloc/web/commit/e1e455fcde9da7fc3933ecc47a7d03e8e9cce6e6))
+* **task:** update create colocation task button color ([bd67441](https://github.com/Quackoloc/web/commit/bd6744119f60de3075cef43a4c46cd83a55abf43))
+
+
+### Features
+
+* **app:** enlarge viewport size for PWA ([9b79041](https://github.com/Quackoloc/web/commit/9b790412270c71ac7ae62d84f3701dfac093d19b))
+* **ci:** add prettier & ESLint check ([f8900b2](https://github.com/Quackoloc/web/commit/f8900b267e6dcd4169336203f201751e575ce51f))
+* **pwa:** add vue config to support PWA ([b50e364](https://github.com/Quackoloc/web/commit/b50e3646b9d52c4fdbb09522cc1aebe4caf9fca2))
+* **tasks:** [QUAC-50] add components to create tasks ([5377e37](https://github.com/Quackoloc/web/commit/5377e374eae5d09d2a3d220e4b0576004444ce35))
+* **tasks:** [QUAC-52] Ajouter un l'id en param dans l'url pour ouvrir la tâche ([3701efe](https://github.com/Quackoloc/web/commit/3701efee2578484c0534757a6e78d83f9e696e38))
+* update login page ([e7a5c16](https://github.com/Quackoloc/web/commit/e7a5c16e85d40a7dea507ad6b8eb783b9725a0f5))
+
 ## [1.3.2](https://github.com/Quackoloc/web/compare/v1.3.1...v1.3.2) (2025-06-24)
 
 
