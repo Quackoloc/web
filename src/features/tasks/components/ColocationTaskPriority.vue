@@ -2,8 +2,11 @@
   import { ColocationTaskPriorityEnum } from '../enums/colocation-task-priority.enum.ts';
   import { computed } from 'vue';
 
+  const priority = defineModel<ColocationTaskPriorityEnum>('priority', { required: true });
+
   const props = defineProps<{
-    priority: ColocationTaskPriorityEnum;
+    editable?: boolean;
+    editMode?: boolean;
   }>();
 
   const priorityLabel = computed(() => {
@@ -12,12 +15,13 @@
       medium: 'Moyenne',
       high: 'Urgente',
     };
-    return labels[props.priority];
+    return labels[priority.value];
   });
 </script>
 
 <template>
   <div
+    v-if="!props.editMode"
     :class="{
       'badge badge-info': priority === 'low',
       'badge badge-warning': priority === 'medium',
@@ -26,6 +30,12 @@
   >
     {{ priorityLabel }}
   </div>
+
+  <select v-if="props.editMode" class="select validator" v-model="priority">
+    <option :value="ColocationTaskPriorityEnum.LOW">Basse</option>
+    <option :value="ColocationTaskPriorityEnum.MEDIUM">Moyenne</option>
+    <option :value="ColocationTaskPriorityEnum.HIGH">Haute</option>
+  </select>
 </template>
 
 <style scoped></style>
