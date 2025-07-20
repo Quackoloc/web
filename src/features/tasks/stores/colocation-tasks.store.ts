@@ -5,6 +5,7 @@ import { colocationTaskGateway } from '../../../config/gateways.config.ts';
 import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
 import type { CreateColocationTaskDto } from '../dtos/create-colocation-task.dto.ts';
 import { useAuthStore } from '../../auth/stores/auth.store.ts';
+import type { UpdateColocationTaskDto } from '../dtos/update-colocation-task.dto.ts';
 
 interface ColocationTasksStoreInterface {
   selectedColocationId: Nullable<number>;
@@ -79,5 +80,22 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
       const createdTask = await colocationTaskGateway.create(this.selectedColocationId, dto);
       this.tasks = [...this.tasks, createdTask];
     },
+    async updateTask(taskId: number, dto: UpdateColocationTaskDto) {
+      if (!this.selectedColocationId) return;
+
+      await colocationTaskGateway.update(this.selectedColocationId, taskId, dto);
+
+      const task = this.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      Object.assign(task, {
+        ...(dto.assignToId !== undefined && { assignedToId: dto.assignToId }),
+        ...(dto.title !== undefined && { title: dto.title }),
+        ...(dto.description !== undefined && { description: dto.description }),
+        ...(dto.dueDate !== undefined && { dueDate: dto.dueDate.toDateString() }),
+      });
+
+      this.tasks = this.tasks.map(t => t.id === taskId ? task : t);
+    }
   },
 });
