@@ -5,13 +5,14 @@
   import ColocationTaskPriority from './ColocationTaskPriority.vue';
   import ColocationTaskDescription from './ColocationTaskDescription.vue';
   import { useColocationStore } from '../../colocations/stores/colocation.store.ts';
-  import ColocationTaskStatus from './ColocationTaskStatus.vue';
+  import EditColocationTaskStatus from './ColocationTaskStatus.vue';
   import UserAvatar from '../../../components/ui/UserAvatar.vue';
   import { AvatarSizeEnum } from '../../../enums/avatar-size.enum.ts';
   import {
     BarsArrowUpIcon,
     CalendarIcon,
     CheckCircleIcon,
+    PencilSquareIcon,
     UserIcon,
     XMarkIcon,
   } from '@heroicons/vue/24/outline';
@@ -19,6 +20,9 @@
   import type { Nullable } from '../../../types/nullable.type.ts';
   import { useColocationTasksStore } from '../stores/colocation-tasks.store.ts';
   import { type ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
+  import { ColocationTaskPriorityEnum } from '../enums/colocation-task-priority.enum.ts';
+  import ColocationTaskAssignedTo from './ColocationTaskAssignedTo.vue';
+  import type { UpdateColocationTaskDto } from '../dtos/update-colocation-task.dto.ts';
 
   const props = defineProps<{
     task: ColocationTaskDto;
@@ -36,6 +40,14 @@
 
   const openTask = ref(false);
   const modalPosition = ref<'bottom' | 'right'>('right');
+  const editTask = ref(false);
+
+  const editTaskTitle = ref<string>(props.task.title);
+  const editTaskStatus = ref<ColocationTaskStatusEnum>(props.task.status);
+  const editTaskPriority = ref<ColocationTaskPriorityEnum>(props.task.priority);
+  const editTaskAssignToId = ref<number>(props.task.assignedToId);
+  const editTaskDueDate = ref<string>(props.task.dueDate ?? new Date().toDateString());
+  const editTaskDescription = ref<string>(props.task.description);
 
   const taskAssignedToUser = computed(() => {
     if (!props.task.assignedToId) return null;
@@ -50,9 +62,29 @@
     modalPosition.value = window.matchMedia('(max-width: 1023px)').matches ? 'bottom' : 'right';
   };
 
-  const updateTaskStatus = async (newStatus: ColocationTaskStatusEnum) => {
-    emit('close', null);
-    await colocationTasksStore.updateTaskStatus(props.task.id, newStatus);
+  const onClickUpdate = () => {
+    const updateTaskDto: UpdateColocationTaskDto = {
+      title: editTaskTitle.value !== props.task.title ? editTaskTitle.value : undefined,
+      priority: editTaskPriority.value !== props.task.priority ? editTaskPriority.value : undefined,
+      assignToId:
+        editTaskAssignToId.value !== props.task.assignedToId ? editTaskAssignToId.value : undefined,
+      description:
+        editTaskDescription.value !== props.task.description
+          ? editTaskDescription.value
+          : undefined,
+      dueDate:
+        editTaskDueDate.value !== props.task.dueDate ? new Date(editTaskDueDate.value) : undefined,
+    };
+
+    if (editTaskStatus.value !== props.task.status) {
+      colocationTasksStore.updateTaskStatus(props.task.id, editTaskStatus.value);
+    }
+
+    colocationTasksStore.updateTask(props.task.id, updateTaskDto);
+  };
+
+  const onClickEditTask = (value: boolean) => {
+    editTask.value = value;
   };
 
   onMounted(() => {
@@ -100,7 +132,12 @@
     <div class="flex gap-2 items-center">
       <div v-if="task.dueDate" class="flex gap-2 items-center">
         <CalendarIcon class="h-4 w-4 text-description" aria-hidden="true" />
-        <ColocationTaskDueDate class="text-sm" :dueDate="task.dueDate" read-only />
+        <ColocationTaskDueDate
+          :dueDate="task.dueDate"
+          :editMode="editTask"
+          @update:dueDate="(newDueDate) => (editTaskDueDate = newDueDate)"
+          editable
+        />
       </div>
 
       <div v-if="task.isRecurrent">
@@ -115,11 +152,23 @@
       />
     </div>
   </div>
-  <Modal v-model="openTask" :position="modalPosition">
+
+  <!--  Modal -->
+  <Modal v-model="openTask" :position="modalPosition" @update:modelValue="editTask = false">
     <template v-slot:header>
-      <div class="flex justify-between items-center w-full">
+      <div class="flex items-center w-full justify-end">
         <button
-          @click="emit('close', null)"
+          @click="onClickEditTask(!editTask)"
+          class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
+          aria-label="Fermer la tâche"
+        >
+          <PencilSquareIcon class="h-6 w-6" aria-hidden="true" />
+        </button>
+        <button
+          @click="
+            editTask = false;
+            emit('close', null);
+          "
           class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
           aria-label="Fermer la tâche"
         >
@@ -129,40 +178,76 @@
     </template>
 
     <template v-slot:default>
-      <h1 class="text-2xl font-semibold py-6">{{ task.title }}</h1>
+      <h1 v-if="!editTask" class="text-2xl font-semibold py-6">{{ task.title }}</h1>
+      <input
+        v-if="editTask"
+        type="text"
+        placeholder="Type here"
+        class="input w-full my-6"
+        v-model="editTaskTitle"
+      />
 
       <div class="grid grid-cols-2 gap-4 items-center mb-4">
         <p class="flex gap-2 items-center text-description">
           <CheckCircleIcon class="h-4 w-4" aria-hidden="true" />
           Status
         </p>
-        <ColocationTaskStatus
+        <EditColocationTaskStatus
           :status="task.status"
-          @update:status="(newStatus) => updateTaskStatus(newStatus)"
+          :editMode="editTask"
+          @update:status="(newStatus) => (editTaskStatus = newStatus)"
+          editable
         />
+
         <p class="flex gap-2 items-center text-description">
           <BarsArrowUpIcon class="h-4 w-4" aria-hidden="true" />
           Priorité
         </p>
-        <ColocationTaskPriority :priority="task.priority" />
+        <ColocationTaskPriority
+          :priority="task.priority"
+          :editMode="editTask"
+          @update:priority="(newPriority) => (editTaskPriority = newPriority)"
+          editable
+        />
 
         <p v-if="task.dueDate" class="flex gap-2 items-center text-description">
           <CalendarIcon class="h-4 w-4" aria-hidden="true" />
           À faire avant le
         </p>
-        <ColocationTaskDueDate v-if="task.dueDate" :dueDate="task.dueDate" />
+        <ColocationTaskDueDate
+          v-if="task.dueDate"
+          :dueDate="task.dueDate"
+          :editMode="editTask"
+          @update:dueDate="(newDueDate) => (editTaskDueDate = newDueDate)"
+          editable
+        />
 
         <p class="flex gap-2 items-center text-description">
           <UserIcon class="h-4 w-4" aria-hidden="true" />
           Assigné à
         </p>
-        <UserAvatar
+        <ColocationTaskAssignedTo
           v-if="taskAssignedToUser"
-          :user="taskAssignedToUser"
-          :size="AvatarSizeEnum.SM"
+          :assignedTo="taskAssignedToUser"
+          :editMode="editTask"
+          :members="colocationStore.selectedColocation?.members"
+          @update:assignedTo="(newAssignedTo) => (editTaskAssignToId = newAssignedTo.id)"
+          editable
         />
       </div>
-      <ColocationTaskDescription :description="task.description" />
+      <ColocationTaskDescription v-if="!editTask" :description="task.description" />
+      <textarea
+        v-if="editTask"
+        v-model="editTaskDescription"
+        class="textarea w-full validator"
+        type="text"
+        placeholder="ex: Ne pas oublier de nettoyer l'aspirateur une fois terminé."
+        autocomplete="off"
+        required
+      />
+      <button @click="onClickUpdate" v-if="editTask" class="mt-4 btn btn-primary w-full">
+        Mettre à jour la tâche
+      </button>
     </template>
   </Modal>
 </template>
