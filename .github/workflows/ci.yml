@@ -2,11 +2,32 @@ name: Test and create release
 
 on:
   push:
-    branches:
-      - main
-      - deploy
+    branches: [ '**' ]
+  pull_request:
+    branches: [ '**' ]
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check code format with Prettier
+        run: npm run format:check
+
+      - name: Check code with ESLint
+        run: npm run lint:check
+
   semantic-release:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
