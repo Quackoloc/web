@@ -25,7 +25,7 @@
     <div class="p-6">
       <form @submit.prevent="onSubmit">
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">Adresse email</legend>
+          <legend class="fieldset-legend">{{ translate('login.email.label') }}</legend>
           <input
             type="email"
             class="input validator w-full"
@@ -37,11 +37,11 @@
         </fieldset>
 
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">Mot de passe</legend>
+          <legend class="fieldset-legend">{{ translate('login.password.label') }}</legend>
           <input
             type="password"
             class="input validator w-full"
-            placeholder="Mot de passe"
+            :placeholder="translate('login.password.placeholder')"
             autocomplete="off"
             required
             v-model="password"

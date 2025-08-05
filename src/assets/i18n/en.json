@@ -1,0 +1,79 @@
+{
+  "colocation": {
+    "create": {
+      "action": "",
+      "divider": "ou",
+      "invitation-link": "",
+      "join": "",
+      "join-with-code": ""
+    }
+  },
+  "login": {
+    "email": {
+      "label": "Email address"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Password"
+    },
+    "submit": "Login"
+  },
+  "tasks": {
+    "assigned-to": "",
+    "close": "",
+    "create": {
+      "action": "",
+      "assigned-to": {
+        "label": ""
+      },
+      "close": "",
+      "description": {
+        "label": "",
+        "placeholder": ""
+      },
+      "due-date": {
+        "label": ""
+      },
+      "modal-title": "",
+      "priority": {
+        "high": "",
+        "label": "",
+        "low": "",
+        "medium": ""
+      },
+      "recurrent": {
+        "label": ""
+      },
+      "title": {
+        "label": ""
+      }
+    },
+    "delete": "",
+    "description": "",
+    "due-date": "",
+    "edit": "",
+    "edit-task": {
+      "description": {
+        "placeholder": ""
+      }
+    },
+    "empty": "",
+    "next-rotation": "",
+    "overall-progress": "",
+    "priority": "",
+    "recurent": "",
+    "show": {
+      "all": "",
+      "mine": ""
+    },
+    "status": {
+      "done": "",
+      "title": "",
+      "todo": ""
+    },
+    "update": {
+      "action": ""
+    },
+    "weekly-tasks": ""
+  }
+}

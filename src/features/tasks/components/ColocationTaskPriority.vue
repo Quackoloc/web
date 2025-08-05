@@ -1,6 +1,9 @@
 <script setup lang="ts">
   import { ColocationTaskPriorityEnum } from '../enums/colocation-task-priority.enum.ts';
   import { computed } from 'vue';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
+
+  const { translate } = useTranslate();
 
   const priority = defineModel<ColocationTaskPriorityEnum>('priority', { required: true });
 
@@ -32,9 +35,15 @@
   </div>
 
   <select v-if="props.editMode" class="select validator" v-model="priority">
-    <option :value="ColocationTaskPriorityEnum.LOW">Basse</option>
-    <option :value="ColocationTaskPriorityEnum.MEDIUM">Moyenne</option>
-    <option :value="ColocationTaskPriorityEnum.HIGH">Haute</option>
+    <option :value="ColocationTaskPriorityEnum.LOW">
+      {{ translate('tasks.create.priority.low') }}
+    </option>
+    <option :value="ColocationTaskPriorityEnum.MEDIUM">
+      {{ translate('tasks.create.priority.medium') }}
+    </option>
+    <option :value="ColocationTaskPriorityEnum.HIGH">
+      {{ translate('tasks.create.priority.high') }}
+    </option>
   </select>
 </template>
 

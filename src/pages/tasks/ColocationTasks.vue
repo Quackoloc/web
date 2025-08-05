@@ -5,10 +5,12 @@
   import type { Nullable } from '../../types/nullable.type.ts';
   import { useColocationTasksStore } from '../../features/tasks/stores/colocation-tasks.store.ts';
   import ColocationTask from '../../features/tasks/components/ColocationTask.vue';
-  import CreateColocationTask from '../../features/colocations/components/CreateColocationTask.vue';
+  import CreateColocationTask from '../../features/tasks/components/CreateColocationTask.vue';
   import ColocationTasksProgress from '../../features/tasks/components/ColocationTasksProgress.vue';
   import { ColocationTaskStatusEnum } from '../../features/tasks/enums/colocation-task-status.enum.ts';
+  import { useTranslate } from '../../composables/use-translate.composable.ts';
 
+  const { translate } = useTranslate();
   const route = useRoute();
   const router = useRouter();
   const colocationStore = useColocationStore();
@@ -68,10 +70,10 @@
     :total-done-tasks="colocationTasksStore.totalDoneTasks"
   />
   <div class="mx-3 flex gap-2 items-center">
-    <p class="text-sm">Mes tâches de la semaine</p>
+    <p class="text-sm">{{ translate('tasks.weekly-tasks') }}</p>
     <div class="badge">{{ myTasks.length }}</div>
     <button class="ml-auto btn btn-xs" @click="showAll = !showAll">
-      {{ showAll ? 'Voir que mes tâches' : 'Voir tout' }}
+      {{ showAll ? translate('tasks.show.mine') : translate('tasks.show.all') }}
     </button>
   </div>
 
@@ -81,16 +83,22 @@
       class="tab"
       :class="{ 'tab-active': !showDoneTasks }"
       @click="showDoneTasks = false"
-      >À faire</a
     >
-    <a role="tab" class="tab" :class="{ 'tab-active': showDoneTasks }" @click="showDoneTasks = true"
-      >Terminé</a
+      {{ translate('tasks.status.todo') }}
+    </a>
+    <a
+      role="tab"
+      class="tab"
+      :class="{ 'tab-active': showDoneTasks }"
+      @click="showDoneTasks = true"
     >
+      {{ translate('tasks.status.done') }}
+    </a>
   </div>
 
   <div class="m-3 flex flex-col gap-2 overflow-y-scroll pb-16">
     <p v-if="tasksToShow.length === 0" class="text-description text-center py-10">
-      Aucune tâches à faire pour le moment
+      {{ translate('tasks.empty') }}
     </p>
     <ColocationTask
       v-for="task in tasksToShow"
