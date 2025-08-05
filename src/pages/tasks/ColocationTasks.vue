@@ -78,22 +78,22 @@
   </div>
 
   <div role="tablist" class="tabs tabs-border mb-4 mx-2">
-    <a
+    <button
       role="tab"
       class="tab"
       :class="{ 'tab-active': !showDoneTasks }"
       @click="showDoneTasks = false"
     >
       {{ translate('tasks.status.todo') }}
-    </a>
-    <a
+    </button>
+    <button
       role="tab"
       class="tab"
       :class="{ 'tab-active': showDoneTasks }"
       @click="showDoneTasks = true"
     >
       {{ translate('tasks.status.done') }}
-    </a>
+    </button>
   </div>
 
   <div class="m-3 flex flex-col gap-2 overflow-y-scroll pb-16">

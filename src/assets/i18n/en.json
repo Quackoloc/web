@@ -49,7 +49,9 @@
       }
     },
     "delete": "",
-    "description": "",
+    "description": {
+      "label": ""
+    },
     "due-date": "",
     "edit": "",
     "edit-task": {
@@ -70,6 +72,9 @@
       "done": "",
       "title": "",
       "todo": ""
+    },
+    "title": {
+      "label": ""
     },
     "update": {
       "action": ""

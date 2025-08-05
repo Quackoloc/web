@@ -34,6 +34,8 @@
     {{ priorityLabel }}
   </div>
 
+  <!-- disable eslint rule because this input is use in another component so it's not an error -->
+  <!-- eslint-disable-next-line vuejs-accessibility/form-control-has-label -->
   <select v-if="props.editMode" class="select validator" v-model="priority">
     <option :value="ColocationTaskPriorityEnum.LOW">
       {{ translate('tasks.create.priority.low') }}

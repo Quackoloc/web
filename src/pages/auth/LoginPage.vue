@@ -25,24 +25,28 @@
     <div class="p-6">
       <form @submit.prevent="onSubmit">
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">{{ translate('login.email.label') }}</legend>
+          <legend id="email" class="fieldset-legend">{{ translate('login.email.label') }}</legend>
           <input
             type="email"
             class="input validator w-full"
             placeholder="ex: john@gmail.com"
             autocomplete="off"
+            aria-labelledby="email"
             required
             v-model="login"
           />
         </fieldset>
 
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">{{ translate('login.password.label') }}</legend>
+          <legend id="password" class="fieldset-legend">
+            {{ translate('login.password.label') }}
+          </legend>
           <input
             type="password"
             class="input validator w-full"
             :placeholder="translate('login.password.placeholder')"
             autocomplete="off"
+            aria-labelledby="password"
             required
             v-model="password"
           />

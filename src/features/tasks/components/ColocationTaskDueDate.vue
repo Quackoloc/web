@@ -43,6 +43,8 @@
 
 <template>
   <p v-if="!editMode" class="text-description text-sm">{{ capitalizedDate }}</p>
+  <!-- disable eslint rule because this input is use in another component so it's not an error -->
+  <!-- eslint-disable-next-line vuejs-accessibility/form-control-has-label -->
   <input v-else class="input validator" type="date" v-model="inputDate" />
 </template>
 
