@@ -80,3 +80,8 @@
     --color-description: oklch(0.628 0.006 17.316);
 }
 
+@layer utilities {
+    .label {
+        @apply font-bold text-xs text-base-content py-2;
+    }
+}

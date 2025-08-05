@@ -130,7 +130,7 @@
 
 <template>
   <div
-    class="w-auto lg:w-72 p-3 bg-base-200 rounded-3xl flex flex-col gap-2 select-none hover:border-primary box-content cursor-pointer"
+    class="w-auto lg:w-72 p-3 bg-base-200 rounded-3xl flex flex-col gap-2 select-none hover:border-primary box-content cursor-pointer border border-base-300"
     @click="emit('open', task.id)"
     role="button"
     tabindex="0"
@@ -200,13 +200,16 @@
 
     <template v-slot:default>
       <h1 v-if="!editTask" class="text-2xl font-semibold py-6">{{ task.title }}</h1>
-      <input
-        v-if="editTask"
-        type="text"
-        placeholder="Type here"
-        class="input w-full my-6"
-        v-model="editTaskTitle"
-      />
+      <div class="my-6" v-if="editTask">
+        <label for="title" class="label">{{ translate('tasks.title.label') }}</label>
+        <input
+          id="title"
+          type="text"
+          placeholder="Type here"
+          class="input w-full"
+          v-model="editTaskTitle"
+        />
+      </div>
 
       <div class="grid grid-cols-2 gap-4 items-center mb-4">
         <p class="flex gap-2 items-center text-description">
@@ -257,15 +260,19 @@
         />
       </div>
       <ColocationTaskDescription v-if="!editTask" :description="task.description" />
-      <textarea
-        v-if="editTask"
-        v-model="editTaskDescription"
-        class="textarea w-full validator"
-        type="text"
-        :placeholder="translate('tasks.edit-task.description.placeholder')"
-        autocomplete="off"
-        required
-      />
+      <div v-if="editTask">
+        <label for="description" class="label">{{ translate('tasks.description.label') }}</label>
+        <textarea
+          id="description"
+          v-model="editTaskDescription"
+          class="textarea w-full validator"
+          type="text"
+          :placeholder="translate('tasks.edit-task.description.placeholder')"
+          autocomplete="off"
+          required
+        />
+      </div>
+
       <button @click="onClickUpdate" v-if="editTask" class="mt-4 btn btn-primary w-full">
         {{ translate('tasks.update.action') }}
       </button>

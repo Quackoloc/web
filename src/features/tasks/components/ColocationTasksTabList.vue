@@ -32,7 +32,7 @@
 
 <template>
   <div role="tablist" class="lg:mt-6 tabs tabs-border border-b border-base-300">
-    <a
+    <button
       role="tab"
       class="tab flex gap-2"
       :class="{ 'tab-active': activeTab === ColocationTaskStatusEnum.TODO }"
@@ -40,8 +40,8 @@
     >
       <span class="h-2 w-2 bg-red-400 flex rounded-full"></span>
       {{ translate('tasks.status.todo') }}
-    </a>
-    <a
+    </button>
+    <button
       role="tab"
       class="tab flex gap-2"
       :class="{ 'tab-active': activeTab === ColocationTaskStatusEnum.DONE }"
@@ -49,7 +49,7 @@
     >
       <span class="h-2 w-2 bg-green-400 flex rounded-full"></span>
       {{ translate('tasks.status.done') }}
-    </a>
+    </button>
   </div>
 </template>
 

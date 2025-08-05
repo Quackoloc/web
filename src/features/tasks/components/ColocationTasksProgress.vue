@@ -33,16 +33,19 @@
 </script>
 
 <template>
-  <div class="mx-3 bg-base-200 rounded-3xl p-3 mb-10 flex items-center gap-4">
+  <div
+    class="mx-3 bg-base-200 rounded-3xl p-3 mb-10 flex items-center gap-4 border border-base-300"
+  >
     <ClockIcon class="h-10 w-10 text-description" aria-hidden="true" />
     <div>
       <p class="text-2xl">{{ remainingTime }}</p>
       <p class="text-sm mb-4">{{ translate('tasks.next-rotation') }}</p>
-      <div class="flex gap-2 items-center">
-        <p class="text-sm">{{ translate('tasks.overall-progress') }}</p>
-        <div class="badge">{{ progress }}%</div>
-      </div>
+      <label for="progress" class="flex gap-2 items-center">
+        <span class="text-sm">{{ translate('tasks.overall-progress') }}</span>
+        <span class="badge">{{ progress }}%</span>
+      </label>
       <progress
+        id="progress"
         class="progress progress-primary w-full"
         :value="isNaN(progress) ? 0 : progress"
         max="100"
