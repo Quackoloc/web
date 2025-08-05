@@ -1,4 +1,13 @@
 {
+  "colocation": {
+    "create": {
+      "action": "Je créer ma colocation",
+      "divider": "ou",
+      "invitation-link": "Lien d'invitation",
+      "join": "Rejoindre le nid",
+      "join-with-code": "Rejoindre avec un code"
+    }
+  },
   "login": {
     "email": {
       "label": "Adresse mail"
@@ -8,5 +17,64 @@
       "placeholder": "Mot de passe"
     },
     "submit": "Se connecter"
+  },
+  "tasks": {
+    "assigned-to": "Assignée à",
+    "close": "Fermer la tâche",
+    "create": {
+      "action": "Créer la tâche",
+      "assigned-to": {
+        "label": "Assigner à"
+      },
+      "close": "Fermer la création de tâche",
+      "description": {
+        "label": "Description de la tâche",
+        "placeholder": "ex: Ne pas oublier de nettoyer l'aspirateur une fois terminé."
+      },
+      "due-date": {
+        "label": "À faire avant le"
+      },
+      "modal-title": "Créer une tâche",
+      "priority": {
+        "high": "Haute",
+        "label": "Priorité",
+        "low": "Basse",
+        "medium": "Moyenne"
+      },
+      "recurrent": {
+        "label": "Tâche récurrente"
+      },
+      "title": {
+        "label": "Titre de la tâche",
+        "placeholder": "Ex: Passer l'aspirateur"
+      }
+    },
+    "delete": "Supprimer la tâche",
+    "description": "Description de la tâche",
+    "due-date": "À faire avant le",
+    "edit": "Modifier la tâche",
+    "edit-task": {
+      "description": {
+        "placeholder": "ex: Ne pas oublier de nettoyer l'aspirateur une fois terminé."
+      }
+    },
+    "empty": "Aucune tâches à faire pour le moment",
+    "next-rotation": "Avant le prochain roulement de tâches",
+    "overall-progress": "Avancement global",
+    "priority": "Priotité",
+    "recurent": "Tâche récurrent",
+    "show": {
+      "all": "Voir tout",
+      "mine": "Voir que mes tâches"
+    },
+    "status": {
+      "done": "Terminé",
+      "title": "Statut",
+      "todo": "À faire"
+    },
+    "update": {
+      "action": "Mettre à jour la tâche"
+    },
+    "weekly-tasks": "Mes tâches de la semaine"
   }
 }

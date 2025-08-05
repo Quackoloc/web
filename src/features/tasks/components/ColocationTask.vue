@@ -12,8 +12,8 @@
     BarsArrowUpIcon,
     CalendarIcon,
     CheckCircleIcon,
-    TrashIcon,
     PencilSquareIcon,
+    TrashIcon,
     UserIcon,
     XMarkIcon,
   } from '@heroicons/vue/24/outline';
@@ -25,6 +25,7 @@
   import ColocationTaskAssignedTo from './ColocationTaskAssignedTo.vue';
   import type { UpdateColocationTaskDto } from '../dtos/update-colocation-task.dto.ts';
   import { useConfirmation } from '../../../composables/use-confirmation.composable.ts';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
 
   const props = defineProps<{
     task: ColocationTaskDto;
@@ -37,6 +38,7 @@
     (e: 'taskUpdated', task: ColocationTaskDto): void;
   }>();
 
+  const { translate } = useTranslate();
   const colocationStore = useColocationStore();
   const colocationTasksStore = useColocationTasksStore();
 
@@ -85,7 +87,7 @@
     colocationTasksStore.updateTask(props.task.id, updateTaskDto);
   };
 
-  const onClickEditTask = (value: boolean) => {
+  const onClickEdit = (value: boolean) => {
     editTask.value = value;
   };
 
@@ -153,7 +155,7 @@
       </div>
 
       <div v-if="task.isRecurrent">
-        <p class="text-description text-sm">Tâche récurrente</p>
+        <p class="text-description text-sm">{{ translate('tasks.create.recurrent.label') }}</p>
       </div>
 
       <UserAvatar
@@ -170,16 +172,16 @@
     <template v-slot:header>
       <div class="flex items-center w-full justify-end">
         <button
-          @click="onClickEditTask(!editTask)"
+          @click="onClickEdit(!editTask)"
           class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
-          aria-label="Fermer la tâche"
+          :aria-label="translate('tasks.edit')"
         >
           <PencilSquareIcon class="h-6 w-6" aria-hidden="true" />
         </button>
         <button
           @click="onClickDelete"
           class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
-          aria-label="Fermer la tâche"
+          :aria-label="translate('tasks.delete')"
         >
           <TrashIcon class="h-6 w-6" aria-hidden="true" />
         </button>
@@ -189,7 +191,7 @@
             emit('close', null);
           "
           class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
-          aria-label="Fermer la tâche"
+          :aria-label="translate('tasks.close')"
         >
           <XMarkIcon class="h-6 w-6" aria-hidden="true" />
         </button>
@@ -209,7 +211,7 @@
       <div class="grid grid-cols-2 gap-4 items-center mb-4">
         <p class="flex gap-2 items-center text-description">
           <CheckCircleIcon class="h-4 w-4" aria-hidden="true" />
-          Status
+          {{ translate('tasks.status.title') }}
         </p>
         <EditColocationTaskStatus
           :status="task.status"
@@ -220,7 +222,7 @@
 
         <p class="flex gap-2 items-center text-description">
           <BarsArrowUpIcon class="h-4 w-4" aria-hidden="true" />
-          Priorité
+          {{ translate('tasks.priority') }}
         </p>
         <ColocationTaskPriority
           :priority="task.priority"
@@ -231,7 +233,7 @@
 
         <p v-if="task.dueDate" class="flex gap-2 items-center text-description">
           <CalendarIcon class="h-4 w-4" aria-hidden="true" />
-          À faire avant le
+          {{ translate('tasks.due-date') }}
         </p>
         <ColocationTaskDueDate
           v-if="task.dueDate"
@@ -243,7 +245,7 @@
 
         <p class="flex gap-2 items-center text-description">
           <UserIcon class="h-4 w-4" aria-hidden="true" />
-          Assigné à
+          {{ translate('tasks.assigned-to') }}
         </p>
         <ColocationTaskAssignedTo
           v-if="taskAssignedToUser"
@@ -260,12 +262,12 @@
         v-model="editTaskDescription"
         class="textarea w-full validator"
         type="text"
-        placeholder="ex: Ne pas oublier de nettoyer l'aspirateur une fois terminé."
+        :placeholder="translate('tasks.edit-task.description.placeholder')"
         autocomplete="off"
         required
       />
       <button @click="onClickUpdate" v-if="editTask" class="mt-4 btn btn-primary w-full">
-        Mettre à jour la tâche
+        {{ translate('tasks.update.action') }}
       </button>
     </template>
   </Modal>

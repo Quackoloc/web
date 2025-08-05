@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
   import { computed } from 'vue';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
 
   const status = defineModel<ColocationTaskStatusEnum>('status', {
     required: true,
@@ -10,6 +11,8 @@
     editable?: boolean;
     editMode?: boolean;
   }>();
+
+  const { translate } = useTranslate();
 
   const statusLabel = computed(() => {
     const labels: Record<ColocationTaskStatusEnum, string> = {
@@ -32,7 +35,7 @@
   </div>
 
   <select v-if="props.editMode" class="select" v-model="status">
-    <option value="todo">À faire</option>
-    <option value="done">Terminé</option>
+    <option value="todo">{{ translate('tasks.status.todo') }}</option>
+    <option value="done">{{ translate('tasks.status.done') }}</option>
   </select>
 </template>

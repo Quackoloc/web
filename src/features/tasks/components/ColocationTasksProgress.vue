@@ -2,12 +2,15 @@
   import { computed, onMounted, onUnmounted, ref } from 'vue';
   import { ClockIcon } from '@heroicons/vue/24/outline';
   import { getFormattedTimeRemaining } from '../../../utils/date.utils.ts';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
 
   const props = defineProps<{
     nextRotationDate: string;
     totalTasks: number;
     totalDoneTasks: number;
   }>();
+
+  const { translate } = useTranslate();
 
   const remainingTime = ref('');
 
@@ -34,9 +37,9 @@
     <ClockIcon class="h-10 w-10 text-description" aria-hidden="true" />
     <div>
       <p class="text-2xl">{{ remainingTime }}</p>
-      <p class="text-sm mb-4">Avant le prochain roulement de tâches</p>
+      <p class="text-sm mb-4">{{ translate('tasks.next-rotation') }}</p>
       <div class="flex gap-2 items-center">
-        <p class="text-sm">Avancement global</p>
+        <p class="text-sm">{{ translate('tasks.overall-progress') }}</p>
         <div class="badge">{{ progress }}%</div>
       </div>
       <progress

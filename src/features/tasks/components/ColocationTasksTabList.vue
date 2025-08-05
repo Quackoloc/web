@@ -2,11 +2,13 @@
   import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
   import { onMounted, ref } from 'vue';
   import { useRouter } from 'vue-router';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
 
   const emit = defineEmits<{
     (e: 'changeTab', tab: ColocationTaskStatusEnum): void;
   }>();
 
+  const { translate } = useTranslate();
   const router = useRouter();
 
   const activeTab = ref<ColocationTaskStatusEnum>(ColocationTaskStatusEnum.TODO);
@@ -37,7 +39,7 @@
       @click="onChangeTab(ColocationTaskStatusEnum.TODO)"
     >
       <span class="h-2 w-2 bg-red-400 flex rounded-full"></span>
-      À faire
+      {{ translate('tasks.status.todo') }}
     </a>
     <a
       role="tab"
@@ -46,7 +48,7 @@
       @click="onChangeTab(ColocationTaskStatusEnum.DONE)"
     >
       <span class="h-2 w-2 bg-green-400 flex rounded-full"></span>
-      Terminé
+      {{ translate('tasks.status.done') }}
     </a>
   </div>
 </template>
