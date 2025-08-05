@@ -1,3 +1,19 @@
+# [1.5.0](https://github.com/Quackoloc/web/compare/v1.4.0...v1.5.0) (2025-08-05)
+
+
+### Bug Fixes
+
+* **a11y:** fix accessibility errors ([9197db0](https://github.com/Quackoloc/web/commit/9197db075ab47fd80db77c5f78433b48fa0523fd))
+
+
+### Features
+
+* **a11y:** [QUAC-59] Ajouter les règles ESLint pour l'accessibilité ([1f4238a](https://github.com/Quackoloc/web/commit/1f4238a755d39c1b37a498bf846cd19f4f46d8ef))
+* **ci:** [QUAC-55] Lancer les tests / check lint / check format à chaque push sur le repo distant ([7d76abb](https://github.com/Quackoloc/web/commit/7d76abbab5a628b83be9f120798e4baeffe806b1))
+* **i18n:** [QUAC-66] Repasse i18n front ([f3232fd](https://github.com/Quackoloc/web/commit/f3232fd13f092e4a6d83aadf15d36c5bc716ced0))
+* **task:** [QUAC-56] ETQU, je veux pouvoir modifier une tâche ménagère existante ([3b85a3f](https://github.com/Quackoloc/web/commit/3b85a3ffb53b60bbb4d1e320e40c9ee8e501cd57))
+* **task:** [QUAC-60] ETQU, je veux pouvoir supprimer une tâche ([ad640b8](https://github.com/Quackoloc/web/commit/ad640b88f04942f3500507241a54252ee07bcde9))
+
 # [1.4.0](https://github.com/Quackoloc/web/compare/v1.3.2...v1.4.0) (2025-07-18)
 
 
