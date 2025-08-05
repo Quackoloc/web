@@ -33,4 +33,6 @@ export abstract class ColocationTaskGateway {
     taskId: number,
     status: ColocationTaskStatusEnum
   ): Promise<void>;
+
+  abstract delete(colocationId: number, taskId: number): Promise<void>;
 }

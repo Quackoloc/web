@@ -12,6 +12,7 @@
     BarsArrowUpIcon,
     CalendarIcon,
     CheckCircleIcon,
+    TrashIcon,
     PencilSquareIcon,
     UserIcon,
     XMarkIcon,
@@ -23,6 +24,7 @@
   import { ColocationTaskPriorityEnum } from '../enums/colocation-task-priority.enum.ts';
   import ColocationTaskAssignedTo from './ColocationTaskAssignedTo.vue';
   import type { UpdateColocationTaskDto } from '../dtos/update-colocation-task.dto.ts';
+  import { useConfirmation } from '../../../composables/use-confirmation.composable.ts';
 
   const props = defineProps<{
     task: ColocationTaskDto;
@@ -85,6 +87,16 @@
 
   const onClickEditTask = (value: boolean) => {
     editTask.value = value;
+  };
+
+  const onClickDelete = async () => {
+    const { confirm } = useConfirmation();
+
+    const confirmed = await confirm('Êtes-vous sûr de vouloir supprimer cette tâche ?');
+
+    if (confirmed) {
+      await colocationTasksStore.deleteTask(props.task.id);
+    }
   };
 
   onMounted(() => {
@@ -163,6 +175,13 @@
           aria-label="Fermer la tâche"
         >
           <PencilSquareIcon class="h-6 w-6" aria-hidden="true" />
+        </button>
+        <button
+          @click="onClickDelete"
+          class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
+          aria-label="Fermer la tâche"
+        >
+          <TrashIcon class="h-6 w-6" aria-hidden="true" />
         </button>
         <button
           @click="
