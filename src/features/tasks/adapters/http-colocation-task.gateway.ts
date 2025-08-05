@@ -3,7 +3,7 @@ import type { ColocationTaskDto } from '../dtos/colocation-task.dto.ts';
 import { apiClient } from '../../../config/axios.config.ts';
 import type { CreateColocationTaskDto } from '../dtos/create-colocation-task.dto.ts';
 import type { UpdateColocationTaskDto } from '../dtos/update-colocation-task.dto.ts';
-import type { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
+import { type ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
 
 export class HttpColocationTaskGateway extends ColocationTaskGateway {
   constructor() {
@@ -45,5 +45,9 @@ export class HttpColocationTaskGateway extends ColocationTaskGateway {
     await apiClient.put<ColocationTaskDto>(`/colocations/${colocationId}/tasks/${taskId}/status`, {
       status,
     });
+  }
+
+  async delete(colocationId: number, taskId: number): Promise<void> {
+    await apiClient.delete<void>(`/colocations/${colocationId}/tasks/${taskId}`);
   }
 }

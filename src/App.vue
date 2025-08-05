@@ -1,8 +1,11 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+  import ConfirmationModal from './components/ui/ConfirmationModal.vue';
+</script>
 
 <template>
   <div class="h-screen w-screen">
-    <router-view />
+    <RouterView />
+    <ConfirmationModal />
   </div>
 </template>
 

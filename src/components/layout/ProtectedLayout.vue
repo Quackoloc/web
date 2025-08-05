@@ -19,7 +19,7 @@
     <div class="drawer-content">
       <AppNavbar />
       <div class="overflow-y-auto">
-        <router-view />
+        <RouterView />
       </div>
     </div>
     <div class="drawer-side">
