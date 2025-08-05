@@ -34,6 +34,8 @@
     {{ statusLabel }}
   </div>
 
+  <!-- disable eslint rule because this input is use in another component so it's not an error -->
+  <!-- eslint-disable-next-line vuejs-accessibility/form-control-has-label -->
   <select v-if="props.editMode" class="select" v-model="status">
     <option value="todo">{{ translate('tasks.status.todo') }}</option>
     <option value="done">{{ translate('tasks.status.done') }}</option>

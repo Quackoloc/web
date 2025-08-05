@@ -65,8 +65,8 @@
       </template>
     </div>
 
-    <form method="dialog" class="modal-backdrop" @click="closeModal">
-      <button aria-label="close" />
+    <form method="dialog" class="modal-backdrop">
+      <button aria-label="close" @click="closeModal" />
     </form>
   </dialog>
 </template>

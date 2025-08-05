@@ -27,6 +27,8 @@
     <PageTitle :title="routeName" />
 
     <div class="ml-auto">
+      <!-- disable eslint rule because this input is use in another component so it's not an error -->
+      <!-- eslint-disable-next-line vuejs-accessibility/label-has-for -->
       <label class="avatar avatar-placeholder" for="my-drawer">
         <div class="bg-neutral text-neutral-content w-8 rounded-full">
           <span class="text-xs">UI</span>

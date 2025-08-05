@@ -95,11 +95,12 @@
     <template v-slot:default>
       <form @submit.prevent="onSubmit" class="my-2 flex flex-col gap-4">
         <div class="flex flex-col">
-          <label class="label">
+          <label for="title" class="label">
             <span class="label-text">{{ translate('tasks.create.title.label') }}</span>
           </label>
           <div class="input validator">
             <input
+              id="title"
               v-model="taskTitle"
               type="text"
               :placeholder="translate('tasks.create.title.placeholder')"
@@ -110,24 +111,27 @@
         </div>
 
         <div class="flex flex-col">
-          <label class="label">
-            <span class="label-text">{{ translate('tasks.create.description.label') }}</span>
+          <label for="description" class="label">
+            <span class="label-text">
+              {{ translate('tasks.create.description.label') }}
+            </span>
           </label>
           <textarea
+            id="description"
             v-model="taskDescription"
             class="textarea w-full validator"
             type="text"
             :placeholder="translate('tasks.create.description.placeholder')"
             autocomplete="off"
             required
-          />
+          ></textarea>
         </div>
 
         <div class="flex flex-col">
-          <label class="label">
+          <label class="label" for="priority">
             <span class="label-text">{{ translate('tasks.create.priority.label') }}</span>
           </label>
-          <select class="select lg:w-1/3 validator" v-model="taskPriority">
+          <select id="priority" class="select lg:w-1/3 validator" v-model="taskPriority">
             <option :value="ColocationTaskPriorityEnum.LOW">
               {{ translate('tasks.create.priority.low') }}
             </option>
@@ -146,17 +150,23 @@
         </div>
 
         <div class="flex flex-col" v-if="!isRecurrent">
-          <label class="label">
+          <label class="label" for="dueDate">
             <span class="label-text">{{ translate('tasks.create.due-date.label') }}</span>
           </label>
-          <input class="input lg:w-1/3 validator" type="date" v-if="dueDate" v-model="dueDate" />
+          <input
+            id="dueDate"
+            class="input lg:w-1/3 validator"
+            type="date"
+            v-if="dueDate"
+            v-model="dueDate"
+          />
         </div>
 
         <div class="flex flex-col" v-if="!isRecurrent">
-          <label class="label">
+          <label class="label" for="assignedTo">
             <span class="label-text">{{ translate('tasks.create.assigned-to.label') }}</span>
           </label>
-          <select class="select lg:w-1/3 validator" v-model="assignedTo">
+          <select id="assignedTo" class="select lg:w-1/3 validator" v-model="assignedTo">
             <option
               v-for="member in selectedColocation?.members"
               :value="member"

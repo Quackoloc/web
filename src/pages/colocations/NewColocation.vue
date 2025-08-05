@@ -30,8 +30,11 @@
             {{ translate('colocation.create.join-with-code') }}
           </h1>
           <div class="flex flex-col">
-            <label class="label">{{ translate('colocation.create.invitation-link') }}</label>
+            <label for="code" class="label">{{
+              translate('colocation.create.invitation-link')
+            }}</label>
             <input
+              id="code"
               v-model="code"
               class="input max-w-96 w-full bg-white"
               placeholder="https://app.quackoloc.fr?code=QUACK3"
