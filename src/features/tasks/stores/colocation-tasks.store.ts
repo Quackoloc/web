@@ -97,5 +97,11 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
 
       this.tasks = this.tasks.map((t) => (t.id === taskId ? task : t));
     },
+    async deleteTask(taskId: number) {
+      // todo: Should throw an error
+      if (!this.selectedColocationId) return;
+      await colocationTaskGateway.delete(this.selectedColocationId, taskId);
+      this.tasks = this.tasks.filter((t) => t.id !== taskId);
+    },
   },
 });

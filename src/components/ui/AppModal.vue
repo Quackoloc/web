@@ -27,7 +27,7 @@
 
   const heightClass = computed(() => {
     if (props.position === 'bottom' && !props.fullscreen) return 'h-4/5';
-    return 'h-full';
+    return '';
   });
 
   const closeModal = () => {
@@ -57,6 +57,12 @@
       <div class="px-6 pb-0 flex-grow">
         <slot />
       </div>
+
+      <template v-if="$slots.footer">
+        <div class="modal-action px-6 py-4">
+          <slot name="footer" />
+        </div>
+      </template>
     </div>
 
     <form method="dialog" class="modal-backdrop" @click="closeModal">
