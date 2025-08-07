@@ -18,6 +18,15 @@
     },
     "submit": "Login"
   },
+  "route": {
+    "documents": "",
+    "overview": "",
+    "settings": "",
+    "settings-members": "",
+    "settings-tasks": "",
+    "shared-expenses": "",
+    "tasks": "Tasks"
+  },
   "settings": {
     "actions": {
       "members": "",

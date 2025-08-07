@@ -18,6 +18,15 @@
     },
     "submit": "Se connecter"
   },
+  "route": {
+    "documents": "Documents",
+    "overview": "Vue d'ensemble",
+    "settings": "Paramètres",
+    "settings-members": "Liste des membres",
+    "settings-tasks": "Paramétrage des tâches",
+    "shared-expenses": "Dépenses partagées",
+    "tasks": "Tâches"
+  },
   "settings": {
     "actions": {
       "members": "Liste des membres",
