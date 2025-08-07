@@ -1,3 +1,17 @@
+# [1.6.0](https://github.com/Quackoloc/web/compare/v1.5.0...v1.6.0) (2025-08-07)
+
+
+### Bug Fixes
+
+* **i18n:** [QUAC-72] Fix le nom des routes dans la navbar (i18n) ([2346542](https://github.com/Quackoloc/web/commit/2346542d3c6d36304cc8e340b4d2c8f58167ddd4))
+
+
+### Features
+
+* **settings:** [QUAC-69] ETQU, je veux pouvoir visualiser la liste des membres de la colocation ([278ef33](https://github.com/Quackoloc/web/commit/278ef331617fba565f834d49dbe65ac90eb59eba))
+* **user:** [QUAC-74] ETQU, je veux pouvoir mettre à jour mon profil ([4ca6052](https://github.com/Quackoloc/web/commit/4ca6052df61fc8501c3d883e1a08c15df6948c83))
+* **ux:** disable zoom/pinch on mobile ([1383a37](https://github.com/Quackoloc/web/commit/1383a37911b61aede3b0e8315813a6280938b27e))
+
 # [1.5.0](https://github.com/Quackoloc/web/compare/v1.4.0...v1.5.0) (2025-08-05)
 
 
