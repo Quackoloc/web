@@ -17,6 +17,8 @@
         return 'w-12 h-12';
       case AvatarSizeEnum.LG:
         return 'w-16 h-16';
+      case AvatarSizeEnum.XL:
+        return 'w-20 h-20';
       default:
         return 'w-12 h-12';
     }

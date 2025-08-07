@@ -18,6 +18,20 @@
     },
     "submit": "Se connecter"
   },
+  "profile": {
+    "action": "Mettre à jour",
+    "email": {
+      "label": "Email"
+    },
+    "firstname": {
+      "label": "Prénom"
+    },
+    "general": "Profil",
+    "lastname": {
+      "label": "Nom"
+    },
+    "security": "Sécurité"
+  },
   "route": {
     "documents": "Documents",
     "overview": "Vue d'ensemble",

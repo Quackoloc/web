@@ -34,7 +34,7 @@ async function redirectToFirstColocation() {
     const firstColocationId = colocationStore.colocations[0].id;
     colocationStore.setSelectedColocation(firstColocationId);
 
-    void router.push(`/colocations/${colocationStore.selectedColocation?.id}`);
+    void router.push(`/colocations/${colocationStore.selectedColocation?.id}/tasks`);
   }
 }
 
@@ -91,6 +91,12 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
         ],
       },
     ],
+  },
+  {
+    path: '/settings',
+    component: () => import('../../pages/profile/UserSettings.vue'),
+    name: AppRouteNamesEnum.USER_SETTINGS,
+    meta: { requiresAuth: true },
   },
   {
     path: '/new-colocation',

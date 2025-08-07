@@ -1,4 +1,5 @@
 import type { UserDto } from '../dtos/user.dto.ts';
+import type { UpdateProfileDto } from '../dtos/update-profile.dto.ts';
 
 export abstract class UserGateway {
   private static instance: UserGateway;
@@ -13,4 +14,6 @@ export abstract class UserGateway {
   }
 
   abstract reloadIdentity(): Promise<UserDto>;
+
+  abstract updateProfile(dto: UpdateProfileDto): Promise<void>;
 }

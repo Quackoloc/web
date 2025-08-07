@@ -11,4 +11,9 @@ export class HttpUserGateway extends UserGateway {
     const response = await apiClient.get<UserDto>('/users/@me');
     return response.data;
   }
+
+  async updateProfile(dto: UserDto): Promise<void> {
+    const response = await apiClient.put('/users/@me', dto);
+    return response.data;
+  }
 }
