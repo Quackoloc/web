@@ -1,10 +1,5 @@
 <script setup lang="ts">
-  import {
-    Cog6ToothIcon,
-    FolderIcon,
-    HomeIcon,
-    RectangleStackIcon,
-  } from '@heroicons/vue/24/outline';
+  import { Cog6ToothIcon, RectangleStackIcon } from '@heroicons/vue/24/outline';
   import { computed } from 'vue';
   import { useRouter } from 'vue-router';
   import { useColocationStore } from '../../features/colocations/stores/colocation.store.ts';
@@ -26,12 +21,12 @@
 
 <template>
   <div class="dock dock-xl">
-    <router-link
-      :to="`/colocations/${colocationStore.selectedColocation?.id}`"
-      :class="{ 'dock-active': activeTab === 'overview' }"
-    >
-      <HomeIcon class="h-6 w-6" />
-    </router-link>
+    <!--    <router-link-->
+    <!--      :to="`/colocations/${colocationStore.selectedColocation?.id}`"-->
+    <!--      :class="{ 'dock-active': activeTab === 'overview' }"-->
+    <!--    >-->
+    <!--      <HomeIcon class="h-6 w-6" />-->
+    <!--    </router-link>-->
 
     <router-link
       :to="`/colocations/${colocationStore.selectedColocation?.id}/tasks`"
@@ -40,12 +35,12 @@
       <RectangleStackIcon class="h-6 w-6" />
     </router-link>
 
-    <router-link
-      :to="`/colocations/${colocationStore.selectedColocation?.id}/documents`"
-      :class="{ 'dock-active': activeTab === 'documents' }"
-    >
-      <FolderIcon class="h-6 w-6" />
-    </router-link>
+    <!--    <router-link-->
+    <!--      :to="`/colocations/${colocationStore.selectedColocation?.id}/documents`"-->
+    <!--      :class="{ 'dock-active': activeTab === 'documents' }"-->
+    <!--    >-->
+    <!--      <FolderIcon class="h-6 w-6" />-->
+    <!--    </router-link>-->
 
     <router-link
       :to="`/colocations/${colocationStore.selectedColocation?.id}/settings`"

@@ -18,6 +18,12 @@
     },
     "submit": "Se connecter"
   },
+  "settings": {
+    "actions": {
+      "members": "Liste des membres",
+      "tasks": "Paramétrage des tâches"
+    }
+  },
   "tasks": {
     "assigned-to": "Assignée à",
     "close": "Fermer la tâche",

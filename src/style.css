@@ -84,4 +84,8 @@
     .label {
         @apply font-bold text-xs text-base-content py-2;
     }
+
+    button {
+        @apply select-none cursor-pointer;
+    }
 }
