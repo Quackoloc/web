@@ -170,7 +170,7 @@
   <!--  Modal -->
   <Modal v-model="openTask" :position="modalPosition" @update:modelValue="editTask = false">
     <template v-slot:header>
-      <div class="flex items-center w-full justify-end">
+      <div class="flex items-center w-full gap-4 justify-end">
         <button
           @click="onClickEdit(!editTask)"
           class="btn btn-sm btn-circle btn-ghost text-xl leading-none"
