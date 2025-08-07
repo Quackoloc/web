@@ -18,6 +18,20 @@
     },
     "submit": "Login"
   },
+  "profile": {
+    "action": "",
+    "email": {
+      "label": ""
+    },
+    "firstname": {
+      "label": ""
+    },
+    "general": "",
+    "lastname": {
+      "label": ""
+    },
+    "security": ""
+  },
   "route": {
     "documents": "",
     "overview": "",

@@ -1,9 +1,19 @@
 export enum AppRouteNamesEnum {
+  // AUTH
+  LOGIN = 'login',
+  REGISTER = 'register',
+
+  // COLOCATION
+  OVERVIEW = 'overview',
   DOCUMENTS = 'documents',
   TASKS = 'tasks',
+  SHARED_EXPENSES = 'shared-expenses',
+
+  // COLOCATION SETTINGS
   SETTINGS = 'settings',
   SETTINGS_MEMBERS = 'settings-members',
   SETTINGS_TASKS = 'settings-tasks',
-  OVERVIEW = 'overview',
-  SHARED_EXPENSES = 'shared-expenses',
+
+  // PROFILE
+  USER_SETTINGS = 'user-settings',
 }
