@@ -18,6 +18,12 @@
     },
     "submit": "Login"
   },
+  "settings": {
+    "actions": {
+      "members": "",
+      "tasks": ""
+    }
+  },
   "tasks": {
     "assigned-to": "",
     "close": "",

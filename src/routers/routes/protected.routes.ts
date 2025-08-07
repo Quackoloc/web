@@ -79,6 +79,14 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
             component: () => import('../../pages/settings/ColocationSettings.vue'),
             name: AppRouteNamesEnum.SETTINGS,
             meta: { requiresAuth: true },
+            children: [
+              {
+                path: 'members',
+                component: () => import('../../features/settings/components/MembersSettings.vue'),
+                name: AppRouteNamesEnum.SETTINGS_MEMBERS,
+                meta: { requiresAuth: true },
+              },
+            ],
           },
         ],
       },
