@@ -14,8 +14,8 @@
 
 <template>
   <template v-if="hasActiveTab">
-    <button class="ml-3 btn btn-circle">
-      <ChevronLeftIcon class="h-6 w-6" aria-hidden="true" @click="router.back()" />
+    <button class="ml-3 btn btn-circle" @click="router.back()">
+      <ChevronLeftIcon class="h-6 w-6" aria-hidden="true" />
     </button>
     <RouterView />
   </template>
