@@ -25,6 +25,9 @@ export const useAuthStore = defineStore('auth', {
       await userGateway.updateProfile(dto);
       await this.reloadIdentity();
     },
+    async resetPassword(newPassword: string) {
+      await userGateway.resetPassword(newPassword);
+    },
     async logout() {
       await authGateway.logout();
       this.connectedUser = null;
