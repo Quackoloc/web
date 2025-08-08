@@ -35,7 +35,7 @@
   "route": {
     "documents": "Documents",
     "overview": "Vue d'ensemble",
-    "settings": "Paramètres",
+    "settings": "Paramètres de la colocation",
     "settings-members": "Liste des membres",
     "settings-tasks": "Paramétrage des tâches",
     "shared-expenses": "Dépenses partagées",

@@ -16,4 +16,6 @@ export abstract class UserGateway {
   abstract reloadIdentity(): Promise<UserDto>;
 
   abstract updateProfile(dto: UpdateProfileDto): Promise<void>;
+
+  abstract resetPassword(newPassword: string): Promise<void>;
 }

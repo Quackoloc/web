@@ -62,7 +62,60 @@
     });
   };
 
-  const onSubmitPassword = () => {};
+  // todo: better validation + toaster
+  const onSubmitPassword = async () => {
+    if (!authStore.connectedUser) return;
+
+    if (!currentPassword.value) {
+      console.error('Le mot de passe actuel est requis');
+      return;
+    }
+
+    if (!newPassword.value) {
+      console.error('Le nouveau mot de passe est requis');
+      return;
+    }
+
+    if (newPassword.value.length < 8) {
+      console.error('Le nouveau mot de passe doit contenir au moins 8 caractères');
+      return;
+    }
+
+    if (!/(?=.*[A-Z])/.test(newPassword.value)) {
+      console.error('Le mot de passe doit contenir au moins une lettre majuscule');
+      return;
+    }
+
+    if (!/(?=.*[a-z])/.test(newPassword.value)) {
+      console.error('Le mot de passe doit contenir au moins une lettre minuscule');
+      return;
+    }
+
+    if (!/(?=.*\d)/.test(newPassword.value)) {
+      console.error('Le mot de passe doit contenir au moins un chiffre');
+      return;
+    }
+
+    if (!/(?=.*[@$!%*?&])/.test(newPassword.value)) {
+      console.error(
+        'Le mot de passe doit contenir au moins un caractère spécial (@, $, !, %, *, ?, &)'
+      );
+      return;
+    }
+
+    if (newPassword.value !== confirmPassword.value) {
+      console.error('Les mots de passe ne correspondent pas');
+      return;
+    }
+
+    console.log('Tentative de changement de mot de passe...');
+    await authStore.resetPassword(newPassword.value);
+  };
+
+  const logout = async () => {
+    await authStore.logout();
+    void router.push('/login');
+  };
 </script>
 
 <template>
@@ -108,6 +161,7 @@
           type="email"
           required
         />
+
         <div class="flex gap-2">
           <AppInput
             class="flex-1"
@@ -131,6 +185,10 @@
         >
           {{ translate('profile.action') }}
         </button>
+
+        <div class="divider"></div>
+
+        <button class="btn btn-primary" @click="logout">Se déconnecter</button>
       </form>
 
       <!-- Security tab content -->
@@ -153,6 +211,17 @@
           label="Confirmer le nouveau mot de passe"
           v-model="confirmPassword"
         />
+
+        <button
+          type="submit"
+          class="btn btn-primary w-full mt-4"
+          :disabled="!currentPassword || !newPassword || !confirmPassword"
+          :class="{
+            'opacity-50 cursor-not-allowed': !currentPassword || !newPassword || !confirmPassword,
+          }"
+        >
+          Changer le mot de passe
+        </button>
       </form>
     </div>
   </div>
