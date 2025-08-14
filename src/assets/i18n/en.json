@@ -30,6 +30,7 @@
     "lastname": {
       "label": ""
     },
+    "logout": "",
     "security": ""
   },
   "route": {

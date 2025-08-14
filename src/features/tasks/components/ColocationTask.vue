@@ -138,7 +138,6 @@
   >
     <ColocationTaskPriority :priority="task.priority" />
 
-    <!--    <ColocationTaskStatus class="hidden lg:flex" :status="task.status" />-->
     <p class="font-semibold text-sm" :class="{ 'line-through': task.status === 'done' }">
       {{ task.title }}
     </p>

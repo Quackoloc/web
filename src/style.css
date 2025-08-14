@@ -4,7 +4,6 @@ html, body {
     touch-action: manipulation;
 }
 
-
 @plugin "daisyui" {
     themes: all;
 }

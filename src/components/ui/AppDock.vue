@@ -3,6 +3,7 @@
   import { computed } from 'vue';
   import { useRouter } from 'vue-router';
   import { useColocationStore } from '../../features/colocations/stores/colocation.store.ts';
+  import { AppRouteNamesEnum } from '../../enums/app-route-names.enum.ts';
 
   const colocationStore = useColocationStore();
   const router = useRouter();
@@ -20,7 +21,7 @@
 </script>
 
 <template>
-  <div class="dock dock-xl">
+  <div class="dock dock-xl lg:hidden">
     <!--    <router-link-->
     <!--      :to="`/colocations/${colocationStore.selectedColocation?.id}`"-->
     <!--      :class="{ 'dock-active': activeTab === 'overview' }"-->
@@ -35,6 +36,13 @@
       <RectangleStackIcon class="h-6 w-6" />
     </router-link>
 
+    <router-link
+      :to="{ name: AppRouteNamesEnum.TASKS }"
+      :class="{ 'dock-active': activeTab === 'tasks' }"
+    >
+      <RectangleStackIcon class="h-6 w-6" />
+    </router-link>
+
     <!--    <router-link-->
     <!--      :to="`/colocations/${colocationStore.selectedColocation?.id}/documents`"-->
     <!--      :class="{ 'dock-active': activeTab === 'documents' }"-->
@@ -43,7 +51,7 @@
     <!--    </router-link>-->
 
     <router-link
-      :to="`/colocations/${colocationStore.selectedColocation?.id}/settings`"
+      :to="{ name: AppRouteNamesEnum.SETTINGS }"
       :class="{ 'dock-active': activeTab === 'settings' }"
     >
       <Cog6ToothIcon class="h-6 w-6" />
