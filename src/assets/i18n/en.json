@@ -16,6 +16,7 @@
       "label": "Password",
       "placeholder": "Password"
     },
+    "register": "",
     "submit": "Login"
   },
   "profile": {
