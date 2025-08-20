@@ -47,7 +47,7 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
     children: [
       {
         path: '',
-        component: () => import('../../pages/colocations/ColocationPage.vue'),
+        component: () => import('../../features/colocations/pages/ColocationPage.vue'),
         beforeEnter: [redirectToFirstColocation],
       },
       {
@@ -58,25 +58,19 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
         children: [
           {
             path: '',
-            component: () => import('../../pages/colocations/ColocationPage.vue'),
+            component: () => import('../../features/colocations/pages/ColocationPage.vue'),
             name: AppRouteNamesEnum.OVERVIEW,
             meta: { requiresAuth: true },
           },
           {
             path: 'tasks',
-            component: () => import('../../pages/tasks/ColocationTasks.vue'),
+            component: () => import('../../features/tasks/pages/ColocationTasks.vue'),
             name: AppRouteNamesEnum.TASKS,
             meta: { requiresAuth: true },
           },
           {
-            path: 'documents',
-            component: () => import('../../pages/documents/ColocationDocuments.vue'),
-            name: AppRouteNamesEnum.DOCUMENTS,
-            meta: { requiresAuth: true },
-          },
-          {
             path: 'settings',
-            component: () => import('../../pages/settings/ColocationSettings.vue'),
+            component: () => import('../../features/settings/pages/ColocationSettings.vue'),
             name: AppRouteNamesEnum.SETTINGS,
             meta: { requiresAuth: true },
             children: [
@@ -94,13 +88,13 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
   },
   {
     path: '/settings',
-    component: () => import('../../pages/profile/UserSettings.vue'),
+    component: () => import('../../features/profile/pages/UserSettings.vue'),
     name: AppRouteNamesEnum.USER_SETTINGS,
     meta: { requiresAuth: true },
   },
   {
     path: '/new-colocation',
-    component: () => import('../../pages/colocations/NewColocation.vue'),
+    component: () => import('../../features/colocations/pages/NewColocation.vue'),
     meta: { requiresAuth: true },
   },
 ];

@@ -1,14 +1,14 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue';
-  import { useColocationStore } from '../../features/colocations/stores/colocation.store.ts';
+  import { useColocationStore } from '../../colocations/stores/colocation.store.ts';
   import { useRoute, useRouter } from 'vue-router';
-  import type { Nullable } from '../../types/nullable.type.ts';
-  import { useColocationTasksStore } from '../../features/tasks/stores/colocation-tasks.store.ts';
-  import ColocationTask from '../../features/tasks/components/ColocationTask.vue';
-  import CreateColocationTask from '../../features/tasks/components/CreateColocationTask.vue';
-  import ColocationTasksProgress from '../../features/tasks/components/ColocationTasksProgress.vue';
-  import { ColocationTaskStatusEnum } from '../../features/tasks/enums/colocation-task-status.enum.ts';
-  import { useTranslate } from '../../composables/use-translate.composable.ts';
+  import type { Nullable } from '../../../types/nullable.type.ts';
+  import { useColocationTasksStore } from '../stores/colocation-tasks.store.ts';
+  import ColocationTask from '../components/ColocationTask.vue';
+  import CreateColocationTask from '../components/CreateColocationTask.vue';
+  import ColocationTasksProgress from '../components/ColocationTasksProgress.vue';
+  import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
 
   const { translate } = useTranslate();
   const route = useRoute();
