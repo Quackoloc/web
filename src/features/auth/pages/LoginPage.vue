@@ -1,8 +1,8 @@
 <script lang="ts" setup>
   import { ref } from 'vue';
-  import { authGateway } from '../../config/gateways.config.ts';
-  import { useAuthStore } from '../../features/auth/stores/auth.store.ts';
-  import { useTranslate } from '../../composables/use-translate.composable.ts';
+  import { authGateway } from '../../../config/gateways.config.ts';
+  import { useAuthStore } from '../stores/auth.store.ts';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
   import { useRouter } from 'vue-router';
 
   const router = useRouter();

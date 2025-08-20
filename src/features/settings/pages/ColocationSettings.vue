@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { useRouter } from 'vue-router';
   import { computed } from 'vue';
-  import { AppRouteNamesEnum } from '../../enums/app-route-names.enum.ts';
-  import SettingsList from '../../features/settings/components/SettingsList.vue';
+  import { AppRouteNamesEnum } from '../../../enums/app-route-names.enum.ts';
+  import SettingsList from '../components/SettingsList.vue';
   import { ChevronLeftIcon } from '@heroicons/vue/24/outline';
 
   const router = useRouter();

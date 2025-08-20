@@ -1,9 +1,9 @@
 <script setup lang="ts">
-  import { colocationGateway } from '../../config/gateways.config.ts';
+  import { colocationGateway } from '../../../config/gateways.config.ts';
   import { ref } from 'vue';
-  import { useColocationStore } from '../../features/colocations/stores/colocation.store.ts';
-  import { router } from '../../config/router.config.ts';
-  import { useTranslate } from '../../composables/use-translate.composable.ts';
+  import { useColocationStore } from '../stores/colocation.store.ts';
+  import { router } from '../../../config/router.config.ts';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
 
   const { translate } = useTranslate();
   const colocationStore = useColocationStore();

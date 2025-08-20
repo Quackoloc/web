@@ -7,7 +7,7 @@ export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   },
   {
     path: '/login',
-    component: () => import('../../pages/auth/LoginPage.vue'),
+    component: () => import('../../features/auth/pages/LoginPage.vue'),
     meta: { requiresGuest: true },
   },
   {

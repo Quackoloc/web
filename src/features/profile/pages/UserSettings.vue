@@ -1,11 +1,11 @@
 <script setup lang="ts">
   import { useRouter } from 'vue-router';
-  import { useAuthStore } from '../../features/auth/stores/auth.store.ts';
-  import { useTranslate } from '../../composables/use-translate.composable.ts';
+  import { useAuthStore } from '../../auth/stores/auth.store.ts';
+  import { useTranslate } from '../../../composables/use-translate.composable.ts';
   import { computed, onMounted, ref } from 'vue';
-  import { AvatarSizeEnum } from '../../enums/avatar-size.enum.ts';
-  import UserAvatar from '../../components/ui/UserAvatar.vue';
-  import AppInput from '../../components/ui/AppInput.vue';
+  import { AvatarSizeEnum } from '../../../enums/avatar-size.enum.ts';
+  import UserAvatar from '../../../components/ui/UserAvatar.vue';
+  import AppInput from '../../../components/ui/AppInput.vue';
   import { ChevronLeftIcon } from '@heroicons/vue/24/outline';
 
   const { translate } = useTranslate();
