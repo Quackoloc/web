@@ -4,6 +4,7 @@
   import { useAuthStore } from '../stores/auth.store.ts';
   import { useTranslate } from '../../../composables/use-translate.composable.ts';
   import { useRouter } from 'vue-router';
+  import AppInput from '../../../components/ui/AppInput.vue';
 
   const router = useRouter();
 
@@ -24,36 +25,24 @@
   <div class="flex flex-col bg-cover">
     <div class="p-6">
       <form @submit.prevent="onSubmit">
-        <fieldset class="fieldset">
-          <legend id="email" class="fieldset-legend">{{ translate('login.email.label') }}</legend>
-          <input
-            type="email"
-            class="input validator w-full"
-            placeholder="ex: john@gmail.com"
-            autocomplete="off"
-            aria-labelledby="email"
-            required
-            v-model="login"
-          />
-        </fieldset>
+        <AppInput
+          :label="translate('login.email.label')"
+          type="email"
+          v-model="login"
+          required
+          class="w-full"
+        />
 
-        <fieldset class="fieldset">
-          <legend id="password" class="fieldset-legend">
-            {{ translate('login.password.label') }}
-          </legend>
-          <input
-            type="password"
-            class="input validator w-full"
-            :placeholder="translate('login.password.placeholder')"
-            autocomplete="off"
-            aria-labelledby="password"
-            required
-            v-model="password"
-          />
-        </fieldset>
+        <AppInput
+          :label="translate('login.password.placeholder')"
+          type="password"
+          v-model="password"
+          required
+          class="w-full"
+        />
 
         <div class="form-control mt-6">
-          <button class="btn btn-primary w-full" type="submit">
+          <button class="btn btn-primary" type="submit">
             {{ translate('login.submit') }}
           </button>
         </div>
