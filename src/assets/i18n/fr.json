@@ -16,6 +16,7 @@
       "label": "Mot de passe",
       "placeholder": "Mot de passe"
     },
+    "register": "Je n'ai pas de compte",
     "submit": "Se connecter"
   },
   "profile": {

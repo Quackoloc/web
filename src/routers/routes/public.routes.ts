@@ -1,4 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router';
+import { AppRouteNamesEnum } from '../../enums/app-route-names.enum.ts';
 
 export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   {
@@ -12,7 +13,8 @@ export const publicRoutes: Readonly<RouteRecordRaw[]> = [
   },
   {
     path: '/register',
-    redirect: '/login',
+    component: () => import('../../features/auth/pages/RegisterPage.vue'),
+    name: AppRouteNamesEnum.REGISTER,
     meta: { requiresGuest: true },
   },
   {

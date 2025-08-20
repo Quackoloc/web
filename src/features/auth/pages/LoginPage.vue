@@ -5,6 +5,7 @@
   import { useTranslate } from '../../../composables/use-translate.composable.ts';
   import { useRouter } from 'vue-router';
   import AppInput from '../../../components/ui/AppInput.vue';
+  import { AppRouteNamesEnum } from '../../../enums/app-route-names.enum.ts';
 
   const router = useRouter();
 
@@ -47,6 +48,12 @@
           </button>
         </div>
       </form>
+
+      <div class="divider"></div>
+
+      <RouterLink :to="{ name: AppRouteNamesEnum.REGISTER }" class="btn btn-primary btn-link">
+        {{ translate('login.register') }}
+      </RouterLink>
     </div>
   </div>
 </template>
