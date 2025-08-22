@@ -4,6 +4,7 @@ export enum AppRouteNamesEnum {
   REGISTER = 'register',
 
   // COLOCATION
+  COLOCATION = 'colocation',
   OVERVIEW = 'overview',
   DOCUMENTS = 'documents',
   TASKS = 'tasks',

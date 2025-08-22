@@ -2,10 +2,16 @@
   "colocation": {
     "create": {
       "action": "",
+      "address": "",
       "divider": "ou",
       "invitation-link": "",
       "join": "",
-      "join-with-code": ""
+      "join-with-code": "",
+      "new": "",
+      "title": ""
+    },
+    "join": {
+      "action": ""
     }
   },
   "login": {
@@ -65,7 +71,8 @@
     "actions": {
       "members": "",
       "tasks": ""
-    }
+    },
+    "generate-code": ""
   },
   "tasks": {
     "assigned-to": "",

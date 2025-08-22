@@ -56,6 +56,7 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
     path: '/colocations',
     component: () => import('../../components/layout/ProtectedLayout.vue'),
     meta: { requiresAuth: true },
+    name: AppRouteNamesEnum.COLOCATION,
     beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
     children: [
       {
