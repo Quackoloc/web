@@ -34,6 +34,24 @@
     "logout": "",
     "security": ""
   },
+  "register": {
+    "email": {
+      "label": ""
+    },
+    "firstname": {
+      "label": ""
+    },
+    "lastname": {
+      "label": ""
+    },
+    "password": {
+      "placeholder": ""
+    },
+    "password-confirmation": {
+      "placeholder": ""
+    },
+    "submit": ""
+  },
   "route": {
     "documents": "",
     "overview": "",
