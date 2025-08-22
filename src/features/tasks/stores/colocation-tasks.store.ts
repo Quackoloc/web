@@ -112,13 +112,12 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
     async changeTaskUserPreference(taskId: number, userId: number, isOptedIn: boolean) {
       // todo: Should throw an error
       if (!this.selectedColocationId) return;
-      const updatedPreference = await userTaskPreferenceGateway.changeUserTaskPreferencesUseCase(
+      await userTaskPreferenceGateway.changeUserTaskPreferencesUseCase(
         this.selectedColocationId,
         taskId,
         userId,
         isOptedIn
       );
-      console.log(updatedPreference);
     },
   },
 });

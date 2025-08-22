@@ -28,6 +28,9 @@ jobs:
       - name: Check code with ESLint
         run: npm run lint:check
 
+      - name: Run unit tests
+        run: npm run test
+
   semantic-release:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
