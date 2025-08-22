@@ -1,5 +1,6 @@
 import type { ColocationDto } from '../dtos/colocation.dto.ts';
 import type { CreateColocationDto } from '../dtos/create-colocation.dto.ts';
+import type { invitationCodeDto } from '../dtos/invitation-code.dto.ts';
 
 export abstract class ColocationGateway {
   private static instance: ColocationGateway;
@@ -18,4 +19,9 @@ export abstract class ColocationGateway {
   abstract create(colocation: CreateColocationDto): Promise<ColocationDto>;
 
   abstract join(code: string): Promise<void>;
+
+  abstract generateInvitationCode(
+    colocationId: number,
+    dateString: string
+  ): Promise<invitationCodeDto>;
 }

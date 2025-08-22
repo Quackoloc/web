@@ -2,10 +2,16 @@
   "colocation": {
     "create": {
       "action": "Je créer ma colocation",
+      "address": "Addresse de la colocation",
       "divider": "ou",
       "invitation-link": "Lien d'invitation",
       "join": "Rejoindre le nid",
-      "join-with-code": "Rejoindre avec un code"
+      "join-with-code": "Rejoindre avec un code",
+      "new": "Créer ma colocation",
+      "title": "Nom de la colocation"
+    },
+    "join": {
+      "action": "Je rejoins une colocation"
     }
   },
   "login": {
@@ -65,7 +71,8 @@
     "actions": {
       "members": "Liste des membres",
       "tasks": "Paramétrage des tâches"
-    }
+    },
+    "generate-code": "Générer un code d'invitation"
   },
   "tasks": {
     "assigned-to": "Assignée à",
