@@ -1,6 +1,7 @@
 import type { ColocationTaskPriorityEnum } from '../enums/colocation-task-priority.enum.ts';
 import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
 import type { Nullable } from '../../../types/nullable.type.ts';
+import type { UserTaskPreferenceDto } from './user-task-preference.dto.ts';
 
 export type ColocationTaskDto = {
   id: number;
@@ -12,4 +13,5 @@ export type ColocationTaskDto = {
   colocationId: number;
   assignedToId: number;
   isRecurrent: boolean;
+  userTaskPreferences: UserTaskPreferenceDto[];
 };

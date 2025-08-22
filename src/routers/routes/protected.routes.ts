@@ -4,6 +4,7 @@ import { useColocationStore } from '../../features/colocations/stores/colocation
 import { colocationGateway } from '../../config/gateways.config.ts';
 import { toRaw } from 'vue';
 import { AppRouteNamesEnum } from '../../enums/app-route-names.enum.ts';
+import { useColocationTasksStore } from '../../features/tasks/stores/colocation-tasks.store.ts';
 
 function checkIfUserHasColocation() {
   const colocationStore = useColocationStore();
@@ -25,6 +26,18 @@ async function checkIfColocationStoreHasBeenInitialized() {
       colocationStore.setSelectedColocation(colocationStore.colocations[0].id);
     }
   }
+  return true;
+}
+
+async function checkIfColocationTasksStoreHasBeenInitialized() {
+  const colocationStore = useColocationStore();
+  const colocationTasksStore = useColocationTasksStore();
+
+  if (colocationStore.selectedColocation?.id) {
+    colocationTasksStore.setSelectedColocationId(colocationStore.selectedColocation.id);
+    await colocationTasksStore.fetchTasks();
+  }
+
   return true;
 }
 
@@ -79,6 +92,13 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
                 component: () => import('../../features/settings/components/MembersSettings.vue'),
                 name: AppRouteNamesEnum.SETTINGS_MEMBERS,
                 meta: { requiresAuth: true },
+              },
+              {
+                path: 'tasks',
+                component: () => import('../../features/settings/components/TasksSettings.vue'),
+                name: AppRouteNamesEnum.SETTINGS_TASKS,
+                meta: { requiresAuth: true },
+                beforeEnter: [checkIfColocationTasksStoreHasBeenInitialized],
               },
             ],
           },

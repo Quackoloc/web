@@ -91,6 +91,10 @@
     editTask.value = value;
   };
 
+  const onTogglePreference = async (userId: number, isOptedIn: boolean) => {
+    await colocationTasksStore.changeTaskUserPreference(props.task.id, userId, isOptedIn);
+  };
+
   const onClickDelete = async () => {
     const { confirm } = useConfirmation();
 
@@ -275,6 +279,29 @@
       <button @click="onClickUpdate" v-if="editTask" class="mt-4 btn btn-primary w-full">
         {{ translate('tasks.update.action') }}
       </button>
+
+      <div v-if="task.isRecurrent">
+        <p class="text-description mt-4 mb-2">{{ translate('tasks.optedIn.title') }}</p>
+        <div class="flex flex-col gap-1">
+          <div
+            v-for="member in colocationStore.selectedColocation?.members"
+            :key="member.id"
+            class="flex items-center gap-2"
+          >
+            <input
+              type="checkbox"
+              class="toggle"
+              :id="'member-' + member.id"
+              :checked="
+                task.userTaskPreferences.find((p) => p.userId === member.id)?.isOptedIn ||
+                !task.userTaskPreferences.find((p) => p.userId === member.id)
+              "
+              @change="onTogglePreference(member.id, ($event.target as HTMLInputElement).checked)"
+            />
+            <label :for="'member-' + member.id">{{ member.firstname }} {{ member.lastname }}</label>
+          </div>
+        </div>
+      </div>
     </template>
   </Modal>
 </template>

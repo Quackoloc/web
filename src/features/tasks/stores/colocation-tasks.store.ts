@@ -1,7 +1,10 @@
 import { defineStore } from 'pinia';
 import type { Nullable } from '../../../types/nullable.type.ts';
 import type { ColocationTaskDto } from '../dtos/colocation-task.dto.ts';
-import { colocationTaskGateway } from '../../../config/gateways.config.ts';
+import {
+  colocationTaskGateway,
+  userTaskPreferenceGateway,
+} from '../../../config/gateways.config.ts';
 import { ColocationTaskStatusEnum } from '../enums/colocation-task-status.enum.ts';
 import type { CreateColocationTaskDto } from '../dtos/create-colocation-task.dto.ts';
 import { useAuthStore } from '../../auth/stores/auth.store.ts';
@@ -58,6 +61,9 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
     totalDoneTasks(state) {
       return state.tasks.filter((t) => t.status === ColocationTaskStatusEnum.DONE).length;
     },
+    recurrentTasks(state) {
+      return state.tasks.filter((t) => t.isRecurrent);
+    },
   },
   actions: {
     setSelectedColocationId(id: number) {
@@ -102,6 +108,17 @@ export const useColocationTasksStore = defineStore('colocation-tasks', {
       if (!this.selectedColocationId) return;
       await colocationTaskGateway.delete(this.selectedColocationId, taskId);
       this.tasks = this.tasks.filter((t) => t.id !== taskId);
+    },
+    async changeTaskUserPreference(taskId: number, userId: number, isOptedIn: boolean) {
+      // todo: Should throw an error
+      if (!this.selectedColocationId) return;
+      const updatedPreference = await userTaskPreferenceGateway.changeUserTaskPreferencesUseCase(
+        this.selectedColocationId,
+        taskId,
+        userId,
+        isOptedIn
+      );
+      console.log(updatedPreference);
     },
   },
 });
