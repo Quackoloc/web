@@ -1,3 +1,15 @@
+# [1.7.0](https://github.com/Quackoloc/web/compare/v1.6.0...v1.7.0) (2025-08-22)
+
+
+### Features
+
+* **auth:** add register form ([cb81c0f](https://github.com/Quackoloc/web/commit/cb81c0f79a8575c97c44ff2f612314e2144ea9b6))
+* **colocation:** add create colocation form & generate invitation code button ins settings ([e6caa71](https://github.com/Quackoloc/web/commit/e6caa71b8fa7faf2029ac02bb62169f092f1e891))
+* **login:** add redirect button to register page in login page ([edf377e](https://github.com/Quackoloc/web/commit/edf377e6887ff765535bc60fd7c2865570138fd8))
+* **tasks:** [QUAC-80] Je veux pouvoir paramétrer les tâches récurrentes de ma colocation ([f6829c8](https://github.com/Quackoloc/web/commit/f6829c863ef30dbae2fda6ee66c873dbb9102df1))
+* **tests:** add unit tests on stores ([ccc8a88](https://github.com/Quackoloc/web/commit/ccc8a8850c4209834dfaa6e123e5aa608d7977b3))
+* **user:** [QUAC-76] ETQU, je veux pouvoir mettre à jour mon mot de passe ([4a5c672](https://github.com/Quackoloc/web/commit/4a5c6721f1de027b8a34ca26db1eea84bf9da6f4))
+
 # [1.6.0](https://github.com/Quackoloc/web/compare/v1.5.0...v1.6.0) (2025-08-07)
 
 
