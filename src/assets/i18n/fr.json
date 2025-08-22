@@ -93,6 +93,9 @@
     },
     "empty": "Aucune tâches à faire pour le moment",
     "next-rotation": "Avant le prochain roulement de tâches",
+    "optedIn": {
+      "title": "Qui peut faire cette tâche ?"
+    },
     "overall-progress": "Avancement global",
     "priority": "Priotité",
     "recurent": "Tâche récurrent",
