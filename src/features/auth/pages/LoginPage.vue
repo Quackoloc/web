@@ -25,7 +25,7 @@
 <template>
   <div class="flex flex-col bg-cover">
     <div class="p-6">
-      <form @submit.prevent="onSubmit">
+      <form class="lg:max-w-96 lg:mx-auto" @submit.prevent="onSubmit">
         <AppInput
           :label="translate('login.email.label')"
           type="email"
@@ -43,17 +43,19 @@
         />
 
         <div class="form-control mt-6">
-          <button class="btn btn-primary" type="submit">
+          <button class="btn btn-primary w-full" type="submit">
             {{ translate('login.submit') }}
           </button>
         </div>
       </form>
 
-      <div class="divider"></div>
+      <div class="divider lg:max-w-96 lg:mx-auto"></div>
 
-      <RouterLink :to="{ name: AppRouteNamesEnum.REGISTER }" class="btn btn-primary btn-link">
-        {{ translate('login.register') }}
-      </RouterLink>
+      <div class="mx-auto text-center lg:max-w-96">
+        <RouterLink :to="{ name: AppRouteNamesEnum.REGISTER }" class="btn btn-primary btn-link">
+          {{ translate('login.register') }}
+        </RouterLink>
+      </div>
     </div>
   </div>
 </template>

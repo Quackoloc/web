@@ -62,12 +62,14 @@ export const protectedRoutes: Readonly<RouteRecordRaw[]> = [
       {
         path: '',
         component: () => import('../../features/colocations/pages/ColocationPage.vue'),
+        name: 'colocation-page',
         beforeEnter: [redirectToFirstColocation],
       },
       {
         path: ':colocationId',
         component: () => import('../../components/layout/ColocationLayout.vue'),
         beforeEnter: [checkIfColocationStoreHasBeenInitialized, checkIfUserHasColocation],
+        name: 'colocation-layout',
         meta: { requiresAuth: true },
         children: [
           {

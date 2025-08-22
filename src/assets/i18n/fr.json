@@ -50,6 +50,7 @@
     "lastname": {
       "label": "Nom"
     },
+    "login": "J'ai déjà un compte",
     "password": {
       "placeholder": "Mot de passe"
     },
