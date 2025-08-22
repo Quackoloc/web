@@ -34,6 +34,24 @@
     "logout": "Se déconnecter",
     "security": "Sécurité"
   },
+  "register": {
+    "email": {
+      "label": "Addresse email"
+    },
+    "firstname": {
+      "label": "Prénom"
+    },
+    "lastname": {
+      "label": "Nom"
+    },
+    "password": {
+      "placeholder": "Mot de passe"
+    },
+    "password-confirmation": {
+      "placeholder": "Confirmation mot de passe"
+    },
+    "submit": "S'inscrire"
+  },
   "route": {
     "documents": "Documents",
     "overview": "Vue d'ensemble",
