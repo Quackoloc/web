@@ -23,7 +23,7 @@
               Tâches ménagères
             </RouterLink>
           </li>
-          <li><a class="font-semibold">Liste des courses</a></li>
+          <li class="menu-disabled"><a class="font-semibold">Liste des courses</a></li>
           <li>
             <RouterLink
               :to="{ name: AppRouteNamesEnum.SETTINGS }"
