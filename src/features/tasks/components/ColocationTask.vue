@@ -82,6 +82,7 @@
 
     if (editTaskStatus.value !== props.task.status) {
       colocationTasksStore.updateTaskStatus(props.task.id, editTaskStatus.value);
+      return;
     }
 
     colocationTasksStore.updateTask(props.task.id, updateTaskDto);
