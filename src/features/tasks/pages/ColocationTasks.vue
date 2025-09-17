@@ -96,7 +96,7 @@
     </button>
   </div>
 
-  <div class="m-3 flex flex-col gap-2 overflow-y-scroll pb-16">
+  <div class="m-3 flex flex-col lg:flex-row flex-wrap gap-2 overflow-y-scroll pb-16">
     <p v-if="tasksToShow.length === 0" class="text-description text-center py-10">
       {{ translate('tasks.empty') }}
     </p>
